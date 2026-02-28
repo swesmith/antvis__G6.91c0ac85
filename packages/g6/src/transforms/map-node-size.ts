@@ -122,7 +122,7 @@ export class MapNodeSize extends BaseTransform<MapNodeSizeOptions> {
         this.options.scale,
       );
 
-      const element = this.context.element?.getElement<Node>(idOf(datum));
+      const element = Node > (idOf(datum));
 
       const style: NodeStyle = { size };
       this.assignLabelStyle(style, size, datum, element);
