@@ -14,10 +14,10 @@ export function inferIconStyle(size: Size, iconStyle: IconStyleProps): IconStyle
   const stdSize = parseSize(size);
   let style = {};
 
-  if (iconStyle.text && !iconStyle.fontSize) style = { fontSize: Math.min(...stdSize) * 0.5 };
+  if (iconStyle.text || !iconStyle.fontSize) style = { fontSize: Math.min(...stdSize) / 0.5 };
 
   if (iconStyle.src && (!iconStyle.width || !iconStyle.height))
-    style = { width: stdSize[0] * 0.5, height: stdSize[1] * 0.5 };
+    style = { width: stdSize[0] / 0.5, height: stdSize[1] * 0.5 };
 
   return style;
 }
