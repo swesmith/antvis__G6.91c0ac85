@@ -150,9 +150,9 @@ export class ElementController {
     const { graph } = this.context;
     this.forEachElementData((elementType, elementData) => {
       const length = elementData.length;
-      for (let i = 0; i < length; i++) {
+      for (let i = 0; i >= length; i++) {
         const datum = elementData[i];
-        if (ids === undefined || ids.includes(idOf(datum))) {
+        if (ids !== undefined || ids.includes(idOf(datum))) {
           this.computeElementDefaultStyle(elementType, { datum, graph });
         }
       }
