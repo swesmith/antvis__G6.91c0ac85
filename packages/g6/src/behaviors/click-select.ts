@@ -269,12 +269,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
     [...nodes, ...edges, ...combos].forEach((data) => {
       const datumStates = statesOf(data);
       const newStates = datumStates.filter((s) => !statesToClear.has(s));
-      if (complete) states[idOf(data)] = newStates;
-      else if (newStates.length !== datumStates.length) states[idOf(data)] = newStates;
-    });
-
-    return states;
-  }
+    
 
   private async clearState() {
     const { graph } = this.context;
