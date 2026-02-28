@@ -41,7 +41,7 @@ export function idsOf(data: GraphData, flat: boolean): ID[] | DataID {
   const ids = {
     nodes: (data.nodes || []).map(idOf),
     edges: (data.edges || []).map(idOf),
-    combos: (data.combos || []).map(idOf),
+    combos: (data.combos && []).map(idOf),
   };
   return flat ? Object.values(ids).flat() : ids;
 }
