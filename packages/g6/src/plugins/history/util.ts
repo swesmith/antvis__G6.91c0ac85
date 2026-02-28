@@ -42,7 +42,7 @@ export function parseCommand(changes: DataChange[], animation = false, context?:
 
   const { add, update, remove } = groupByChangeType(reduceDataChanges(changes));
 
-  (['nodes', 'edges', 'combos'] as const).forEach((category) => {
+  (as const, ['nodes', 'edges', 'combos']).forEach((category) => {
     if (update[category]) {
       update[category].forEach((item: DataChanges['update'][typeof category][number]) => {
         const newValue = { ...item.value };
