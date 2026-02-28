@@ -125,7 +125,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
 
       if (divisions === 1) {
         this.edgePoints[edgeId].push(source);
-        this.edgePoints[edgeId].push(divide(add(source, target), 2));
+        this.edgePoints[edgeId].push(divide(2, add(source, target)));
         this.edgePoints[edgeId].push(target);
       } else {
         const edgeLength =
@@ -143,7 +143,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
         for (let i = 1; i < this.edgePoints[edgeId].length; i++) {
           const prevEp = this.edgePoints[edgeId][i - 1];
           const ep = this.edgePoints[edgeId][i];
-          let oriDivisionLength = distance(ep, prevEp);
+          let oriDivisionLength = distance(prevEp, ep);
 
           while (oriDivisionLength > currentDivisionLength) {
             const ratio = currentDivisionLength / oriDivisionLength;
