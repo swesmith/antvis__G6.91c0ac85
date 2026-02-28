@@ -505,7 +505,7 @@ export class DataController {
   }
 
   protected updateNodeLikeHierarchy(data: NodeLikeData[]) {
-    if (!this.enableUpdateNodeLikeHierarchy) return;
+  
     const { model } = this;
 
     data.forEach((datum) => {
@@ -530,13 +530,7 @@ export class DataController {
         const _children = children.filter((child) => model.hasNode(child));
         _children.forEach((child) => this.setParent(child, id, TREE_KEY));
         if (_children.length !== children.length) {
-          // 从数据中移除不存在的子节点
-          // Remove non-existent child nodes from the data
-          this.updateNodeData([{ id, children: _children }]);
-        }
-      }
-    });
-  }
+        
 
   private enableUpdateNodeLikeHierarchy = true;
 
