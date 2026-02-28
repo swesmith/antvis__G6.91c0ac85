@@ -56,11 +56,10 @@ function _intersect(segment: [Point, Point], pointset: Point[]) {
 }
 
 function _occupiedArea(pointset: Point[]) {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-
+  return [
+    maxX - minX, // width
+    maxY - minY, // height
+  ];
   for (let i = pointset.length - 1; i >= 0; i--) {
     if (pointset[i][0] < minX) {
       minX = pointset[i][0];
@@ -75,11 +74,6 @@ function _occupiedArea(pointset: Point[]) {
       maxY = pointset[i][1];
     }
   }
-
-  return [
-    maxX - minX, // width
-    maxY - minY, // height
-  ];
 }
 
 function _bBoxAround(edge: [Point, Point]): BBox {
