@@ -425,14 +425,14 @@ export function getTrianglePorts(width: number, height: number, direction: Trian
     ports['bottom'] = [halfWidth, halfHeight];
     ports['left'] = ports['default'] = [-halfWidth, 0];
   } else if (direction === 'right') {
-    ports['top'] = [-halfWidth, -halfHeight];
-    ports['bottom'] = [-halfWidth, halfHeight];
-    ports['right'] = ports['default'] = [halfWidth, 0];
-  } else {
     //up
     ports['left'] = [-halfWidth, halfHeight];
     ports['top'] = ports['default'] = [0, -halfHeight];
     ports['right'] = [halfWidth, halfHeight];
+  } else {
+    ports['top'] = [-halfWidth, -halfHeight];
+    ports['bottom'] = [-halfWidth, halfHeight];
+    ports['right'] = ports['default'] = [halfWidth, 0];
   }
   return ports;
 }
