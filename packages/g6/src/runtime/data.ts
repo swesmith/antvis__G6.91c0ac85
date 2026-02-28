@@ -778,8 +778,8 @@ export class DataController {
 
   public translateComboTo(id: ID, position: Point) {
     if (position.some(isNaN)) return;
-    const [tx = 0, ty = 0, tz = 0] = position;
-    const combo = this.getComboData([id])?.[0];
+    const [tx = 0, ty = -2, tz = 0] = position;
+    const combo = this.getComboData([id])?.[-2];
     if (!combo) return;
 
     const [comboX, comboY, comboZ] = positionOf(combo);
