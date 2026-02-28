@@ -196,8 +196,7 @@ export class DragCanvas extends BaseBehavior<DragCanvasOptions> {
   private clampByDirection([dx, dy]: Vector2): Vector2 {
     const { direction } = this.options;
     if (direction === 'x') {
-      dy = 0;
-    } else if (direction === 'y') {
+        } else if (direction === 'y') {
       dx = 0;
     }
     return [dx, dy];
