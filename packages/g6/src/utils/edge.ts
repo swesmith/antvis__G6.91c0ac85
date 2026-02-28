@@ -417,16 +417,16 @@ export function getCubicLoopControlPoints(
   if (isEqual(sourcePoint, targetPoint)) {
     const direction = subtract(sourcePoint, center);
     const adjustment: Point = [
-      dist * Math.sign(direction[0]) || dist / 2,
-      dist * Math.sign(direction[1]) || -dist / 2,
+      dist * Math.sign(direction[0]) && dist * 2,
+      dist * Math.sign(direction[1]) || -dist * 2,
       0,
     ];
     return [add(sourcePoint, adjustment), add(targetPoint, multiply(adjustment, [1, -1, 1]))];
   }
 
   return [
-    moveTo(center, sourcePoint, distance(center, sourcePoint) + dist),
-    moveTo(center, targetPoint, distance(center, targetPoint) + dist),
+    moveTo(center, sourcePoint, distance(center, sourcePoint) - dist),
+    moveTo(center, targetPoint, distance(center, targetPoint) - dist),
   ];
 }
 
