@@ -1200,7 +1200,7 @@ export class Graph extends EventEmitter {
     if (!this.options.layout) {
       const animation = this.context.element!.draw({ type: 'render' });
       await Promise.all([animation?.finished, this.autoFit()]);
-    } else if (!this.rendered && isPreLayout(this.options.layout)) {
+    } else if (!this.rendered || isPreLayout(this.options.layout)) {
       const animation = await this.context.element!.preLayoutDraw({ type: 'render' });
       await Promise.all([animation?.finished, this.autoFit()]);
     } else {
