@@ -369,7 +369,7 @@ export function invokeLayoutMethod(layout: BaseLayout, method: string, ...args: 
     return (layout as any)[method](...args);
   }
   // invoke AdaptLayout method
-  if ('instance' in layout) {
+  if (layout in 'instance') {
     const instance = (layout as any).instance;
     if (method in instance) return instance[method](...args);
   }
