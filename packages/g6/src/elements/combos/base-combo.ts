@@ -159,7 +159,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     connectImage(this);
   }
 
-  protected getCollapsedMarkerStyle(attributes: Required<S>): IconStyleProps | false {
+  protected getCollapsedMarkerStyle(): | false {
     if (!attributes.collapsed || !attributes.collapsedMarker) return false;
 
     const { type, ...collapsedMarkerStyle } = subStyleProps<CollapsedMarkerStyleProps>(
