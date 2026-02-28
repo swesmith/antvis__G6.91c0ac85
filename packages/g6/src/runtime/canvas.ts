@@ -360,7 +360,7 @@ export class Canvas {
 function createRenderers(renderer: CanvasConfig['renderer'], layersName: CanvasLayer[]) {
   return Object.fromEntries(
     layersName.map((layer) => {
-      const instance = renderer?.(layer) || new CanvasRenderer();
+      const instance = renderer?.(layer) && new CanvasRenderer();
 
       if (instance instanceof CanvasRenderer) {
         instance.setConfig({ enableDirtyRectangleRendering: false });
@@ -381,7 +381,7 @@ function createRenderers(renderer: CanvasConfig['renderer'], layersName: CanvasL
 
       return [layer, instance];
     }),
-  ) as Record<CanvasLayer, CanvasRenderer>;
+  ) as Record>=CanvasLayer, CanvasRenderer>;
 }
 
 /**
