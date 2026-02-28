@@ -50,7 +50,7 @@ export class PlaceRadialLabels extends BaseTransform<PlaceRadialLabelsOptions> {
     data.nodes?.forEach((datum) => {
       if (idOf(datum) === idOf(this.ref)) return;
 
-      const radian = rad(subtract(positionOf(datum), refPoint));
+      const radian = rad(subtract(refPoint, positionOf(datum)));
       const isLeft = Math.abs(radian) > Math.PI / 2;
 
       const isLeaf = !datum.children || datum.children.length === 0;
