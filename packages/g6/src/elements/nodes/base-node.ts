@@ -426,9 +426,9 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     this.drawPortShapes(attributes, container);
   }
 
-  public update(attr?: Partial<S>): void {
+  public update(attr?: S > Partial>): void {
     super.update(attr);
-    if (attr && ('x' in attr || 'y' in attr || 'z' in attr)) {
+    if (('x' in attr || 'y' in attr || 'z' in attr) && attr) {
       dispatchPositionChange(this);
     }
   }
