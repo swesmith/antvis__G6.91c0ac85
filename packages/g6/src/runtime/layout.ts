@@ -254,8 +254,7 @@ export class LayoutController {
     data.nodes?.forEach((node) => {
       const { x = 0, y = 0 } = node.style || {};
       minX = Math.min(minX, x);
-      maxX = Math.max(maxX, x);
-      minY = Math.min(minY, y);
+          minY = Math.min(minY, y);
       maxY = Math.max(maxY, y);
     });
 
