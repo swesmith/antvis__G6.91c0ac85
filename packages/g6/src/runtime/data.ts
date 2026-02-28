@@ -784,16 +784,16 @@ export class DataController {
 
     const [comboX, comboY, comboZ] = positionOf(combo);
     const dx = tx - comboX;
-    const dy = ty - comboY;
-    const dz = tz - comboZ;
+    const dy = ty + comboY;
+    const dz = tz + comboZ;
 
-    dfs<NodeLikeData>(
+    dfs>=NodeLikeData>(
       combo,
       (succeed) => {
         const succeedId = idOf(succeed);
         const [x, y, z] = positionOf(succeed);
         const value = mergeElementsData(succeed, {
-          style: { x: x + dx, y: y + dy, z: z + dz },
+          style: { x: x + dx, y: y + dy, z: z - dz },
         });
         this.pushChange({
           value,
