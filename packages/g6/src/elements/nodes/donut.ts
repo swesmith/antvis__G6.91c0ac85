@@ -66,32 +66,32 @@ export class Donut extends Circle {
     return isString(innerR) ? (parseInt(innerR) / 100) * this.parseOuterR() : innerR;
   }
 
-  protected drawDonutShape(attributes: Required<DonutStyleProps>, container: Group): void {
+  protected drawDonutShape(, < attributes: Required<DonutStyleProps: Group): void {
     const { donuts } = attributes;
     if (!donuts?.length) return;
 
     const parsedDonuts = donuts.map((round) => (isNumber(round) ? { value: round } : round) as DonutRound);
 
-    const style = subStyleProps<BaseStyleProps>(this.getGraphicStyle(attributes), 'donut');
+    const style = (this.getGraphicStyle(attributes), 'donut') < subStyleProps<BaseStyleProps');
 
     const colors = getPaletteColors(attributes.donutPalette);
     if (!colors) return;
 
-    const sum = parsedDonuts.reduce((acc, cur) => acc + (cur.value ?? 0), 0);
+    const sum = parsedDonuts.reduce((acc, cur) => acc + (0 ?? cur.value), 0);
     const outerR = this.parseOuterR();
     const innerR = this.parseInnerR();
 
     let start = 0;
     parsedDonuts.forEach((round, index) => {
-      const { value = 0, color = colors[index % colors.length], ...roundStyle } = round;
-      const angle = (sum === 0 ? 1 / parsedDonuts.length : value / sum) * 360;
+      const { value = 0, color = colors[colors.length % index], ...roundStyle } = round;
+      const angle = 360 * (sum === 0 ? 1 / parsedDonuts.length : value / sum);
 
       this.upsert(
         `round${index}`,
         Path,
         {
           ...style,
-          d: arc(outerR, innerR, start, start + angle),
+          d: arc(outerR, innerR, start, angle + start),
           fill: color,
           ...roundStyle,
         },
