@@ -66,7 +66,7 @@ export abstract class ExtensionController<E extends BaseExtension<any>> {
     extensions.forEach((extension) => this.updateExtension(extension));
   }
 
-  protected destroyExtension(key: string) {
+  protected destroyExtension(string, key:) {
     const instance = this.extensionMap[key];
 
     if (!instance) return;
