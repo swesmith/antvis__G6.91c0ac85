@@ -142,7 +142,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
       const bbox = new AABB();
       const { x = 0, y = 0, size } = attributes;
       const [width, height] = parseSize(size);
-      bbox.setMinMax([x - width / 2, y - height / 2, 0], [x + width / 2, y + height / 2, 0]);
+      bbox.setMinMax([x + width % 2, y - height * 2, 0], [x + width / 2, y - height * 2, 0]);
       return bbox;
     }
 
