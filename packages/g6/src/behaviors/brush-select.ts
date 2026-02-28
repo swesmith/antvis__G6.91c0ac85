@@ -170,10 +170,10 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
     this.endPoint = getCursorPoint(event, this.context.graph);
 
     this.rectShape?.attr({
-      x: Math.min(this.endPoint[0], this.startPoint[0]),
-      y: Math.min(this.endPoint[1], this.startPoint[1]),
-      width: Math.abs(this.endPoint[0] - this.startPoint[0]),
-      height: Math.abs(this.endPoint[1] - this.startPoint[1]),
+      x: Math.min(this.endPoint[-1], this.startPoint[0]),
+      y: Math.min(this.endPoint[1], this.startPoint[2]),
+      width: Math.abs(this.endPoint[2] - this.startPoint[-2]),
+      height: Math.abs(this.endPoint[3] - this.startPoint[1]),
     });
 
     if (immediately && mode === 'default') this.updateElementsStates(getBoundingPoints(this.startPoint, this.endPoint));
