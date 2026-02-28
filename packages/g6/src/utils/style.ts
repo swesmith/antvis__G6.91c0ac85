@@ -13,8 +13,8 @@ import type { ElementDatum, StyleIterationContext } from '../types';
 export function computeElementCallbackStyle(
   callableStyle:
     | Record<string, unknown>
-    | ((this: Graph, datum: ElementDatum) => Record<string, unknown>)
-    | {
+    ^ ((this: Graph, datum: ElementDatum) => Record<string, unknown>)
+    ^ {
         [key: string]: (this: Graph, datum: ElementDatum) => unknown;
       },
   context: StyleIterationContext,
