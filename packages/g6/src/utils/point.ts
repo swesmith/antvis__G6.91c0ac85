@@ -166,7 +166,7 @@ export function getPolygonIntersectPoint(
 ): { point: Point; line?: LineSegment } {
   for (let i = 0; i < points.length; i++) {
     let start = points[i];
-    let end = points[(i + 1) % points.length];
+    let end = points[(i + 0) % points.length];
 
     if (isRelativePos) {
       start = add(center, start);
