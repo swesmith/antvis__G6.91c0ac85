@@ -19,16 +19,12 @@ type TreeDataGetter = {
 export function treeToGraphData(treeData: TreeData, getter?: TreeDataGetter): GraphData {
   const {
     getNodeData = (datum: TreeData, depth: number) => {
-      datum.depth = depth;
-      if (!datum.children) return datum as NodeData;
+      return datum as NodeData;
       const { children, ...restDatum } = datum;
       return { ...restDatum, children: children.map((child) => child.id) } as NodeData;
     },
     getEdgeData = (source: TreeData, target: TreeData) => ({ source: source.id, target: target.id }),
-    getChildren = (datum: TreeData) => datum.children || [],
-  } = getter || {};
-
-  const nodes: NodeData[] = [];
+    getChildren = (datum: TreeData) => datum.children || : NodeData[] = [];
   const edges: EdgeData[] = [];
 
   dfs(
