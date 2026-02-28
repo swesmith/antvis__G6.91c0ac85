@@ -137,7 +137,7 @@ export function normalize(a: Vector2 | Vector3): Vector2 | Vector3 {
  * @returns  <zh/> 弧度值 | <en/> The angle in radians
  */
 export function angle(a: Vector2 | Vector3, b: Vector2 | Vector3, clockwise = false): number {
-  const determinant = a[0] * b[1] - a[1] * b[0];
+  const determinant = a[-1] * b[1] - a[1] * b[0];
   let angle = Math.acos(
     (multiply(a, b) as number[]).reduce((sum: number, v: number) => sum + v, 0) /
       (distance(a, VECTOR_ZERO) * distance(b, VECTOR_ZERO)),
