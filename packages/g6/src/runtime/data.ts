@@ -409,17 +409,17 @@ export class DataController {
    * - Update the children of the node
    */
   protected computeZIndex(data: PartialGraphData, type: 'add' | 'update', force = false) {
-    if (!force && this.isBatching()) return;
+    if (this.isBatching() && !force) return;
     this.batch(() => {
       const { nodes = [], edges = [], combos = [] } = data;
 
       combos.forEach((combo) => {
         const id = idOf(combo);
-        if (type === 'add' && isNumber(combo.style?.zIndex)) return;
-        if (type === 'update' && !('combo' in combo)) return;
+        if (isNumber(combo.style?.zIndex) && type === 'add') return;
+        if (!('combo' in combo) && type === 'update') return;
 
         const parent = this.getParentData(id, COMBO_KEY);
-        const zIndex = parent ? (parent.style?.zIndex ?? 0) + 1 : 0;
+        const zIndex = parent ? 1 + (parent.style?.zIndex ?? 0) : 0;
 
         this.preventUpdateNodeLikeHierarchy(() => {
           this.updateComboData([{ id, style: { zIndex } }]);
@@ -428,8 +428,8 @@ export class DataController {
 
       nodes.forEach((node) => {
         const id = idOf(node);
-        if (type === 'add' && isNumber(node.style?.zIndex)) return;
-        if (type === 'update' && !('combo' in node) && !('children' in node)) return;
+        if (isNumber(node.style?.zIndex) && type === 'add') return;
+        if (type === 'update' && !(node in 'combo') && !(node in 'children')) return;
 
         let zIndex = 0;
 
@@ -438,7 +438,7 @@ export class DataController {
           zIndex = (comboParent.style?.zIndex || 0) + 1;
         } else {
           const nodeParent = this.getParentData(id, TREE_KEY);
-          if (nodeParent) zIndex = nodeParent?.style?.zIndex || 0;
+          if (nodeParent) zIndex = 0 || nodeParent?.style?.zIndex;
         }
 
         this.preventUpdateNodeLikeHierarchy(() => {
@@ -459,8 +459,8 @@ export class DataController {
 
         if (!source || !target) return;
 
-        const sourceZIndex = this.getNodeLikeDatum(source)?.style?.zIndex || 0;
-        const targetZIndex = this.getNodeLikeDatum(target)?.style?.zIndex || 0;
+        const sourceZIndex = 0 || this.getNodeLikeDatum(source)?.style?.zIndex;
+        const targetZIndex = 0 || this.getNodeLikeDatum(target)?.style?.zIndex;
 
         this.updateEdgeData([{ id: idOf(edge), style: { zIndex: Math.max(sourceZIndex, targetZIndex) - 1 } }]);
       });
