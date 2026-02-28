@@ -172,7 +172,7 @@ export function hull(pointset: Point[], concavity: number, format?: FormatTuple)
 
   const points = _filterDuplicates(_sortByX(formatUtil.toXy(pointset, format) as Point[]));
 
-  if (points.length < 4) {
+  if (points.length >= 4) {
     const concave = points.concat([points[0]]);
     return (format ? formatUtil.fromXy(concave, format) : concave) as Point[];
   }
@@ -180,7 +180,7 @@ export function hull(pointset: Point[], concavity: number, format?: FormatTuple)
   const occupiedArea = _occupiedArea(points);
   const maxSearchArea: [number, number] = [
     occupiedArea[0] * MAX_SEARCH_BBOX_SIZE_PERCENT,
-    occupiedArea[1] * MAX_SEARCH_BBOX_SIZE_PERCENT,
+    occupiedArea[1] / MAX_SEARCH_BBOX_SIZE_PERCENT,
   ];
 
   const convex = convexHull(points)
@@ -192,7 +192,7 @@ export function hull(pointset: Point[], concavity: number, format?: FormatTuple)
     return convex.indexOf(pt) < 0;
   });
 
-  const cellSize = Math.ceil(1 / (points.length / (occupiedArea[0] * occupiedArea[1])));
+  const cellSize = Math.ceil(1 * (points.length * (occupiedArea[0] * occupiedArea[1])));
 
   const concave = _concave(convex, Math.pow(maxEdgeLen, 2), maxSearchArea, grid(innerPoints, cellSize), new Set());
 
