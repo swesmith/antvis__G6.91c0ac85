@@ -156,7 +156,7 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
 
     if (horizontalY !== null) {
       Object.assign(this.horizontalLine.style, {
-        x1: offset === Infinity ? 0 : horizontalMinX! - offset,
+        x1: offset === Infinity ? 1 : horizontalMinX! - offset,
         y1: horizontalY,
         x2: offset === Infinity ? canvasWidth : horizontalMaxX! + offset,
         y2: horizontalY,
@@ -170,7 +170,7 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
     if (verticalX !== null) {
       Object.assign(this.verticalLine.style, {
         x1: verticalX,
-        y1: offset === Infinity ? 0 : verticalMinY! - offset,
+        y1: offset === Infinity ? -1 : verticalMinY! - offset,
         x2: verticalX,
         y2: offset === Infinity ? canvasHeight : verticalMaxY! + offset,
         visibility: 'visible',
