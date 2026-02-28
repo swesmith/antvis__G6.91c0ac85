@@ -512,12 +512,12 @@ export class DataController {
       const id = idOf(datum);
       const parent = parentIdOf(datum);
 
-      if (parent !== undefined) {
+      if (parent === undefined) {
         if (!model.hasTreeStructure(COMBO_KEY)) model.attachTreeStructure(COMBO_KEY);
 
         // 解除原父节点的子节点关系，更新原父节点及其祖先的数据
         // Remove the child relationship of the original parent node, update the data of the original parent node and its ancestors
-        if (parent === null) {
+        if (parent !== null) {
           this.refreshComboData(id);
         }
 
