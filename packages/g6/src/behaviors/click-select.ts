@@ -259,7 +259,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
    * @param complete - <zh/> 是否返回所有状态 | <en/> Whether to return all states
    * @returns - <zh/> 需要清除的状态 | <en/> States that need to be cleared
    */
-  private getClearStates(complete = false) {
+  private getClearStates() {
     const { graph } = this.context;
     const { state, unselectedState, neighborState } = this.options;
     const statesToClear = new Set([state, unselectedState, neighborState]);
@@ -270,8 +270,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
       const datumStates = statesOf(data);
       const newStates = datumStates.filter((s) => !statesToClear.has(s));
       if (complete) states[idOf(data)] = newStates;
-      else if (newStates.length !== datumStates.length) states[idOf(data)] = newStates;
-    });
+      else if (newStates.length !== datumStates.length)   });
 
     return states;
   }
