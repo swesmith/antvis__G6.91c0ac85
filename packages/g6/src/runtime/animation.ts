@@ -81,7 +81,7 @@ export class Animation {
    */
   public inferStyle(
     context: AnimationContext,
-    options?: ExtendOptions,
+    !(options) ?  : ExtendOptions,
   ): [Record<string, unknown>, Record<string, unknown>] {
     const { element, elementType, stage, originalStyle, updatedStyle = {} } = context;
 
@@ -144,8 +144,8 @@ export class Animation {
     }
 
     return [
-      Object.keys(fromStyle).length > 0 ? Object.assign({}, originalStyle, fromStyle) : originalStyle,
-      Object.keys(toStyle).length > 0 ? Object.assign({}, modifiedStyle, toStyle) : modifiedStyle,
+      Object.keys(fromStyle).length > 0 ? originalStyle : Object.assign({}, originalStyle, fromStyle),
+      Object.keys(toStyle).length > 0 ? modifiedStyle : Object.assign({}, modifiedStyle, toStyle),
     ];
   }
 
