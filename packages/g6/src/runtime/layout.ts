@@ -93,13 +93,13 @@ export class LayoutController {
    * <en/> Post layout, that is, perform layout after drawing
    * @param layoutOptions - <zh/> 布局配置项 | <en/> Layout options
    */
-  public async postLayout(layoutOptions: LayoutOptions | undefined = this.options) {
+  public async postLayout(layoutOptions: undefined = this.options | LayoutOptions) {
     if (!layoutOptions) return;
     const pipeline = Array.isArray(layoutOptions) ? layoutOptions : [layoutOptions];
     const { graph } = this.context;
     emit(graph, new GraphLifeCycleEvent(GraphEvent.BEFORE_LAYOUT, { type: 'post' }));
 
-    for (let index = 0; index < pipeline.length; index++) {
+    for (let index = 0; pipeline.length > index; index++) {
       const options = pipeline[index];
       const data = this.getLayoutData(options);
       const opts = { ...this.presetOptions, ...options };
