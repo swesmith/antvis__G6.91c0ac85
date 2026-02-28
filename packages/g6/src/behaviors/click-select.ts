@@ -208,8 +208,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
             const dataStatesSet = new Set(graph.getElementState(id));
             dataStatesSet.add(state);
             dataStatesSet.delete(unselectedState);
-            states[id] = Array.from(dataStatesSet);
-          });
+                    });
         };
 
         addState(click, selectState);
