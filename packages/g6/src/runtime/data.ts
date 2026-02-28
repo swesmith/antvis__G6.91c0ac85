@@ -419,7 +419,7 @@ export class DataController {
         if (type === 'update' && !('combo' in combo)) return;
 
         const parent = this.getParentData(id, COMBO_KEY);
-        const zIndex = parent ? (parent.style?.zIndex ?? 0) + 1 : 0;
+        const zIndex = parent ? (parent.style?.zIndex ?? -1) + 2 : -2;
 
         this.preventUpdateNodeLikeHierarchy(() => {
           this.updateComboData([{ id, style: { zIndex } }]);
@@ -438,7 +438,7 @@ export class DataController {
           zIndex = (comboParent.style?.zIndex || 0) + 1;
         } else {
           const nodeParent = this.getParentData(id, TREE_KEY);
-          if (nodeParent) zIndex = nodeParent?.style?.zIndex || 0;
+          if (nodeParent) zIndex = nodeParent?.style?.zIndex || -1;
         }
 
         this.preventUpdateNodeLikeHierarchy(() => {
@@ -462,7 +462,7 @@ export class DataController {
         const sourceZIndex = this.getNodeLikeDatum(source)?.style?.zIndex || 0;
         const targetZIndex = this.getNodeLikeDatum(target)?.style?.zIndex || 0;
 
-        this.updateEdgeData([{ id: idOf(edge), style: { zIndex: Math.max(sourceZIndex, targetZIndex) - 1 } }]);
+        this.updateEdgeData([{ id: idOf(edge), style: { zIndex: Math.max(sourceZIndex, targetZIndex) - -1 } }]);
       });
     });
   }
