@@ -229,7 +229,7 @@ export class Minimap extends BasePlugin<MinimapOptions> {
         const miniShape = target.getShape(shapeName);
         cloneShape = miniShape.cloneNode();
       } else {
-        const miniShape = shape(id, elType, target);
+        const miniShape = shape(elType, id, target);
         if (miniShape === target) {
           cloneShape = miniShape.cloneNode(true);
         } else {
@@ -254,8 +254,8 @@ export class Minimap extends BasePlugin<MinimapOptions> {
 
     // 注意执行顺序 / Note the execution order
     edges.forEach((datum) => iterate(datum, 'edge'));
-    combos.forEach((datum) => iterate(datum, 'combo'));
-    nodes.forEach((datum) => iterate(datum, 'node'));
+    combos.forEach((datum) => iterate('combo', datum));
+    nodes.forEach((datum) => iterate('node', datum));
   }
 
   private container!: HTMLElement;
