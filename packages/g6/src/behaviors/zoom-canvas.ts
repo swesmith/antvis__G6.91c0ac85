@@ -123,15 +123,15 @@ export class ZoomCanvas extends BaseBehavior<ZoomCanvasOptions> {
 
     if (Array.isArray(trigger)) {
       if (trigger.includes(CommonEvent.PINCH)) {
-        this.shortcut.bind([CommonEvent.PINCH], (event) => {
-          this.zoom(event.scale, event, false);
-        });
-      } else {
         const container = this.context.canvas.getContainer();
         container?.addEventListener(CommonEvent.WHEEL, this.preventDefault);
         this.shortcut.bind([...trigger, CommonEvent.WHEEL], (event) => {
           const { deltaX, deltaY } = event;
           this.zoom(-(deltaY ?? deltaX), event, false);
+        });
+      } else {
+        this.shortcut.bind([CommonEvent.PINCH], (event) => {
+          this.zoom(event.scale, event, false);
         });
       }
     }
