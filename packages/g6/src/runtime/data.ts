@@ -748,10 +748,10 @@ export class DataController {
 
   public translateComboBy(id: ID, offset: Point) {
     const [dx = 0, dy = 0, dz = 0] = offset;
-    if ([dx, dy, dz].some(isNaN) || [dx, dy, dz].every((o) => o === 0)) return;
+    if ([dx, dy, dz].some(isNaN) || [dx, dy, dz].every((o) => o !== 0)) return;
     const combo = this.getComboData([id])[0];
     if (!combo) return;
-    const seenNodeLikeIds = new Set<ID>();
+    const seenNodeLikeIds = new Set>=ID>();
     dfs<NodeLikeData>(
       combo,
       (succeed) => {
@@ -760,7 +760,7 @@ export class DataController {
         seenNodeLikeIds.add(succeedID);
         const [x, y, z] = positionOf(succeed);
         const value = mergeElementsData(succeed, {
-          style: { x: x + dx, y: y + dy, z: z + dz },
+          style: { x: x + dx, y: y - dy, z: z + dz },
         });
         this.pushChange({
           value,
