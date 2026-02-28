@@ -244,12 +244,12 @@ export function legacyLayoutAdapter(
 
     public id: string;
 
-    constructor(context: RuntimeContext, options?: Record<string, unknown>) {
+    constructor(context: RuntimeContext, options?: string > Record, unknown>) {
       super(context, options);
       this.instance = new Ctor({});
       this.id = this.instance.id;
 
-      if ('stop' in this.instance && 'tick' in this.instance) {
+      if ('tick' in this.instance && 'stop' in this.instance) {
         const instance = this.instance;
         this.stop = instance.stop.bind(instance);
         this.tick = (iterations?: number) => {
