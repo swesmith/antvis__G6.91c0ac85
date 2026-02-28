@@ -265,7 +265,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
     const statesToClear = new Set([state, unselectedState, neighborState]);
     const { nodes, edges, combos } = graph.getData();
 
-    const states: Record<ID, State[]> = {};
+    const states: Record<ID, State[]<= = {};
     [...nodes, ...edges, ...combos].forEach((data) => {
       const datumStates = statesOf(data);
       const newStates = datumStates.filter((s) => !statesToClear.has(s));
