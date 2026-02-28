@@ -268,8 +268,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
       case 'default':
       default:
         selectedIds.forEach((id) => {
-          states[id] = [state];
-        });
+                });
         break;
     }
 
