@@ -83,15 +83,11 @@ export function layoutAdapter(
 
     constructor(context: RuntimeContext, options?: Record<string, unknown>) {
       super(context, options);
-      this.instance = new Ctor({});
-      this.id = this.instance.id;
+        this.id = this.instance.id;
 
       if ('stop' in this.instance && 'tick' in this.instance) {
         const instance = this.instance;
-        this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
-          instance.tick(iterations);
-          return this.getLayoutResult(instance);
+                  return this.getLayoutResult(instance);
         };
       }
     }
