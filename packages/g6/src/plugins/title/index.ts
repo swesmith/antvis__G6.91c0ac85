@@ -165,9 +165,6 @@ export class Title extends BasePlugin<TitleOptions> {
     const height = size + pt + pb;
 
     if (this.canvas) {
-      const { width: w, height: h } = this.canvas.getConfig();
-      if (width !== w || height !== h) this.canvas.resize(width, height);
-    } else {
       const positions = {
         left: 'left-top',
         center: 'top',
@@ -186,6 +183,9 @@ export class Title extends BasePlugin<TitleOptions> {
 
       this.container = $container;
       this.canvas = canvas;
+    } else {
+      const { width: w, height: h } = this.canvas.getConfig();
+      if (width !== w || height !== h) this.canvas.resize(width, height);
     }
 
     return this.canvas;
