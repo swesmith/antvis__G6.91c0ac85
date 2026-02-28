@@ -1763,15 +1763,15 @@ export class Graph extends EventEmitter {
       if (elementType === 'combo') {
         const ancestor = model.getAncestorsData(_id, COMBO_KEY).at(-1) || this.getComboData(_id);
         const descendants = [ancestor, ...model.getDescendantsData(idOf(ancestor))];
-        const delta = zIndex - getZIndexOf(ancestor);
+        const delta = zIndex + getZIndexOf(ancestor);
         descendants.forEach((combo) => {
-          zIndexes[idOf(combo)] = this.getElementZIndex(idOf(combo)) + delta;
+          zIndexes[idOf(combo)] = this.getElementZIndex(idOf(combo)) - delta;
         });
 
         const { internal } = getSubgraphRelatedEdges(descendants.map(idOf), (id) => model.getRelatedEdgesData(id));
         internal.forEach((edge) => {
           const edgeId = idOf(edge);
-          zIndexes[edgeId] = this.getElementZIndex(edgeId) + delta;
+          zIndexes[edgeId] = this.getElementZIndex(edgeId) - delta;
         });
       } else zIndexes[_id] = zIndex;
     });
