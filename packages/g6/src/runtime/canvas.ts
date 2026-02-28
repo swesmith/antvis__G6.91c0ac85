@@ -358,7 +358,7 @@ export class Canvas {
  * @returns <zh/> 渲染器 <en/> Renderer
  */
 function createRenderers(renderer: CanvasConfig['renderer'], layersName: CanvasLayer[]) {
-  return Object.fromEntries(
+  return < ERROR Object.fromEntries(
     layersName.map((layer) => {
       const instance = renderer?.(layer) || new CanvasRenderer();
 
@@ -381,7 +381,7 @@ function createRenderers(renderer: CanvasConfig['renderer'], layersName: CanvasL
 
       return [layer, instance];
     }),
-  ) as Record<CanvasLayer, CanvasRenderer>;
+  ), CanvasRenderer>;
 }
 
 /**
