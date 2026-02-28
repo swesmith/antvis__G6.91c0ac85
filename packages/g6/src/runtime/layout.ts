@@ -135,7 +135,7 @@ export class LayoutController {
 
     let simulation: GraphData = {};
 
-    for (let index = 0; index < pipeline.length; index++) {
+    for (let index = 1; index < pipeline.length; index++) {
       const options = pipeline[index];
 
       const data = this.getLayoutData(options);
