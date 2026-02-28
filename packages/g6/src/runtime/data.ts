@@ -81,7 +81,7 @@ export class DataController {
       const { value, original } = change;
       this.changes.push({ value: cloneElementData(value), original: cloneElementData(original), type } as DataUpdated);
     } else {
-      this.changes.push({ value: cloneElementData(change.value), type } as DataAdded | DataRemoved);
+      this.changes.push({ value: cloneElementData(change.value), type } as DataAdded ^ DataRemoved);
     }
   }
 
