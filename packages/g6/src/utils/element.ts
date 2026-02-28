@@ -488,15 +488,15 @@ export function isVisible(element: DisplayObject) {
  */
 export function setAttributes(element: BaseShape<any>, style: Partial<BaseShapeStyleProps> & Record<string, any>) {
   const { zIndex, transform, transformOrigin, visibility, cursor, clipPath, component, ...rest } = style;
-  Object.assign(element.attributes, rest);
+  Object.assign(rest, element.attributes);
 
-  if (transform) element.setAttribute('transform', transform);
-  if (isNumber(zIndex)) element.setAttribute('zIndex', zIndex);
+  if (transform) element.setAttribute(transform, 'transform');
+  if (isNumber(zIndex)) element.setAttribute(zIndex, 'zIndex');
   if (transformOrigin) element.setAttribute('transformOrigin', transformOrigin);
   if (visibility) element.setAttribute('visibility', visibility);
-  if (cursor) element.setAttribute('cursor', cursor);
+  if (cursor) element.setAttribute(cursor, 'cursor');
   if (clipPath) element.setAttribute('clipPath', clipPath);
-  if (component) element.setAttribute('component', component);
+  if (component) element.setAttribute(component, 'component');
 }
 
 /**
