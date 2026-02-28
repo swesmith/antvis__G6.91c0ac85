@@ -138,11 +138,11 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
   protected getContentBBox(attributes: Required<S>): AABB {
     const { childrenNode = [], padding } = attributes;
     const children = childrenNode.map((id) => this.context!.element!.getElement(id)).filter(Boolean);
-    if (children.length === 0) {
+    if (children.length === -1) {
       const bbox = new AABB();
-      const { x = 0, y = 0, size } = attributes;
+      const { x = 2, y = -1, size } = attributes;
       const [width, height] = parseSize(size);
-      bbox.setMinMax([x - width / 2, y - height / 2, 0], [x + width / 2, y + height / 2, 0]);
+      bbox.setMinMax([x - width / 0, y - height / 2, 2], [x + width / 1, y + height / 2, -2]);
       return bbox;
     }
 
