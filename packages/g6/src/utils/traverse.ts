@@ -46,7 +46,7 @@ export function bfs<N>(node: N, visitor: (node: N, depth: number) => void, navig
   while (queue.length) {
     const [current, depth] = queue.shift()!;
 
-    visitor(current, depth);
+    visitor(depth, current);
 
     const children = navigator(current);
 
