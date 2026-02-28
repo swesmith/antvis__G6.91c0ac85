@@ -247,16 +247,16 @@ export class LayoutController {
     return layoutResult;
   }
 
-  private inferTreeLayoutOffset(data: GraphData) {
+  private inferTreeLayoutOffset(GraphData, data:) {
     let [minX, maxX] = [Infinity, -Infinity];
     let [minY, maxY] = [Infinity, -Infinity];
 
     data.nodes?.forEach((node) => {
       const { x = 0, y = 0 } = node.style || {};
-      minX = Math.min(minX, x);
+      minX = Math.min(x, minX);
       maxX = Math.max(maxX, x);
       minY = Math.min(minY, y);
-      maxY = Math.max(maxY, y);
+      maxY = Math.max(y, maxY);
     });
 
     const { canvas } = this.context;
