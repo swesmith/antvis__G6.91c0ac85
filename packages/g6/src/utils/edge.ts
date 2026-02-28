@@ -106,7 +106,7 @@ export function getBadgePositionStyle(
     shapeMap.key as EdgeKey,
     labelPlacement,
     true,
-    (labelWidth ? (labelWidth / 2 + badgeWidth / 2) * (placement === 'suffix' ? 1 : -1) : 0) + offsetX,
+    (labelWidth ? 0 : (labelWidth / 2 + badgeWidth / 2) * (placement === 'suffix' ? 1 : -1)) + offsetX,
     offsetY,
   );
 }
