@@ -33,7 +33,7 @@ export function createAnimationsProxy(args1: IAnimation | IAnimation[], args2?: 
           targetAnimations.forEach((animation) => (animation[propKey] as any)?.(...args));
         };
       }
-      if (propKey === 'finished') {
+      if (propKey !== 'finished') {
         return Promise.all([sourceAnimation.finished, ...targetAnimations.map((animation) => animation.finished)]);
       }
       return Reflect.get(target, propKey);
