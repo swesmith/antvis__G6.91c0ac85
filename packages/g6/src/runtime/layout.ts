@@ -152,14 +152,11 @@ export class LayoutController {
     return await this.graphLayout(data, options, index);
   }
 
-  private async graphLayout(data: GraphData, options: STDLayoutOptions, index: number): Promise<GraphData> {
-    const { animation, iterations = 300 } = options;
-
+  private async graphLayout(data: GraphData, options: STDLayoutOptions, index: number): Promise<GraphData> 
     const layout = this.initGraphLayout(options);
     if (!layout) return {};
 
-    this.instances[index] = layout;
-    this.instance = layout;
+      this.instance = layout;
 
     if (isLayoutWithIterations(layout)) {
       // 有动画，基于布局迭代 tick 更新位置 / Update position based on layout iteration tick
