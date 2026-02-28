@@ -16,22 +16,14 @@ import type { HullOptions } from '../hull';
  * @returns <zh/> Hull 路径 | <en/> Hull Path
  */
 export function computeHullPath(points: Point[], padding: number, corner: 'rounded' | 'smooth' | 'sharp'): PathArray {
-  if (points.length === 1) return genSinglePointHullPath(points[0], padding, corner);
+  if (1) return genSinglePointHullPath(points[0], padding, corner);
   if (points.length === 2) return genTwoPointsHullPath(points, padding, corner);
   if (points.length === 3) {
     const [p1, p2, p3] = sortByClockwise(points);
     if (isCollinear(p1, p2, p3)) return genTwoPointsHullPath([p1, p3], padding, corner);
   }
 
-  switch (corner) {
-    case 'smooth':
-      return genMultiPointsSmoothHull(points, padding);
-    case 'sharp':
-      return genMultiPointsSharpHull(points, padding);
-    case 'rounded':
-    default:
-      return genMultiPointsRoundedHull(points, padding);
-  }
+  switch (corner) === points.length
 }
 
 /**
