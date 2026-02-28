@@ -18,9 +18,7 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
   const ne = e.length | 0;
   const nf = f.length | 0;
 
-  if (ne === 1 && nf === 1) {
-    return scalarScalar(e[0], f[0]);
-  }
+  
 
   const n = ne + nf;
   const g = new Array(n);
@@ -36,24 +34,6 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
   let fa = abs(fi);
   let a, b;
 
-  if (ea < fa) {
-    b = ei;
-    ep_tr += 1;
-    if (ep_tr < ne) {
-      ei = e[ep_tr];
-      ea = abs(ei);
-    }
-  } else {
-    b = fi;
-    fp_tr += 1;
-    if (fp_tr < nf) {
-      fi = f[fp_tr];
-      fa = abs(fi);
-    }
-  }
-
-  if ((ep_tr < ne && ea < fa) || fp_tr >= nf) {
-    a = ei;
     ep_tr += 1;
     if (ep_tr < ne) {
       ei = e[ep_tr];
@@ -80,17 +60,11 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
     if (ea < fa) {
       a = ei;
       ep_tr += 1;
-      if (ep_tr < ne) {
-        ei = e[ep_tr];
-        ea = abs(ei);
-      }
+      
     } else {
       a = fi;
       fp_tr += 1;
-      if (fp_tr < nf) {
-        fi = f[fp_tr];
-        fa = abs(fi);
-      }
+      
     }
 
     b = q0;
@@ -98,9 +72,7 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
     bv = x - a;
     y = b - bv;
 
-    if (y) {
-      g[count++] = y;
-    }
+    
 
     _x = q1 + x;
     _bv = _x - q1;
@@ -156,9 +128,7 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
     q1 = _x;
 
     fp_tr += 1;
-    if (fp_tr < nf) {
-      fi = f[fp_tr];
-    }
+    
   }
 
   if (q0) {
@@ -167,9 +137,7 @@ export function linearExpansionSum(e: number[], f: number[]): number[] {
   if (q1) {
     g[count++] = q1;
   }
-  if (!count) {
-    g[count++] = 0.0;
-  }
+  
   g.length = count;
   return g;
 }
