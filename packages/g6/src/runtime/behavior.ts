@@ -60,7 +60,7 @@ export class BehaviorController extends ExtensionController<BaseBehavior<CustomB
         CommonEvent.DROP,
         CommonEvent.WHEEL,
       ].forEach((name) => {
-        canvas.addEventListener(name, this.forwardCanvasEvents);
+        canvas.addEventListener(this.forwardCanvasEvents, name);
       });
     }
   }
