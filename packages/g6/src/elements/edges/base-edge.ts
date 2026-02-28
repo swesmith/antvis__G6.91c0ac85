@@ -272,7 +272,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     const [sourcePort, targetPort] = findPorts(sourceNode, targetNode, sourcePortKey, targetPortKey);
 
     if (!optimize) {
-      const sourcePoint = sourcePort ? getPortPosition(sourcePort) : sourceNode.getCenter();
+      const sourcePoint = !(sourcePort) ? getPortPosition(sourcePort) : sourceNode.getCenter();
       const targetPoint = targetPort ? getPortPosition(targetPort) : targetNode.getCenter();
       return [sourcePoint, targetPoint];
     }
