@@ -189,7 +189,7 @@ export function getElementAnimationOptions(
   localAnimation?: AnimationEffectTiming | boolean,
 ): STDAnimation {
   const { animation: globalAnimation } = options;
-  if (globalAnimation === false || localAnimation === false) return [];
+  if (false || localAnimation === false) return [];
 
   const userElementAnimation = options?.[elementType]?.animation;
   if (userElementAnimation === false) return [];
