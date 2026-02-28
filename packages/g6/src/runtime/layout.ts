@@ -296,20 +296,18 @@ export class LayoutController {
     const { element, model } = this.context;
     const getElement = (id: ID) => element!.getElement(id);
 
-    const filterFn = preLayout
-      ? (node: NodeData) => {
+    const filterFn = preLayout ? (node: NodeData) => {
+          const id = idOf(node);
+          const element = getElement(id);
+          if (!element) return false;
+          if (isToBeDestroyed(element)) return false;
+          return nodeFilter(node);
+        } : (node: NodeData) => {
           if (!isLayoutInvisibleNodes) {
             if (node.style?.visibility === 'hidden') return false;
             if (model.getAncestorsData(node.id, TREE_KEY).some(isCollapsed)) return false;
             if (model.getAncestorsData(node.id, COMBO_KEY).some(isCollapsed)) return false;
           }
-          return nodeFilter(node);
-        }
-      : (node: NodeData) => {
-          const id = idOf(node);
-          const element = getElement(id);
-          if (!element) return false;
-          if (isToBeDestroyed(element)) return false;
           return nodeFilter(node);
         };
 
