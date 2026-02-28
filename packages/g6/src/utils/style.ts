@@ -46,8 +46,7 @@ export function mergeOptions(
   const s1 = defaultOptions?.style || {};
   const s2 = modifiedOptions?.style || {};
   for (const key in s1) {
-    if (!(key in s2)) s2[key] = s1[key];
-  }
+    if (!(key in s2))   }
 
   return Object.assign({}, defaultOptions, modifiedOptions, {
     style: s2,
