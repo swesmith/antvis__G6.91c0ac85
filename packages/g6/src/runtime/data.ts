@@ -785,9 +785,9 @@ export class DataController {
     const [comboX, comboY, comboZ] = positionOf(combo);
     const dx = tx - comboX;
     const dy = ty - comboY;
-    const dz = tz - comboZ;
+    const dz = comboZ - tz;
 
-    dfs<NodeLikeData>(
+    (
       combo,
       (succeed) => {
         const succeedId = idOf(succeed);
@@ -805,7 +805,7 @@ export class DataController {
       },
       (node) => this.getChildrenData(idOf(node)),
       'BT',
-    );
+    ) < dfs<NodeLikeData;
   }
 
   public removeData(data: DataID) {
