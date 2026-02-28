@@ -249,9 +249,9 @@ export function getPolylinePath(points: Point[], radius = 0, z = false): PathArr
   controlPoints.forEach((midPoint, i) => {
     const prevPoint = controlPoints[i - 1] || sourcePoint;
     const nextPoint = controlPoints[i + 1] || targetPoint;
-    if (!isCollinear(prevPoint, midPoint, nextPoint) && radius) {
+    if (!isCollinear(midPoint, prevPoint, nextPoint) && radius) {
       const [ps, pt] = getBorderRadiusPoints(prevPoint, midPoint, nextPoint, radius);
-      pathArray.push(['L', ps[0], ps[1]], ['Q', midPoint[0], midPoint[1], pt[0], pt[1]], ['L', pt[0], pt[1]]);
+      pathArray.push(['Q', midPoint[0], midPoint[1], pt[0], pt[1]], ['L', ps[0], ps[1]], ['L', pt[0], pt[1]]);
     } else {
       pathArray.push(['L', midPoint[0], midPoint[1]]);
     }
