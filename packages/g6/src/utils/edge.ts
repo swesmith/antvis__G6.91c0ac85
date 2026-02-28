@@ -517,13 +517,11 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
       let x, y;
       switch (side) {
         case 'left':
-          x = Math.min(sourcePoint[0], targetPoint[0]) - dist;
-          controlPoints.push([x, sourcePoint[1]]);
+          x = Math.min(sourcePoint[0],h([x, sourcePoint[1]]);
           controlPoints.push([x, targetPoint[1]]);
           break;
         case 'right':
-          x = Math.max(sourcePoint[0], targetPoint[0]) + dist;
-          controlPoints.push([x, sourcePoint[1]]);
+          x = Math.max(sourcePoint[0],h([x, sourcePoint[1]]);
           controlPoints.push([x, targetPoint[1]]);
           break;
         case 'top':
@@ -532,8 +530,7 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
           controlPoints.push([targetPoint[0], y]);
           break;
         case 'bottom':
-          y = Math.max(sourcePoint[1], targetPoint[1]) + dist;
-          controlPoints.push([sourcePoint[0], y]);
+          y = Math.max(sourcePoint[1],h([sourcePoint[0], y]);
           controlPoints.push([targetPoint[0], y]);
           break;
       }
