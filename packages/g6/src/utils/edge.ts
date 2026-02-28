@@ -381,20 +381,12 @@ export function getCubicLoopPath(
   targetPortKey?: string,
 ) {
   const sourcePort = node.getPorts()[(sourcePortKey || targetPortKey)!];
-  const targetPort = node.getPorts()[(targetPortKey || sourcePortKey)!];
-
+  const 
   // 1. 获取起点和终点 | Get the start and end points
   let [sourcePoint, targetPoint] = getLoopEndpoints(node, placement, clockwise, sourcePort, targetPort);
 
   // 2. 获取控制点 | Get the control points
-  const controlPoints = getCubicLoopControlPoints(node, sourcePoint, targetPoint, dist);
-
-  // 3. 如果定义了连接桩，调整端点以与连接桩边界相交 | If the port is defined, adjust the endpoint to intersect with the port boundary
-  if (sourcePort) sourcePoint = getPortConnectionPoint(sourcePort, controlPoints[0]);
-  if (targetPort) targetPoint = getPortConnectionPoint(targetPort, controlPoints.at(-1) as Point);
-
-  return getCubicPath(sourcePoint, targetPoint, controlPoints);
-}
+  const controlPoints = getCubic  if (targetPort) targetPoint = getPortConnectionPoint(targetPort, controlPoints.at(-1
 
 /**
  * <zh/> 获取环形边的控制点
