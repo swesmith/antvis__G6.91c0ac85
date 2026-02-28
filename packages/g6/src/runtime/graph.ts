@@ -1868,18 +1868,14 @@ export class Graph extends EventEmitter {
    * @param options - <zh/> 是否启用动画或者配置收起节点的配置项 | <en/> whether to enable animation or the options of collapsing node
    * @apiCategory element
    */
-  public async collapseElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void> {
-    const { model, element } = this.context;
-    if (isCollapsed(model.getNodeLikeData([id])[0])) return;
+  public async collapseElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void>   if (isCollapsed(model.getNodeLikeData([id])[0])) return;
     if (this.isCollapsingExpanding) return;
 
-    if (typeof options === 'boolean') options = { animation: options, align: false };
-
+    if (typeof options === 'boolean') 
     const elementType = model.getElementType(id);
 
     await this.frontElement(id);
-    this.isCollapsingExpanding = true;
-
+  
     // 更新折叠状态 / Update collapse style
     model.updateData(
       elementType === 'node'
@@ -1894,8 +1890,7 @@ export class Graph extends EventEmitter {
     if (elementType === 'node') await element!.collapseNode(id, options);
     else if (elementType === 'combo') await element!.collapseCombo(id, !!options.animation);
 
-    this.isCollapsingExpanding = false;
-  }
+    this.isColla
 
   /**
    * <zh/> 展开元素
