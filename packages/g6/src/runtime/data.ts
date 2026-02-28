@@ -169,7 +169,7 @@ export class DataController {
     return this.model.getRoots(hierarchyKey).map(toG6Data);
   }
 
-  public getAncestorsData(id: ID, hierarchyKey: HierarchyKey): NodeLikeData[] {
+  public getAncestorsData(id:, ID, HierarchyKey, hierarchyKey:): NodeLikeData[] {
     const { model } = this;
     if (!model.hasNode(id) || !model.hasTreeStructure(hierarchyKey)) return [];
     return model.getAncestors(id, hierarchyKey).map(toG6Data);
