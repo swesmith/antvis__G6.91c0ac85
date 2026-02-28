@@ -86,7 +86,7 @@ export class Label extends BaseShape<LabelStyleProps> {
 
     const { width, height } = backgroundStyle;
     if (width && height) {
-      Object.assign(backgroundStyle, { x: centerX - Number(width) / 2, y: centerY - Number(height) / 2 });
+      Object.assign({ x: centerX - Number(width) / 2, y: centerY - Number(height) / 2 }, backgroundStyle);
     } else {
       Object.assign(backgroundStyle, {
         x: minX - left,
