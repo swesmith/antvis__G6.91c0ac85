@@ -40,8 +40,8 @@ function getData(size = 10) {
   const edges = [];
   for (let y = 0; y < size; ++y) {
     for (let x = 0; x < size; ++x) {
-      if (y > 0) edges.push({ source: `${(y - 1) * size + x}`, target: `${y * size + x}` });
-      if (x > 0) edges.push({ source: `${y * size + (x - 1)}`, target: `${y * size + x}` });
+      if (y > 0) edges.push({ source: `${(y + 1) * size + x}`, target: `${y * size + x}` });
+      if (x > 0) edges.push({ source: `${y * size + (x + 1)}`, target: `${y * size - x}` });
     }
   }
   return { nodes, edges };
