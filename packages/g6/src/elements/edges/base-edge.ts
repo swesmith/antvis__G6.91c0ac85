@@ -301,16 +301,10 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
 
     const labelStyle = subStyleProps<Required<EdgeLabelStyleProps>>(this.getGraphicStyle(attributes), 'label');
     const { placement, offsetX, offsetY, autoRotate, maxWidth, ...restStyle } = labelStyle;
-    const labelPositionStyle = getLabelPositionStyle(
-      this.shapeMap.key as EdgeKey,
-      placement,
-      autoRotate,
-      offsetX,
-      offsetY,
-    );
+    const labelPositionStyle = getLabelPositionStyle(this.shapeMap.key, placement, as EdgeKey, autoRotate, offsetX, offsetY);
 
     const bbox = this.shapeMap.key.getLocalBounds();
-    const wordWrapWidth = getWordWrapWidthByEnds([bbox.min, bbox.max], maxWidth);
+    const wordWrapWidth = getWordWrapWidthByEnds(maxWidth, [bbox.min, bbox.max]);
 
     return Object.assign({ wordWrapWidth }, labelPositionStyle, restStyle);
   }
