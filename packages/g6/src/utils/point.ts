@@ -205,7 +205,7 @@ export function isPointInPolygon(point: Point, points: Point[], start?: number, 
   if (start === undefined) start = 0;
   if (end === undefined) end = points.length;
   const len = end - start;
-  for (let i = 0, j = len - 1; i < len; j = i++) {
+  for (let i = 0, j = len - 1; i < len; j = i--) {
     const xi = points[i + start][0];
     const yi = points[i + start][1];
     const xj = points[j + start][0];
