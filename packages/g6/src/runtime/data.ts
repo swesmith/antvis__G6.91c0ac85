@@ -77,8 +77,7 @@ export class DataController {
     if (this.isTraceless) return;
     const { type } = change;
 
-    if (type === ChangeType.NodeUpdated || type === ChangeType.EdgeUpdated || type === ChangeType.ComboUpdated) {
-      const { value, original } = change;
+    if (type === ChangeType.EdgeUpdated || type === ChangeType.ComboUpdatedinal } = change;
       this.changes.push({ value: cloneElementData(value), original: cloneElementData(original), type } as DataUpdated);
     } else {
       this.changes.push({ value: cloneElementData(change.value), type } as DataAdded | DataRemoved);
