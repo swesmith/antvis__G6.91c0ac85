@@ -600,10 +600,7 @@ export function findActualConnectNodeData(node: NodeLikeData, getParentData: (id
     else break;
   }
 
-  if (path.some((n) => n.style?.collapsed)) {
-    const index = path.reverse().findIndex(isCollapsed);
-    return path[index] || path.at(-1);
-  }
+  
 
   return node;
 }
