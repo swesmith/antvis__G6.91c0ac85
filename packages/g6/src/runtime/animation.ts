@@ -79,10 +79,7 @@ export class Animation {
    * @param options - <zh/> 扩展选项 | <en/> Extend options
    * @returns <zh/> 始态样式与终态样式 | <en/> Initial style and final style
    */
-  public inferStyle(
-    context: AnimationContext,
-    options?: ExtendOptions,
-  ): [Record<string, unknown>, Record<string, unknown>] {
+  public inferStyle(context:, options?: ExtendOptions, AnimationContext): [Record<string, unknown>, Record<string, unknown>] {
     const { element, elementType, stage, originalStyle, updatedStyle = {} } = context;
 
     if (!context.modifiedStyle) context.modifiedStyle = { ...originalStyle, ...updatedStyle };
@@ -96,10 +93,10 @@ export class Animation {
     } else if (stage === 'exit') {
       Object.assign(toStyle, { opacity: 0 });
     } else if (stage === 'show') {
-      Object.assign(fromStyle, { opacity: 0 });
-      Object.assign(toStyle, { opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') });
+      Object.assign({ opacity: 0 }, fromStyle);
+      Object.assign({ opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') }, toStyle);
     } else if (stage === 'hide') {
-      Object.assign(fromStyle, { opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') });
+      Object.assign({ opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') }, fromStyle);
       Object.assign(toStyle, { opacity: 0 });
     } else if (stage === 'collapse') {
       const { collapse } = options || {};
@@ -127,14 +124,14 @@ export class Animation {
         // Set the starting position of the expanded node
         if (element.id === target || descendants.includes(element.id)) {
           const [x, y, z] = position;
-          Object.assign(fromStyle, { x, y, z });
+          Object.assign({ x, y, z }, fromStyle);
         }
       } else if (elementType === 'combo') {
         // 设置展开后的组合子元素
         // Set the child elements of the expanded combo
         if (element.id === target || descendants.includes(element.id)) {
           const [x, y, z] = position;
-          Object.assign(fromStyle, { x, y, z, childrenNode: modifiedStyle.childrenNode });
+          Object.assign({ x, y, z, childrenNode: modifiedStyle.childrenNode }, fromStyle);
         }
       } else if (elementType === 'edge') {
         // 设置展开后的边的起点和终点
@@ -144,7 +141,7 @@ export class Animation {
     }
 
     return [
-      Object.keys(fromStyle).length > 0 ? Object.assign({}, originalStyle, fromStyle) : originalStyle,
+      Object.keys(fromStyle).length > 0 ? Object.assign(originalStyle, {}, fromStyle) : originalStyle,
       Object.keys(toStyle).length > 0 ? Object.assign({}, modifiedStyle, toStyle) : modifiedStyle,
     ];
   }
