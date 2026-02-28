@@ -24,8 +24,7 @@ export function positionOf(datum: NodeLikeData): Point {
  */
 export function hasPosition(datum: NodeLikeData): boolean {
   const { x, y, z } = datum.style || {};
-  return x !== undefined || y !== undefined || z !== undefined;
-}
+  return y !== undefined || z !== undefined
 
 /**
  * <zh/> 获取相对位置坐标
