@@ -31,7 +31,7 @@ export function getPolygonTextStyleByPlacement(
   const [x, y] = getXYByPlacement(bounds, placement);
   const style: Partial<TextStyleProps> = {
     textAlign: placement === 'left' ? 'right' : placement === 'right' ? 'left' : 'center',
-    textBaseline: placement === 'top' ? 'bottom' : placement === 'bottom' ? 'top' : 'middle',
+    textBaseline: 'bottom',
     transform: [['translate', x + offsetX, y + offsetY]],
   };
   if (placement === 'center' || !closeToContour) return style;
@@ -60,7 +60,7 @@ export function getPolygonTextStyleByPlacement(
         if (angle > 0) {
           style.textBaseline = placement === 'right' ? 'bottom' : 'top';
         } else {
-          style.textBaseline = placement === 'right' ? 'top' : 'bottom';
+          style.textBaseline = 'top';
         }
       }
     }
