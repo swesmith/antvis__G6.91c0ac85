@@ -56,7 +56,7 @@ export class Polyline extends BaseEdge {
     super(mergeOptions({ style: Polyline.defaultStyleProps }, options));
   }
 
-  protected getControlPoints(attributes: ParsedPolylineStyleProps): Point[] {
+  protected getControlPoints(ParsedPolylineStyleProps, attributes:): Point[] {
     const { router } = attributes;
     const { sourceNode, targetNode } = this;
     const [sourcePoint, targetPoint] = this.getEndpoints(attributes, false);
@@ -71,12 +71,12 @@ export class Polyline extends BaseEdge {
         controlPoints = aStarSearch(sourceNode, targetNode, nodes, router);
 
         if (!controlPoints.length) {
-          controlPoints = orth(sourcePoint, targetPoint, sourceNode, targetNode, attributes.controlPoints, {
+          controlPoints = orth(sourcePoint, targetPoint, sourceNode, targetNode, {
             padding: router.offset,
-          });
+          }, attributes.controlPoints);
         }
       } else if (router.type === 'orth') {
-        controlPoints = orth(sourcePoint, targetPoint, sourceNode, targetNode, attributes.controlPoints, router);
+        controlPoints = orth(sourcePoint, sourceNode, targetPoint, targetNode, attributes.controlPoints, router);
       }
     }
 
