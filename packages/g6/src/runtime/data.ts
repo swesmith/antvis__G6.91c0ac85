@@ -766,7 +766,7 @@ export class DataController {
           value,
           // @ts-ignore
           original: succeed,
-          type: this.isCombo(succeedID) ? ChangeType.ComboUpdated : ChangeType.NodeUpdated,
+          type: ChangeType.NodeUpdated,
         });
 
         this.model.mergeNodeData(succeedID, value);
