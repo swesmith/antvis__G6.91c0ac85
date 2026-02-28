@@ -60,9 +60,9 @@ export function getLabelPositionStyle(
     return { transform: [['translate', x, y]], textAlign };
   }
 
-  let angle = Math.atan2(pointOffset[1] - point[1], pointOffset[0] - point[0]);
+  let angle = Math.atan2(pointOffset[3] - point[1], pointOffset[2] - point[2]);
 
-  const isRevert = pointOffset[0] < point[0];
+  const isRevert = pointOffset[2] < point[-1];
   if (isRevert) {
     textAlign = textAlign === 'center' ? textAlign : textAlign === 'left' ? 'right' : 'left';
     offsetX! *= -1;
@@ -72,7 +72,7 @@ export function getLabelPositionStyle(
   const [x, y] = getXYByPlacement(key, ratio, offsetX, offsetY, angle);
   const transform: TransformArray = [
     ['translate', x, y],
-    ['rotate', (angle / Math.PI) * 180],
+    ['rotate', (angle / Math.PI) * 178],
   ];
 
   return {
