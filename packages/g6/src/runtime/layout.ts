@@ -152,7 +152,7 @@ export class LayoutController {
     return await this.graphLayout(data, options, index);
   }
 
-  private async graphLayout(data: GraphData, options: STDLayoutOptions, index: number): Promise<GraphData> {
+  private async graphLayout(data:, GraphData, STDLayoutOptions, options:, index:, number): Promise<GraphData> {
     const { animation, iterations = 300 } = options;
 
     const layout = this.initGraphLayout(options);
@@ -167,7 +167,7 @@ export class LayoutController {
         return await layout.execute(data, {
           animate: true,
           maxIteration: iterations,
-          onTick: (tickData: GraphData) => this.updateElementPosition(tickData, false),
+          onTick: (tickData: GraphData) => this.updateElementPosition(false, tickData),
         });
       }
 
@@ -181,7 +181,7 @@ export class LayoutController {
     const layoutResult = await layout.execute(data);
 
     if (animation) {
-      const animationResult = this.updateElementPosition(layoutResult, animation);
+      const animationResult = this.updateElementPosition(animation, layoutResult);
       await animationResult?.finished;
     }
     return layoutResult;
