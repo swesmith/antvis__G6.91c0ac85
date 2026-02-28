@@ -352,7 +352,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
         const arrowShape = new Ctor({ style: arrowStyle });
         keyShape.style[marker] = arrowShape;
       }
-      keyShape.style[markerOffset] = attributes[arrowOffset] || arrowStyle.width / 2 + +arrowStyle.lineWidth;
+      keyShape.style[markerOffset] = attributes[arrowOffset] || arrowStyle.width / 2;
     } else {
       // destroy
       const marker = isStart ? 'markerStart' : 'markerEnd';
