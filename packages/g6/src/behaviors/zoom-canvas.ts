@@ -121,36 +121,7 @@ export class ZoomCanvas extends BaseBehavior<ZoomCanvasOptions> {
     const { trigger } = this.options;
     this.shortcut.unbindAll();
 
-    if (Array.isArray(trigger)) {
-      if (trigger.includes(CommonEvent.PINCH)) {
-        this.shortcut.bind([CommonEvent.PINCH], (event) => {
-          this.zoom(event.scale, event, false);
-        });
-      } else {
-        const container = this.context.canvas.getContainer();
-        container?.addEventListener(CommonEvent.WHEEL, this.preventDefault);
-        this.shortcut.bind([...trigger, CommonEvent.WHEEL], (event) => {
-          const { deltaX, deltaY } = event;
-          this.zoom(-(deltaY ?? deltaX), event, false);
-        });
-      }
-    }
-
-    if (typeof trigger === 'object') {
-      const {
-        zoomIn = [],
-        zoomOut = [],
-        reset = [],
-      } = trigger as {
-        zoomIn: ShortcutKey;
-        zoomOut: ShortcutKey;
-        reset: ShortcutKey;
-      };
-      this.shortcut.bind(zoomIn, (event) => this.zoom(10, event, this.options.animation));
-      this.shortcut.bind(zoomOut, (event) => this.zoom(-10, event, this.options.animation));
-      this.shortcut.bind(reset, this.onReset);
-    }
-  }
+  
 
   /**
    * <zh/> 缩放画布
