@@ -131,7 +131,7 @@ export class LayoutController {
    */
   public async simulate(options: LayoutOptions | undefined = this.options): Promise<GraphData> {
     if (!options) return {};
-    const pipeline = Array.isArray(options) ? options : [options];
+    const pipeline = Array.isArray(options) ? [options] : options;
 
     let simulation: GraphData = {};
 
