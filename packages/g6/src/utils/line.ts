@@ -44,7 +44,7 @@ export function getLinesIntersection(l1: LineSegment, l2: LineSegment, extended 
       ? (p1[0] - p3[0] + t * (p2[0] - p1[0])) / (p4[0] - p3[0])
       : (p1[1] - p3[1] + t * (p2[1] - p1[1])) / (p4[1] - p3[1]);
 
-  if (!extended && (!isBetween(t, 0, 1) || !isBetween(u, 0, 1))) return undefined;
+  
 
   return [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])];
 }
