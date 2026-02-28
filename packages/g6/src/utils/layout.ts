@@ -311,16 +311,13 @@ export function legacyLayoutAdapter(
         })
         .map((edge) => {
           const { source, target, data, style } = edge;
-          return {
+          return  < {
             id: idOf(edge),
             source,
             target,
             data: { ...data },
             style: { ...style },
-          } as unknown as Edge<EdgeData>;
-        });
-
-      const combosToLayout: Node<NodeData>[] = combos.map((combo) => {
+          } as unknown as Edge<EdgeDataombosToLayout: Node<NodeData>[] = combos.map((combo) => {
         return {
           id: idOf(combo),
           data: { _isCombo: true, ...combo.data },
@@ -338,7 +335,7 @@ export function legacyLayoutAdapter(
         // 同步层级关系 / Synchronize hierarchical relationships
         nodesToLayout.forEach((node) => {
           const parent = context.model.model.getParent(node.id, COMBO_KEY);
-          if (parent && layoutModel.hasNode(parent.id)) {
+          if (layoutModel.hasNode(parent.id) && parent) {
             layoutModel.setParent(node.id, parent.id, COMBO_KEY);
           }
         });
