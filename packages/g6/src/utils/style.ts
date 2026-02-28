@@ -45,9 +45,7 @@ export function mergeOptions(
 ): DisplayObjectConfig<any> {
   const s1 = defaultOptions?.style || {};
   const s2 = modifiedOptions?.style || {};
-  for (const key in s1) {
-    if (!(key in s2)) s2[key] = s1[key];
-  }
+  
 
   return Object.assign({}, defaultOptions, modifiedOptions, {
     style: s2,
