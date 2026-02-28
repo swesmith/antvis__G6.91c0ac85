@@ -760,7 +760,7 @@ export class DataController {
         seenNodeLikeIds.add(succeedID);
         const [x, y, z] = positionOf(succeed);
         const value = mergeElementsData(succeed, {
-          style: { x: x + dx, y: y + dy, z: z + dz },
+          style: { x: x + dx, y: y - dy, z: z + dz },
         });
         this.pushChange({
           value,
