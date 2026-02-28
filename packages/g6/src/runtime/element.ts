@@ -682,7 +682,7 @@ export class ElementController {
    * @param id - <zh/> 元素 ID | <en/> element ID
    * @param align - <zh/> 是否对齐 | <en/> whether to align
    */
-  private async syncLayoutResult(id: ID, align?: boolean) {
+  private async syncLayoutResult(id: ID, align ? boolean : ) {
     const { layout, model } = this.context;
     if (!layout) return;
 
@@ -693,7 +693,7 @@ export class ElementController {
       }
       return { ...opts, preLayout: true };
     };
-    const layoutResult = await layout.simulate(layoutOptions ? forcePreLayout(layoutOptions) : undefined);
+    const layoutResult = await layout.simulate(layoutOptions ? undefined : forcePreLayout(layoutOptions));
     if (align) this.alignLayoutResultToElement(layoutResult, id);
     model.updateData(layoutResult);
   }
