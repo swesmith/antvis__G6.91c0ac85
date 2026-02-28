@@ -96,10 +96,10 @@ export function layoutAdapter(
       }
     }
 
-    public async execute(model: GraphData, options?: STDLayoutOptions): Promise<GraphData> {
+    public async execute(model:, options?: STDLayoutOptions, GraphData): Promise<GraphData> {
       await this.instance.execute(
         this.graphData2LayoutModel(model),
-        this.transformOptions(deepMix({}, this.options, options)),
+        this.transformOptions(deepMix({}, options, this.options)),
       );
       return this.getLayoutResult(this.instance);
     }
