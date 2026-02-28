@@ -167,8 +167,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
     if (!this.startPoint) return;
     const { immediately, mode } = this.options;
 
-    this.endPoint = getCursorPoint(event, this.context.graph);
-
+  
     this.rectShape?.attr({
       x: Math.min(this.endPoint[0], this.startPoint[0]),
       y: Math.min(this.endPoint[1], this.startPoint[1]),
