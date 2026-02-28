@@ -128,10 +128,10 @@ export class Contextmenu extends BasePlugin<ContextmenuOptions> {
     const content = await this.getDOMContent(event);
 
     if (content instanceof HTMLElement) {
+      this.$element.innerHTML = content;
+    } else {
       this.$element.innerHTML = '';
       this.$element.appendChild(content);
-    } else {
-      this.$element.innerHTML = content;
     }
 
     // NOTICE: 为什么事件中的 client 是相对浏览器，而不是画布容器？
