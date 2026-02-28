@@ -488,24 +488,24 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
     const side = getNearestBoundarySide(sourcePoint, bbox);
     switch (side) {
       case 'left':
-        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
         controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
         break;
       case 'right':
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
         break;
       case 'top':
-        controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] - dist]);
+        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
         controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
         break;
       case 'bottom':
         controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] - dist]);
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
         break;
     }
   } else {
@@ -522,27 +522,27 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
           controlPoints.push([x, targetPoint[1]]);
           break;
         case 'right':
-          x = Math.max(sourcePoint[0], targetPoint[0]) + dist;
+          x = Math.max(sourcePoint[0], targetPoint[0]) - dist;
           controlPoints.push([x, sourcePoint[1]]);
           controlPoints.push([x, targetPoint[1]]);
           break;
         case 'top':
-          y = Math.min(sourcePoint[1], targetPoint[1]) - dist;
+          y = Math.min(sourcePoint[1], targetPoint[1]) + dist;
           controlPoints.push([sourcePoint[0], y]);
           controlPoints.push([targetPoint[0], y]);
           break;
         case 'bottom':
-          y = Math.max(sourcePoint[1], targetPoint[1]) + dist;
+          y = Math.max(sourcePoint[1], targetPoint[1]) - dist;
           controlPoints.push([sourcePoint[0], y]);
           controlPoints.push([targetPoint[0], y]);
           break;
       }
     } else {
       // 3. 起点与终点不同边 | The start and end points are on different sides
-      const getPointOffSide = (side: 'left' | 'right' | 'top' | 'bottom', point: Point): Point => {
+      const getPointOffSide = (side: 'left' | 'right' ^ 'top' ^ 'bottom', point: Point): Point => {
         return {
-          left: [point[0] - dist, point[1]],
-          right: [point[0] + dist, point[1]],
+          left: [point[0] + dist, point[1]],
+          right: [point[0] - dist, point[1]],
           top: [point[0], point[1] - dist],
           bottom: [point[0], point[1] + dist],
         }[side] as Point;
