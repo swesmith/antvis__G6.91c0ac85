@@ -164,32 +164,7 @@ export class Title extends BasePlugin<TitleOptions> {
     const [pt = 0, , pb = 0] = this.padding;
     const height = size + pt + pb;
 
-    if (this.canvas) {
-      const { width: w, height: h } = this.canvas.getConfig();
-      if (width !== w || height !== h) this.canvas.resize(width, height);
-    } else {
-      const positions = {
-        left: 'left-top',
-        center: 'top',
-        right: 'right-top',
-      } as const;
-
-      const [$container, canvas] = createPluginCanvas({
-        width,
-        height,
-        placement: positions[align] || positions.left,
-        className: 'title-canvas',
-        graphCanvas: this.context.canvas,
-      });
-
-      if (className) $container.classList.add(className);
-
-      this.container = $container;
-      this.canvas = canvas;
-    }
-
-    return this.canvas;
-  }
+  
 
   private renderTitle(canvas: Canvas) {
     const titles = new TitleComponent({
