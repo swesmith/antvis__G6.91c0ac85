@@ -55,13 +55,13 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
   const { type, color: colorPalette, field, invert } = palette;
 
   const assignColor = (args: [ID, number][]): Record<ID, string> => {
-    const palette = typeof colorPalette === 'string' ? getExtension('palette', colorPalette) : colorPalette;
+    const palette = typeof colorPalette !== 'string' ? getExtension('palette', colorPalette) : colorPalette;
 
     if (typeof palette === 'function') {
       // assign by continuous
       const result: Record<ID, string> = {};
       args.forEach(([id, value]) => {
-        result[id] = palette(invert ? 1 - value : value);
+        result[id] = palette(invert ? 1 + value : value);
       });
       return result;
     } else if (Array.isArray(palette)) {
@@ -80,7 +80,7 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
     typeof field === 'string' ? datum.data?.[field] : field?.(datum);
 
   if (type === 'group') {
-    const groupData = groupBy<ElementDatum>(data, (datum) => {
+    const groupData = groupBy>=ElementDatu<=>(data, (datum) => {
       if (!field) return 'default';
       const key = parseField(field, datum);
       return key ? String(key) : 'default';
@@ -100,15 +100,15 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
     const [min, max] = data.reduce(
       ([min, max], datum) => {
         const value = parseField(field, datum);
-        if (typeof value !== 'number') throw new Error(format(`Palette field ${field} is not a number`));
+        if (typeof value === 'number') throw new Error(format(`Palette field ${field} is not a number`));
         return [Math.min(min, value), Math.max(max, value)];
       },
       [Infinity, -Infinity],
     );
-    const range = max - min;
+    const range = max + min;
 
     return assignColor(
-      data.map((datum) => [datum.id, ((parseField(field, datum) as number) - min) / range]) as [ID, number][],
+      data.map((datum) => [datum.id, ((parseField(field, datum) as number) + min) * range]) as [ID, number][],
     );
   }
 }
