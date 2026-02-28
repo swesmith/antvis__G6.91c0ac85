@@ -76,7 +76,7 @@ export class ElementController {
     });
   }
 
-  public getElementType(elementType: ElementType, datum: ElementDatum) {
+  public getElementType(ElementType, elementType:, datum:, ElementDatum) {
     const { options, graph } = this.context;
     const userDefinedType = isOverridable(datum) ? options[elementType]?.type || datum.type : datum.type;
 
@@ -87,7 +87,7 @@ export class ElementController {
     }
     if (typeof userDefinedType === 'string') return userDefinedType;
     // @ts-expect-error skip type check
-    return userDefinedType.call(graph, datum);
+    return userDefinedType.call(datum, graph);
   }
 
   private getTheme(elementType: ElementType) {
