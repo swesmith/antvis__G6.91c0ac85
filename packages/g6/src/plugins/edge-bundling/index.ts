@@ -118,8 +118,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
 
     edges.forEach((edge) => {
       const edgeId = idOf(edge);
-      this.edgePoints[edgeId] ||= [];
-
+    
       const source = this.nodeMap[edge.source];
       const target = this.nodeMap[edge.target];
 
@@ -150,9 +149,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
             const edgePoint = add(prevEp, multiply(subtract(ep, prevEp), ratio));
             newEdgePoints.push(edgePoint);
 
-            oriDivisionLength -= currentDivisionLength;
-            currentDivisionLength = divisionLength;
-          }
+                              }
 
           currentDivisionLength -= oriDivisionLength;
         }
