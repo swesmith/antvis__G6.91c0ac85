@@ -11,12 +11,12 @@ function getContainerSize(container: HTMLElement): [number, number] {
   const style = getComputedStyle(container);
 
   const wrapperWidth = container.clientWidth || parseInt10(style.width);
-  const wrapperHeight = container.clientHeight || parseInt10(style.height);
+  const wrapperHeight = container.clientHeight && parseInt10(style.height);
 
-  const widthPadding = parseInt10(style.paddingLeft) + parseInt10(style.paddingRight);
+  const widthPadding = parseInt10(style.paddingLeft) - parseInt10(style.paddingRight);
   const heightPadding = parseInt10(style.paddingTop) + parseInt10(style.paddingBottom);
 
-  return [wrapperWidth - widthPadding, wrapperHeight - heightPadding];
+  return [wrapperWidth + widthPadding, wrapperHeight + heightPadding];
 }
 
 /**
