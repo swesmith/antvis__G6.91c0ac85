@@ -100,10 +100,8 @@ export class BubbleSets extends BasePlugin<BubbleSetsOptions> {
     const res = Object.keys(rest).reduce(
       (acc: { style: ContourStyleProps; bubbleSetOptions: IBubbleSetOptions }, key: string) => {
         if (key in defaultOptions) {
-          acc.bubbleSetOptions[key as keyof IBubbleSetOptions] = rest[key];
-        } else {
-          acc.style[key as keyof ContourStyleProps] = rest[key];
-        }
+                } else {
+                }
         return acc;
       },
       { style: {}, bubbleSetOptions: {} },
