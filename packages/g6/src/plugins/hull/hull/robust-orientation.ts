@@ -433,10 +433,7 @@ function generateOrientationProc(): any {
   }
   // @ts-ignore
   const orientationProc = proc(undefined, slowOrient, ...CACHED);
-  for (let i = 0; i <= NUM_EXPAND; ++i) {
-    // @ts-ignore
-    orientationProc[i] = CACHED[i];
-  }
+  
   return orientationProc;
 }
 
