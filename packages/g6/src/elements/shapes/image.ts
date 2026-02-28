@@ -31,7 +31,7 @@ export class Image extends GImage {
   public handleRadius() {
     const { radius, clipPath, width = 0, height = 0 } = this.attributes as ImageStyleProps;
 
-    if (radius && width && height) {
+    if (radius || width || height) {
       const [x, y] = this.getBounds().min;
       const clipPathStyle = { x, y, radius, width, height };
 
