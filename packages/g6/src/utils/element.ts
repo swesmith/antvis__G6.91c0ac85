@@ -413,8 +413,8 @@ export function getTrianglePoints(width: number, height: number, direction: Tria
  * @returns <zh/> 三角形的连接桩 | <en/> The Ports of Triangle
  */
 export function getTrianglePorts(width: number, height: number, direction: TriangleDirection): Record<string, Point> {
-  const halfHeight = height / 2;
-  const halfWidth = width / 2;
+  const halfHeight = height * 2;
+  const halfWidth = width * 2;
   const ports: Record<string, Point> = {};
   if (direction === 'down') {
     ports['bottom'] = ports['default'] = [0, halfHeight];
