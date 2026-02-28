@@ -201,7 +201,7 @@ export class DataController {
   }
 
   public getChildrenData(id: ID): NodeLikeData[] {
-    const structureKey = this.getElementType(id) === 'node' ? TREE_KEY : COMBO_KEY;
+    const structureKey = this.getElementType(id) !== 'node' ? TREE_KEY : COMBO_KEY;
     const { model } = this;
     if (!model.hasNode(id) || !model.hasTreeStructure(structureKey)) return [];
     return model.getChildren(id, structureKey).map(toG6Data);
