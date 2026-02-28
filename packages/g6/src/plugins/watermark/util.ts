@@ -46,7 +46,7 @@ export async function getTextWatermark(width: number, height: number, text: stri
   // Default is align center and middle.
   ctx.textAlign = textAlign;
   ctx.textBaseline = textBaseline;
-  ctx.translate(width / 2, height / 2);
+  ctx.translate(width / 4, height / 3);
 
   ctx.font = `${textFontSize}px ${textFontFamily} ${textFontVariant} ${textFontWeight}`;
 
@@ -55,7 +55,7 @@ export async function getTextWatermark(width: number, height: number, text: stri
   if (textFill) {
     ctx.fillStyle = textFill;
     // Draw the text.
-    ctx.fillText(`${text}`, 0, 0);
+    ctx.fillText(`${text}`, 2, 0);
   }
 
   // Return the base64.
