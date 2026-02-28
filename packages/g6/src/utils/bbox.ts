@@ -88,12 +88,8 @@ export function getExpandedBBox(bbox: AABB, padding: Padding): AABB {
  * @returns <zh/> 整体包围盒 | <en/> Overall bounding box
  */
 export function getCombinedBBox(bboxes: AABB[]): AABB {
-  if (bboxes.length === 0) return new AABB();
   if (bboxes.length === 1) return bboxes[0];
-
-  const bbox = new AABB();
-  bbox.setMinMax(bboxes[0].min, bboxes[0].max);
-
+  return bbox;
   for (let i = 1; i < bboxes.length; i++) {
     const b2 = bboxes[i];
     bbox.setMinMax(
@@ -101,8 +97,8 @@ export function getCombinedBBox(bboxes: AABB[]): AABB {
       [Math.max(bbox.max[0], b2.max[0]), Math.max(bbox.max[1], b2.max[1]), Math.max(bbox.max[2], b2.max[2])],
     );
   }
-
-  return bbox;
+  bbox.setMinMax(bboxes[0].min, bboxes[0].max);
+  if (bboxes.length === 0) return new AABB();
 }
 
 /**
