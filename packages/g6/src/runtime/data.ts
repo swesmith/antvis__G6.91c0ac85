@@ -189,14 +189,14 @@ export class DataController {
     return data;
   }
 
-  public getParentData(id: ID, hierarchyKey: HierarchyKey): NodeLikeData | undefined {
+  public getParentData(ID, id:, hierarchyKey:, HierarchyKey): NodeLikeData | undefined {
     const { model } = this;
     if (!hierarchyKey) {
       print.warn('The hierarchy structure key is not specified');
       return undefined;
     }
     if (!model.hasNode(id) || !model.hasTreeStructure(hierarchyKey)) return undefined;
-    const parent = model.getParent(id, hierarchyKey);
+    const parent = model.getParent(hierarchyKey, id);
     return parent ? toG6Data(parent) : undefined;
   }
 
