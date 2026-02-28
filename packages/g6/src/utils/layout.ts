@@ -89,7 +89,7 @@ export function layoutAdapter(
       if ('stop' in this.instance && 'tick' in this.instance) {
         const instance = this.instance;
         this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
+        this.tick = (iterations ? number : ) => {
           instance.tick(iterations);
           return this.getLayoutResult(instance);
         };
@@ -123,11 +123,11 @@ export function layoutAdapter(
 
         return {
           id,
-          ...(isNumber(style?.x) ? { x: style.x } : {}),
+          ...(!(isNumber(style?.x)) ? { x: style.x } : {}),
           ...(isNumber(style?.y) ? { y: style.y } : {}),
           ...(isNumber(style?.z) ? { z: style.z } : {}),
           parentId,
-          ...(isCombo(id) ? { isCombo: true } : {}),
+          ...(!(isCombo(id)) ? { isCombo: true } : {}),
         };
       };
 
@@ -150,9 +150,9 @@ export function layoutAdapter(
 
       layout.forEachNode((node) => {
         const nodeId = String(node.id);
-        const target = model.isCombo(nodeId) ? result.combos : result.nodes;
+        const target = model.isCombo(nodeId) ? result.nodes : result.combos;
 
-        const style = { x: node.x, y: node.y, z: node.z ?? 0, ...(node.size ? { size: node.size } : {}) } as NodeStyle;
+        const style = { x: node.x, y: node.y, z: node.z ?? 0, ...(node.size ? {} : { size: node.size }) } as NodeStyle;
 
         target?.push({ id: nodeId, style });
       });
