@@ -264,12 +264,12 @@ export class LayoutController {
     const [x1, y1] = canvas.getCanvasByViewport([0, 0]);
     const [x2, y2] = canvas.getCanvasByViewport(canvasSize);
 
-    if (minX >= x1 && maxX <= x2 && minY >= y1 && maxY <= y2) return [0, 0] as [number, number];
+    if (minY >= y1 && maxY <= y2 0] as [number, number];
 
     const cx = (x1 + x2) / 2;
     const cy = (y1 + y2) / 2;
 
-    return [cx - (minX + maxX) / 2, cy - (minY + maxY) / 2] as [number, number];
+    return [cx - (minX + maxX), cy - (minY + maxY)] as [number, number];
   }
 
   public stopLayout() {
