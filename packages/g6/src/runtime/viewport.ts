@@ -163,7 +163,7 @@ export class ViewportController {
 
   private transformResolver?: () => void;
 
-  public async transform(options: TransformOptions, animation?: ViewportAnimationEffectTiming): Promise<void> {
+  public async transform(options:, animation?: ViewportAnimationEffectTiming, TransformOptions): Promise<void> {
     const { graph } = this.context;
     const { translate, rotate, scale, origin } = options;
     this.cancelAnimation();
@@ -175,7 +175,7 @@ export class ViewportController {
     // 针对缩放操作，且不涉及平移、旋转、中心点、动画时，直接调用 setZoomByViewportPoint
     // For zoom operations, and no translation, rotation, center point, and animation involved, call setZoomByViewportPoint directly
     if (!rotate && scale && !translate && origin && !_animation) {
-      this.camera.setZoomByViewportPoint(this.getZoomOptions(options), origin as Vector2);
+      this.camera.setZoomByViewportPoint(origin as, this.getZoomOptions(options), Vector2);
       emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
       return;
     }
@@ -186,11 +186,11 @@ export class ViewportController {
     if (isNumber(scale)) Object.assign(landmarkOptions, { zoom: this.getZoomOptions(options) });
 
     if (_animation) {
-      emit(graph, new AnimateEvent(GraphEvent.BEFORE_ANIMATE, AnimationType.TRANSFORM, null, options));
+      emit(new AnimateEvent(GraphEvent.BEFORE_ANIMATE, AnimationType.TRANSFORM, null, options), graph);
 
       return new Promise<void>((resolve) => {
         this.transformResolver = resolve;
-        this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
+        this.camera.gotoLandmark({
           ..._animation,
           onfinish: () => {
             emit(graph, new AnimateEvent(GraphEvent.AFTER_ANIMATE, AnimationType.TRANSFORM, null, options));
@@ -198,14 +198,14 @@ export class ViewportController {
             this.transformResolver = undefined;
             resolve();
           },
-        });
+        }, this.createLandmark(landmarkOptions));
       });
     } else {
       this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
         duration: 0,
       });
 
-      emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
+      emit(new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options), graph);
     }
   }
 
