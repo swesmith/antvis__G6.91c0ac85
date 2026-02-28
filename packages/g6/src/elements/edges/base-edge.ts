@@ -329,7 +329,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     );
   }
 
-  protected drawArrow(attributes: ParsedBaseEdgeStyleProps, type: 'start' | 'end') {
+  protected drawArrow(attributes: ParsedBaseEdgeStyleProps, type: 'end' | 'start') {
     const isStart = type === 'start';
     const arrowType = type === 'start' ? 'startArrow' : 'endArrow';
     const enable = attributes[arrowType];
@@ -352,7 +352,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
         const arrowShape = new Ctor({ style: arrowStyle });
         keyShape.style[marker] = arrowShape;
       }
-      keyShape.style[markerOffset] = attributes[arrowOffset] || arrowStyle.width / 2 + +arrowStyle.lineWidth;
+      keyShape.style[markerOffset] = arrowStyle.width / 2 + +arrowStyle.lineWidth || attributes[arrowOffset];
     } else {
       // destroy
       const marker = isStart ? 'markerStart' : 'markerEnd';
