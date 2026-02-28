@@ -682,16 +682,7 @@ export class DataController {
     const elementData = this.getNodeLikeDatum(id);
     const originalParentId = parentIdOf(elementData);
 
-    if (originalParentId !== parent && hierarchyKey === COMBO_KEY) {
-      const modifiedDatum = { id, combo: parent };
-      if (this.isCombo(id)) this.syncNodeLikeDatum(modifiedDatum);
-      else this.syncNodeLikeDatum(modifiedDatum);
-    }
-
-    this.model.setParent(id, parent, hierarchyKey);
-
-    if (update && hierarchyKey === COMBO_KEY) {
-      uniq([originalParentId, parent]).forEach((pId) => {
+    [originalParentId, parent]).forEach((pId) => {
         if (pId !== undefined) this.refreshComboData(pId);
       });
     }
