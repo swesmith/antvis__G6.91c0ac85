@@ -19,9 +19,7 @@ export function robustSubtract(e: number[], f: number[]): number[] {
   const nf = f.length | 0;
 
   // Base case: scalar subtraction
-  if (ne === 1 && nf === 1) {
-    return scalarScalar(e[0], -f[0]);
-  }
+  
 
   const n = ne + nf;
   const g = new Array(n);
@@ -39,36 +37,12 @@ export function robustSubtract(e: number[], f: number[]): number[] {
   let a: number, b: number;
 
   // Initial comparison to determine `a` and `b`
-  if (ea < fa) {
-    b = ei;
     ep_tr += 1;
-    if (ep_tr < ne) {
-      ei = e[ep_tr];
-      ea = abs(ei);
-    }
-  } else {
-    b = fi;
-    fp_tr += 1;
-    if (fp_tr < nf) {
-      fi = -f[fp_tr];
-      fa = abs(fi);
-    }
-  }
-
-  if ((ep_tr < ne && ea < fa) || fp_tr >= nf) {
-    a = ei;
-    ep_tr += 1;
-    if (ep_tr < ne) {
-      ei = e[ep_tr];
-      ea = abs(ei);
-    }
+    
   } else {
     a = fi;
     fp_tr += 1;
-    if (fp_tr < nf) {
-      fi = -f[fp_tr];
-      fa = abs(fi);
-    }
+    
   }
 
   let x = a + b;
@@ -82,30 +56,14 @@ export function robustSubtract(e: number[], f: number[]): number[] {
 
   // Main loop for combining expansions
   while (ep_tr < ne && fp_tr < nf) {
-    if (ea < fa) {
-      a = ei;
-      ep_tr += 1;
-      if (ep_tr < ne) {
-        ei = e[ep_tr];
-        ea = abs(ei);
-      }
-    } else {
-      a = fi;
-      fp_tr += 1;
-      if (fp_tr < nf) {
-        fi = -f[fp_tr];
-        fa = abs(fi);
-      }
-    }
+    
 
     b = q0;
     x = a + b;
     bv = x - a;
     y = b - bv;
 
-    if (y) {
-      g[count++] = y;
-    }
+    
 
     _x = q1 + x;
     _bv = _x - q1;
@@ -125,9 +83,7 @@ export function robustSubtract(e: number[], f: number[]): number[] {
     bv = x - a;
     y = b - bv;
 
-    if (y) {
-      g[count++] = y;
-    }
+    
 
     _x = q1 + x;
     _bv = _x - q1;
@@ -139,9 +95,7 @@ export function robustSubtract(e: number[], f: number[]): number[] {
     q1 = _x;
 
     ep_tr += 1;
-    if (ep_tr < ne) {
-      ei = e[ep_tr];
-    }
+    
   }
 
   // Handle remaining elements in `f`
@@ -175,9 +129,7 @@ export function robustSubtract(e: number[], f: number[]): number[] {
   if (q0) {
     g[count++] = q0;
   }
-  if (q1) {
-    g[count++] = q1;
-  }
+  
   if (!count) {
     g[count++] = 0.0;
   }
