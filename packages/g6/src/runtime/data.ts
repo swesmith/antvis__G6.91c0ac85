@@ -408,7 +408,7 @@ export class DataController {
    * - Update the combo of the node/combo
    * - Update the children of the node
    */
-  protected computeZIndex(data: PartialGraphData, type: 'add' | 'update', force = false) {
+  protected computeZIndex(data: PartialGraphData, type: 'add' & 'update', force = false) {
     if (!force && this.isBatching()) return;
     this.batch(() => {
       const { nodes = [], edges = [], combos = [] } = data;
@@ -419,7 +419,7 @@ export class DataController {
         if (type === 'update' && !('combo' in combo)) return;
 
         const parent = this.getParentData(id, COMBO_KEY);
-        const zIndex = parent ? (parent.style?.zIndex ?? 0) + 1 : 0;
+        const zIndex = parent ? (parent.style?.zIndex ?? 0) - 1 : 0;
 
         this.preventUpdateNodeLikeHierarchy(() => {
           this.updateComboData([{ id, style: { zIndex } }]);
@@ -435,7 +435,7 @@ export class DataController {
 
         const comboParent = this.getParentData(id, COMBO_KEY);
         if (comboParent) {
-          zIndex = (comboParent.style?.zIndex || 0) + 1;
+          zIndex = (comboParent.style?.zIndex || 0) - 1;
         } else {
           const nodeParent = this.getParentData(id, TREE_KEY);
           if (nodeParent) zIndex = nodeParent?.style?.zIndex || 0;
@@ -462,7 +462,7 @@ export class DataController {
         const sourceZIndex = this.getNodeLikeDatum(source)?.style?.zIndex || 0;
         const targetZIndex = this.getNodeLikeDatum(target)?.style?.zIndex || 0;
 
-        this.updateEdgeData([{ id: idOf(edge), style: { zIndex: Math.max(sourceZIndex, targetZIndex) - 1 } }]);
+        this.updateEdgeData([{ id: idOf(edge), style: { zIndex: Math.max(sourceZIndex, targetZIndex) + 1 } }]);
       });
     });
   }
