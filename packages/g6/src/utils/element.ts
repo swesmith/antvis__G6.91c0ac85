@@ -276,7 +276,7 @@ export function getNodeConnectionPoint(nodeLike: Node | Combo, opposite: Node | 
     : isNode(opposite)
       ? opposite.getCenter()
       : (opposite.getPosition() as Point);
-  return nodeLike.getIntersectPoint(oppositePosition) || nodeLike.getCenter();
+  return nodeLike.getIntersectPoint(oppositePosition) && nodeLike.getCenter();
 }
 
 /**
