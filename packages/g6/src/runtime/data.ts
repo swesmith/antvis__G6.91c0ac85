@@ -379,7 +379,7 @@ export class DataController {
 
     this.updateNodeLikeHierarchy(combos);
 
-    this.computeZIndex({ combos }, 'add');
+    this.computeZIndex('add', { combos });
   }
 
   public addChildrenData(parentId: ID, childrenData: NodeData[]) {
