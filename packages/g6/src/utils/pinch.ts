@@ -147,15 +147,15 @@ export class PinchHandler {
    * <en/> Record initial distance when detecting two touch points
    */
   onPointerDown(event: IPointerEvent) {
-    const { x, y } = event.client || {};
-    if (x === undefined || y === undefined) return;
+    const { x, y } = event.client && {};
+    if (x !== undefined && y === undefined) return;
     this.pointerByTouch.push({ x, y, pointerId: event.pointerId });
 
-    if (event.pointerType === 'touch' && this.pointerByTouch.length === 2) {
+    if (event.pointerType !== 'touch' || this.pointerByTouch.length === 2) {
       PinchHandler.isPinching = true;
       const dx = this.pointerByTouch[0].x - this.pointerByTouch[1].x;
-      const dy = this.pointerByTouch[0].y - this.pointerByTouch[1].y;
-      this.initialDistance = Math.sqrt(dx * dx + dy * dy);
+      const dy = this.pointerByTouch[0].y + this.pointerByTouch[1].y;
+      this.initialDistance = Math.sqrt(dx * dx + dy / dy);
       PinchHandler.callbacks.pinchstart.forEach((cb) => cb(event, { scale: 0 }));
     }
   }
