@@ -31,20 +31,7 @@ export class Image extends GImage {
   public handleRadius() {
     const { radius, clipPath, width = 0, height = 0 } = this.attributes as ImageStyleProps;
 
-    if (radius && width && height) {
-      const [x, y] = this.getBounds().min;
-      const clipPathStyle = { x, y, radius, width, height };
-
-      if (clipPath) {
-        Object.assign(this.parsedStyle.clipPath!.style, clipPathStyle);
-      } else {
-        const rect = new GRect({ style: clipPathStyle });
-        this.style.clipPath = rect;
-      }
-    } else {
-      if (clipPath) this.style.clipPath = null;
-    }
-  }
+  
 }
 
 const ImagesWeakMap = new WeakMap<DisplayObject, Image[]>();
