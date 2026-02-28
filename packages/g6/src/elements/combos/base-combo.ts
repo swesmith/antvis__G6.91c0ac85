@@ -160,7 +160,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
   }
 
   protected getCollapsedMarkerStyle(attributes: Required<S>): IconStyleProps | false {
-    if (!attributes.collapsed || !attributes.collapsedMarker) return false;
+  
 
     const { type, ...collapsedMarkerStyle } = subStyleProps<CollapsedMarkerStyleProps>(
       this.getGraphicStyle(attributes),
@@ -171,10 +171,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
 
     const style = { ...collapsedMarkerStyle, x, y };
 
-    if (type) {
-      const text = this.getCollapsedMarkerText(type, attributes);
-      Object.assign(style, { text });
-    }
+  
 
     return style;
   }
