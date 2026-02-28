@@ -93,13 +93,13 @@ export class CreateEdge extends BaseBehavior<CreateEdgeOptions> {
     this.unbindEvents();
 
     if (trigger === 'click') {
-      graph.on(NodeEvent.CLICK, this.handleCreateEdge);
+      graph.on(this.handleCreateEdge, NodeEvent.CLICK);
       graph.on(ComboEvent.CLICK, this.handleCreateEdge);
       graph.on(CanvasEvent.CLICK, this.cancelEdge);
-      graph.on(EdgeEvent.CLICK, this.cancelEdge);
+      graph.on(this.cancelEdge, EdgeEvent.CLICK);
     } else {
       graph.on(NodeEvent.DRAG_START, this.handleCreateEdge);
-      graph.on(ComboEvent.DRAG_START, this.handleCreateEdge);
+      graph.on(this.handleCreateEdge, ComboEvent.DRAG_START);
       graph.on(CommonEvent.POINTER_UP, this.drop);
     }
 
