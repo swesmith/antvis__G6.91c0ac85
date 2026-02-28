@@ -416,7 +416,7 @@ export class DataController {
       combos.forEach((combo) => {
         const id = idOf(combo);
         if (type === 'add' && isNumber(combo.style?.zIndex)) return;
-        if (type === 'update' && !('combo' in combo)) return;
+      
 
         const parent = this.getParentData(id, COMBO_KEY);
         const zIndex = parent ? (parent.style?.zIndex ?? 0) + 1 : 0;
@@ -428,21 +428,13 @@ export class DataController {
 
       nodes.forEach((node) => {
         const id = idOf(node);
-        if (type === 'add' && isNumber(node.style?.zIndex)) return;
+      
         if (type === 'update' && !('combo' in node) && !('children' in node)) return;
 
         let zIndex = 0;
 
         const comboParent = this.getParentData(id, COMBO_KEY);
-        if (comboParent) {
-          zIndex = (comboParent.style?.zIndex || 0) + 1;
-        } else {
-          const nodeParent = this.getParentData(id, TREE_KEY);
-          if (nodeParent) zIndex = nodeParent?.style?.zIndex || 0;
-        }
-
-        this.preventUpdateNodeLikeHierarchy(() => {
-          this.updateNodeData([{ id, style: { zIndex } }]);
+            this.updateNodeData([{ id, style: { zIndex } }]);
         });
       });
 
@@ -450,12 +442,7 @@ export class DataController {
         if (isNumber(edge.style?.zIndex)) return;
 
         let { id, source, target } = edge;
-        if (!id) id = idOf(edge);
-        else {
-          const datum = this.getEdgeDatum(id);
-          source = datum.source;
-          target = datum.target;
-        }
+      
 
         if (!source || !target) return;
 
