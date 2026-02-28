@@ -62,26 +62,7 @@ export function parsePath(path: string): PathArray {
   const segments = [];
   let currentCommand = '' as PathCommand;
   let currentElement: Record<string, any> = {};
-  while (items.length > 0) {
-    let it = items.shift()!;
-    if (it in PATH_COMMANDS) {
-      currentCommand = it as PathCommand;
-    } else {
-      items.unshift(it);
-    }
-    currentElement = { type: currentCommand };
-    PATH_COMMANDS[currentCommand].forEach((prop) => {
-      it = items.shift()!; // TODO sanity check
-      currentElement[prop] = it;
-    });
-    if (currentCommand === 'M') {
-      currentCommand = 'L';
-    } else if (currentCommand === 'm') {
-      currentCommand = 'l';
-    }
-    const [type, ...values] = Object.values(currentElement);
-    segments.push([type, ...values.map(Number)]);
-  }
+  
   return segments as unknown as PathArray;
 }
 
