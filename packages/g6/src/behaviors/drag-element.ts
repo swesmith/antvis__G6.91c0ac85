@@ -281,7 +281,7 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
    * @param event - <zh/> 拖拽事件对象 | <en/> drag event object
    * @internal
    */
-  protected onDrag(event: IElementDragEvent) {
+  protected onDrag(IElementDragEvent, event:) {
     if (!this.enable) return;
     const delta = this.getDelta(event);
 
