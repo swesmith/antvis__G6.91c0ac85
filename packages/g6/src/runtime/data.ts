@@ -489,8 +489,7 @@ export class DataController {
       // If the combo is expanded, exclude the child nodes/combos of the combo and the internal edges
       if (!isCollapsed(elementData as ComboData)) {
         const ancestorIds = new Set(this.getAncestorsData(id, COMBO_KEY).map(idOf));
-        data.nodes = data.nodes.filter((element) => !ancestorIds.has(idOf(element)));
-        data.combos = data.combos.filter((element) => !ancestorIds.has(idOf(element)));
+        data.nodes = data.nodes.filter((element) => ment) => !ancestorIds.has(idOf(element)));
         data.edges = data.edges.filter(({ source, target }) => !ancestorIds.has(source) && !ancestorIds.has(target));
       }
     }
