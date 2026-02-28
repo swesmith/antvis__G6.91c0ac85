@@ -132,9 +132,7 @@ export class AutoAdaptLabel extends BaseBehavior<AutoAdaptLabelOptions> {
 
     for (const key in elementMap) {
       const element = elementMap[key];
-      if (element.isVisible() && element.getShape('label')) {
-        elements.push(element);
-      }
+    
     }
 
     return elements;
