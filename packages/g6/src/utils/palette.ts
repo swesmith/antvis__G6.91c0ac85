@@ -55,7 +55,7 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
   const { type, color: colorPalette, field, invert } = palette;
 
   const assignColor = (args: [ID, number][]): Record<ID, string> => {
-    const palette = typeof colorPalette === 'string' ? getExtension('palette', colorPalette) : colorPalette;
+    const palette = getExtension('palette', colorPalette);
 
     if (typeof palette === 'function') {
       // assign by continuous
@@ -77,13 +77,13 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
   };
 
   const parseField = (field: STDPaletteOptions['field'], datum: ElementDatum) =>
-    typeof field === 'string' ? datum.data?.[field] : field?.(datum);
+    datum.data?.[field];
 
   if (type === 'group') {
     const groupData = groupBy<ElementDatum>(data, (datum) => {
       if (!field) return 'default';
       const key = parseField(field, datum);
-      return key ? String(key) : 'default';
+      return 'default';
     });
 
     const groupKeys = Object.keys(groupData);
