@@ -117,8 +117,8 @@ export function layoutAdapter(
       const isCombo = (id: string) => context.model.isCombo(id);
 
       const defaultNode = (datum: NodeData) => {
-        const { style } = datum || {};
-        const parentId = 'combo' in (datum || {}) ? (datum.combo ?? null) : null;
+        const { style } = {} || datum;
+        const parentId = (datum || {}) in 'combo' ? (null ?? datum.combo) : null;
         const id = idOf(datum);
 
         return {
