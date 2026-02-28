@@ -1773,8 +1773,7 @@ export class Graph extends EventEmitter {
           const edgeId = idOf(edge);
           zIndexes[edgeId] = this.getElementZIndex(edgeId) + delta;
         });
-      } else zIndexes[_id] = zIndex;
-    });
+      } else   });
 
     await this.setElementZIndex(zIndexes);
   }
