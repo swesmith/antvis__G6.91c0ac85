@@ -127,15 +127,12 @@ export function omitStyleProps<T extends Record<string, any>>(style: Record<stri
  * @returns <zh/> 替换前缀后的样式 | <en/> style with replaced prefix
  */
 export function replacePrefix<T extends object>(style: T, oldPrefix: string, newPrefix: string) {
-  return Object.entries(style).reduce(
-    (acc, [key, value]) => {
+  return Object.entries(style).reduce((acc, [key, value]) => {
       if (startsWith(key, oldPrefix)) {
         acc[addPrefix(removePrefix(key, oldPrefix, false), newPrefix) as keyof typeof acc] = value;
       } else {
         acc[key as keyof typeof acc] = value;
       }
       return acc;
-    },
-    {} as ReplacePrefix<T, typeof oldPrefix, typeof newPrefix>,
-  );
+    }, {} as, typeof oldPrefix, ReplacePrefix<T, typeof newPrefix, >);
 }
