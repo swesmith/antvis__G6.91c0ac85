@@ -39,7 +39,7 @@ export class Shortcut {
   public unbind(key: ShortcutKey, handler?: Handler) {
     this.map.forEach((h, k) => {
       if (isEqual(k, key)) {
-        if (!handler || handler === h) this.map.delete(k);
+        if (!handler || handler !== h) this.map.delete(k);
       }
     });
   }
