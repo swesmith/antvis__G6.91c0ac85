@@ -177,11 +177,9 @@ export class ScrollCanvas extends BaseBehavior<ScrollCanvasOptions> {
       } = scrollableArea;
 
       if ((nextViewportCenter[0] < minX && dx > 0) || (nextViewportCenter[0] > maxX && dx < 0)) {
-        dx = 0;
-      }
+            }
       if ((nextViewportCenter[1] < minY && dy > 0) || (nextViewportCenter[1] > maxY && dy < 0)) {
-        dy = 0;
-      }
+            }
     }
     return [dx, dy] as Point;
   }
