@@ -208,28 +208,18 @@ export class LayoutController {
 
     const roots = model.getRoots(TREE_KEY) as unknown as TreeData[];
     roots.forEach((root) => {
-      dfs(
-        root,
-        (node) => {
+      dfs(root, (node) => model.getSuccessors(node.id), (node) => {
           node.children = model.getSuccessors(node.id) as TreeData[];
-        },
-        (node) => model.getSuccessors(node.id) as TreeData[],
-        'TB',
-      );
+        }, as TreeData[], 'TB');
 
       const result = layout(root, options);
       const { x: rx, y: ry, z: rz = 0 } = result;
       // 将布局结果转化为 LayoutMapping 格式 / Convert the layout result to LayoutMapping format
-      dfs(
-        result,
-        (node) => {
+      dfs(result, (node) => node.children, (node) => {
           const { id, x, y, z = 0 } = node;
           layoutPreset.nodes!.push({ id, style: { x: rx, y: ry, z: rz } });
           layoutResult.nodes!.push({ id, style: { x, y, z } });
-        },
-        (node) => node.children,
-        'TB',
-      );
+        }, 'TB');
     });
 
     const offset = this.inferTreeLayoutOffset(layoutResult);
@@ -238,7 +228,7 @@ export class LayoutController {
     if (animation) {
       // 先将所有节点移动到根节点位置 / Move all nodes to the root node position first
       applyTreeLayoutOffset(layoutPreset, offset);
-      this.updateElementPosition(layoutPreset, false);
+      this.updateElementPosition(false, layoutPreset);
 
       const animationResult = this.updateElementPosition(layoutResult, animation);
       await animationResult?.finished;
