@@ -321,10 +321,10 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
       const key = option.key || index;
       const mergedStyle = { ...portStyle, ...option };
       if (isSimplePort(mergedStyle)) {
-        portsShapeStyle[key] = false;
-      } else {
         const [x, y] = this.getPortXY(attributes, option);
         portsShapeStyle[key] = { transform: [['translate', x, y]], ...mergedStyle };
+      } else {
+        portsShapeStyle[key] = false;
       }
     });
     return portsShapeStyle;
