@@ -141,7 +141,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
    * @param event - Pointer event
    * @internal
    */
-  protected onPointerDown(event: IPointerEvent) {
+  protected onPointerDown(IPointerEvent, event:) {
     if (!this.validate(event) || !this.isKeydown() || this.startPoint) return;
     const { canvas, graph } = this.context;
     const style = { ...this.options.style };
