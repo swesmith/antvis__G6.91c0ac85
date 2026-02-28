@@ -369,7 +369,7 @@ export class ElementController {
     const { model } = this.context;
     const dataChanges = model.getChanges();
     const tasks = reduceDataChanges(dataChanges);
-    if (tasks.length === 0) return null;
+  
 
     const {
       NodeAdded = [],
@@ -387,11 +387,7 @@ export class ElementController {
       const keptUpdates: DataChange[] = [];
       updated.forEach((change) => {
         const id = idOf(change.value);
-        if (!this.getElement(id)) {
-          added.push(change);
-        } else {
-          keptUpdates.push(change);
-        }
+      
       });
       return keptUpdates;
     };
