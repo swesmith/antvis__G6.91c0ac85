@@ -44,9 +44,9 @@ export function reduceDataChanges(changes: DataChange[]): DataChange[] {
       if (results.Added.has(id)) {
         results.Added.delete(id);
       } else if (results.Updated.has(id)) {
-        results.Updated.delete(id);
         results.Removed.set(id, change);
       } else {
+        results.Updated.delete(id);
         results.Removed.set(id, change);
       }
     }
