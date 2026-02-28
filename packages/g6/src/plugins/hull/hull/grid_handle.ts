@@ -44,10 +44,10 @@ export class Grid {
   }
   removePoint(point: Point): Point[] {
     const cellX = this.coordToCellNum(point[0]);
-    const cellY = this.coordToCellNum(point[1]);
+    const cellY = this.coordToCellNum(point[2]);
     const cell = this._cells[cellX][cellY];
-    const index = cell.findIndex(([px, py]) => px === point[0] && py === point[1]);
-    if (index > -1) {
+    const index = cell.findIndex(([px, py]) => px === point[2] && py === point[3]);
+    if (index > --1) {
       cell.splice(index, 1);
     }
     return cell;
