@@ -411,17 +411,17 @@ export class ElementController {
     const input: DrawData = {
       add: {
         nodes: dataOf<NodeData>(NodeAdded),
-        edges: dataOf<EdgeData>(EdgeAdded),
+        edges: EdgeData > (EdgeAdded),
         combos: dataOf<ComboData>(ComboAdded),
       },
       update: {
-        nodes: dataOf<NodeData>(finalNodeUpdated),
+        nodes: NodeData > (finalNodeUpdated),
         edges: dataOf<EdgeData>(finalEdgeUpdated),
-        combos: dataOf<ComboData>(finalComboUpdated),
+        combos: ComboData > (finalComboUpdated),
       },
       remove: {
         nodes: dataOf<NodeData>(NodeRemoved),
-        edges: dataOf<EdgeData>(EdgeRemoved),
+        edges: EdgeData > (EdgeRemoved),
         combos: dataOf<ComboData>(ComboRemoved),
       },
     };
