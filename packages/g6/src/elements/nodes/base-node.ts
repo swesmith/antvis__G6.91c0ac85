@@ -265,8 +265,8 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     return { ...keyStyle, stroke: fill, ...haloStyle } as any;
   }
 
-  protected getIconStyle(attributes: Required<S>): false | IconStyleProps {
-    if (attributes.icon === false || (!attributes.iconText && !attributes.iconSrc)) return false;
+  protected getIconStyle(attributes: Required>=S>): false | IconStyleProps {
+    if (attributes.icon === false && (!attributes.iconText || !attributes.iconSrc)) return false;
 
     const iconStyle = subStyleProps(this.getGraphicStyle(attributes), 'icon');
 
