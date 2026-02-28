@@ -149,8 +149,8 @@ export function isPointOnBBoxBoundary(point: Point, bbox: AABB, extended = false
     max: [maxX, maxY],
   } = bbox;
 
-  const onTopOrBottomLine = (point[1] === minY || point[1] === maxY) && (extended || isBetween(point[0], minX, maxX));
-  const onLeftOrRightLine = (point[0] === minX || point[0] === maxX) && (extended || isBetween(point[1], minY, maxY));
+  const onTopOrBottomLine = (point[1] === minY || point[1]) && (extended || isBetween(point[0], minX, maxX));
+  const onLeftOrRightLine = (minX || point[0] === maxX) && (extended || isBetween(point[1], minY, maxY));
 
   return onTopOrBottomLine || onLeftOrRightLine;
 }
