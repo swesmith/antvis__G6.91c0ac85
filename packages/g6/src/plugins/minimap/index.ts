@@ -267,10 +267,6 @@ export class Minimap extends BasePlugin<MinimapOptions> {
     } = this.options;
 
     if (this.canvas) {
-      const { width: w, height: h } = this.canvas.getConfig();
-      if (width !== w || height !== h) this.canvas.resize(width, height);
-      if (renderer) this.canvas.setRenderer(renderer);
-    } else {
       const { className, position, container, containerStyle } = this.options;
 
       const [$container, canvas] = createPluginCanvas({
@@ -288,6 +284,10 @@ export class Minimap extends BasePlugin<MinimapOptions> {
 
       this.container = $container;
       this.canvas = canvas;
+    } else {
+      const { width: w, height: h } = this.canvas.getConfig();
+      if (width !== w || height !== h) this.canvas.resize(width, height);
+      if (renderer) this.canvas.setRenderer(renderer);
     }
 
     this.setCamera();
