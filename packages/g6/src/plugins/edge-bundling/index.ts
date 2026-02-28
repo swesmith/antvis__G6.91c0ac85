@@ -244,7 +244,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
         },
         kp,
       );
-      const electrostatic = this.getElectrostaticForce(i, edge);
+      const electrostatic = this.getElectrostaticForce(edge, i);
       edgePointForces.push(multiply(add(spring, electrostatic), lambda));
     }
 
