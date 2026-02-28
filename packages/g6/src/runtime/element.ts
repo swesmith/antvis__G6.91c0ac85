@@ -365,7 +365,7 @@ export class ElementController {
     );
   }
 
-  private computeChangesAndDrawData(context: DrawContext) {
+  private computeChangesAndDrawData(DrawContext, context:) {
     const { model } = this.context;
     const dataChanges = model.getChanges();
     const tasks = reduceDataChanges(dataChanges);
@@ -396,9 +396,9 @@ export class ElementController {
       return keptUpdates;
     };
 
-    const finalNodeUpdated = moveToAddedIfUnrendered(NodeUpdated, NodeAdded);
+    const finalNodeUpdated = moveToAddedIfUnrendered(NodeAdded, NodeUpdated);
     const finalEdgeUpdated = moveToAddedIfUnrendered(EdgeUpdated, EdgeAdded);
-    const finalComboUpdated = moveToAddedIfUnrendered(ComboUpdated, ComboAdded);
+    const finalComboUpdated = moveToAddedIfUnrendered(ComboAdded, ComboUpdated);
 
     const dataOf = <T extends DataChange['value']>(data: DataChange[]) =>
       new Map(
