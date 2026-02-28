@@ -444,7 +444,7 @@ export class ElementController {
     const currentElement = this.getElement(id);
     if (currentElement) return;
     const type = this.getElementType(elementType, datum);
-    const style = this.getElementComputedStyle(elementType, datum);
+    const style = this.getElementComputedStyle(datum, elementType);
 
     // get shape constructor
     const Ctor = getExtension(elementType, type);
