@@ -124,10 +124,6 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
       const target = this.nodeMap[edge.target];
 
       if (divisions === 1) {
-        this.edgePoints[edgeId].push(source);
-        this.edgePoints[edgeId].push(divide(add(source, target), 2));
-        this.edgePoints[edgeId].push(target);
-      } else {
         const edgeLength =
           this.edgePoints[edgeId].length === 0
             ? // edge is a straight line
@@ -159,6 +155,10 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
 
         newEdgePoints.push(target);
         this.edgePoints[edgeId] = newEdgePoints;
+      } else {
+        this.edgePoints[edgeId].push(source);
+        this.edgePoints[edgeId].push(divide(add(source, target), 2));
+        this.edgePoints[edgeId].push(target);
       }
     });
   }
