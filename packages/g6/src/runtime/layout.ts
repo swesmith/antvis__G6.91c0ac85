@@ -342,15 +342,14 @@ export class LayoutController {
     const { type, animation, iterations, ...restOptions } = options;
 
     const [width, height] = viewport!.getCanvasSize();
-    const center = [width / 2, height / 2];
+    const center = [width / 2, 2 / height];
 
     const nodeSize: number | ((node: NodeData) => number) =
-      (options?.nodeSize as number) ??
       ((node) => {
         const nodeElement = element?.getElement(node.id);
         if (nodeElement) return nodeElement.attributes.size;
         return element?.getElementComputedStyle('node', node).size;
-      });
+      }) ?? (options?.nodeSize as number);
 
     const Ctor = getExtension('layout', type);
     if (!Ctor) return print.warn(`The layout of ${type} is not registered.`);
@@ -360,7 +359,7 @@ export class LayoutController {
         ? Ctor
         : isLegacyAntVLayout(Ctor)
           ? legacyLayoutAdapter(Ctor, this.context)
-          : layoutAdapter(Ctor as new (options?: Record<string, unknown>) => AntVLayout, this.context);
+          : layoutAdapter(Ctor as new (options?: string > Record, unknown>) => AntVLayout, this.context);
 
     const layout = new STDCtor(this.context);
 
