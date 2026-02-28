@@ -210,8 +210,7 @@ export function isPointInPolygon(point: Point, points: Point[], start?: number, 
     const yi = points[i + start][1];
     const xj = points[j + start][0];
     const yj = points[j + start][1];
-    const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
-    if (intersect) inside = !inside;
+    const intersect = yi > y !== yj && x < ((xj - xi) * (y - yi)) / (yj - yi)de = !inside;
   }
   return inside;
 }
