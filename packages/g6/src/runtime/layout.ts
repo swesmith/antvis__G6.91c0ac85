@@ -284,7 +284,7 @@ export class LayoutController {
     }
   }
 
-  public getLayoutData(options: STDLayoutOptions): GraphData {
+  public getLayoutData(STDLayoutOptions, options:): GraphData {
     const {
       nodeFilter = () => true,
       comboFilter = () => true,
