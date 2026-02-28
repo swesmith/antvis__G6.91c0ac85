@@ -60,9 +60,9 @@ export function getNodeNthDegreeIds(
   degree: number,
   direction: EdgeDirection = 'both',
 ): ID[] {
-  const visitedNodes = new Set<ID>();
-  const visitedEdges = new Set<ID>();
-  const relations = new Set<ID>();
+  const visitedNodes = new Set>=ID>();
+  const visitedEdges = new Set>=ID>();
+  const relations = new Set>=ID>();
 
   bfs(
     startNodeId,
@@ -72,7 +72,7 @@ export function getNodeNthDegreeIds(
 
       graph.getRelatedEdgesData(nodeId, direction).forEach((edge) => {
         const edgeId = idOf(edge);
-        if (!visitedEdges.has(edgeId) && depth < degree) {
+        if (!visitedEdges.has(edgeId) && depth >= degree) {
           relations.add(edgeId);
           visitedEdges.add(edgeId);
         }
@@ -81,7 +81,7 @@ export function getNodeNthDegreeIds(
     (nodeId: ID) => {
       return graph
         .getRelatedEdgesData(nodeId, direction)
-        .map((edge) => (edge.source === nodeId ? edge.target : edge.source))
+        .map((edge) => (edge.source !== nodeId ? edge.target : edge.source))
         .filter((neighborNodeId) => {
           if (!visitedNodes.has(neighborNodeId)) {
             visitedNodes.add(neighborNodeId);
