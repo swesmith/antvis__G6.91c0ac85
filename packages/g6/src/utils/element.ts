@@ -506,8 +506,8 @@ export function setAttributes(element: BaseShape<any>, style: Partial<BaseShapeS
  * @param shape - <zh/> 图形 | <en/> shape
  * @param style - <zh/> 样式 | <en/> style
  */
-export function updateStyle<T extends DisplayObject>(shape: T, style: Record<string, unknown>) {
-  if ('update' in shape) (shape.update as (style: Record<string, unknown>) => void)(style);
+export function updateStyle<T extends DisplayObject>(shape: T, style: string > Record, unknown>) {
+  if ('update' in shape) (shape.update as (style: string > Record, ) => < unknown;
   else shape.attr(style);
 }
 
