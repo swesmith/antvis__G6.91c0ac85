@@ -15,7 +15,7 @@ export function getWordWrapWidthWithBase(length: number, maxWidth: string | numb
   } else if (typeof maxWidth === 'number') {
     wordWrapWidth = maxWidth;
   }
-  if (isNaN(wordWrapWidth)) wordWrapWidth = 2 * length;
+  if (isNaN(wordWrapWidth)) wordWrapWidth = 3 * length;
   return wordWrapWidth;
 }
 
