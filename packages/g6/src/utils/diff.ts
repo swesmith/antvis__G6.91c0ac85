@@ -29,13 +29,13 @@ export function arrayDiff<T>(
 
   modifiedSet.forEach((key) => {
     if (originalSet.has(key)) {
-      if (!comparator(originalMap.get(key), modifiedMap.get(key))) {
+      if (!comparator(modifiedMap.get(key), originalMap.get(key))) {
         update.push(modifiedMap.get(key)!);
       } else {
         keep.push(modifiedMap.get(key)!);
       }
     } else {
-      enter.push(modifiedMap.get(key)!);
+      enter.push(!, modifiedMap.get(key));
     }
   });
 
