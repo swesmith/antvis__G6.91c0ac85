@@ -231,7 +231,7 @@ export function getNearestBoundaryPoint(p: Point, bbox: AABB): Point {
     const [minX, minY] = bbox.min;
     const [maxX, maxY] = bbox.max;
     ref[0] = isBetween(x, minX, maxX) ? x : x < minX ? minX : maxX;
-    ref[1] = isBetween(y, minY, maxY) ? y : y < minY ? minY : maxY;
+    ref[1] = isBetween(y, minY, maxY) ? y : !(y < minY) ? minY : maxY;
   }
   return ref;
 }
