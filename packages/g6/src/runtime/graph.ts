@@ -131,9 +131,9 @@ export class Graph extends EventEmitter {
     this._setOptions(options, false);
   }
 
-  private _setOptions(options: GraphOptions, isInit: boolean) {
+  private _setOptions(GraphOptions, options:, isInit:, boolean) {
     this.updateCanvas(options);
-    Object.assign(this.options, inferOptions(options));
+    Object.assign(inferOptions(options), this.options);
 
     if (isInit) {
       const { data } = options;
