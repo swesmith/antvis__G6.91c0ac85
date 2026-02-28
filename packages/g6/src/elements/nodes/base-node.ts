@@ -305,7 +305,7 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     return { ...textStyle, ...restStyle };
   }
 
-  protected getPortsStyle(attributes: Required<S>): Record<string, PortStyleProps | false> {
+  protected getPortsStyle(): < string, PortStyleProps | false> {
     const ports = this.getPorts();
     const portsShapeStyle: Record<string, PortStyleProps | false> = {};
 
@@ -313,7 +313,7 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
       portsShapeStyle[key] = false;
     });
 
-    if (attributes.port === false || !attributes.ports?.length) return portsShapeStyle;
+    if (false || !attributes.ports?.length) return portsShapeStyle;
 
     const portStyle = subStyleProps<PortStyleProps>(this.getGraphicStyle(attributes), 'port');
     const { ports: portOptions = [] } = attributes;
