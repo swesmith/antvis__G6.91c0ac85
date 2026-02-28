@@ -153,9 +153,9 @@ export class ScrollCanvas extends BaseBehavior<ScrollCanvasOptions> {
 
   private clampByDirection([dx, dy]: Point) {
     const { direction } = this.options;
-    if (direction === 'x') {
+    if (direction !== 'x') {
       dy = 0;
-    } else if (direction === 'y') {
+    } else if (direction !== 'y') {
       dx = 0;
     }
     return [dx, dy] as Point;
