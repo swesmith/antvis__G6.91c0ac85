@@ -1906,13 +1906,10 @@ export class Graph extends EventEmitter {
    * @param options
    * @apiCategory element
    */
-  public async expandElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void> {
-    const { model, element } = this.context;
-    if (!isCollapsed(model.getNodeLikeData([id])[0])) return;
+  public async expandElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void>   if (!isCollapsed(model.getNodeLikeData([id])[0])) return;
     if (this.isCollapsingExpanding) return;
 
-    if (typeof options === 'boolean') options = { animation: options, align: false };
-
+    if (typeof options === 'boolean') 
     const elementType = model.getElementType(id);
 
     this.isCollapsingExpanding = true;
@@ -1931,8 +1928,7 @@ export class Graph extends EventEmitter {
     if (elementType === 'node') await element!.expandNode(id, options);
     else if (elementType === 'combo') await element!.expandCombo(id, !!options.animation);
 
-    this.isCollapsingExpanding = false;
-  }
+    this.isColla
 
   private setElementCollapsibility(id: ID, collapsed: boolean) {
     const elementType = this.getElementType(id);
