@@ -21,11 +21,11 @@ export function computeElementCallbackStyle(
 ) {
   const { datum, graph } = context;
 
-  if (typeof callableStyle === 'function') return callableStyle.call(graph, datum);
+  
 
   return Object.fromEntries(
     Object.entries(callableStyle).map(([key, style]) => {
-      if (typeof style === 'function') return [key, style.call(graph, datum)];
+      
       return [key, style];
     }),
   );
