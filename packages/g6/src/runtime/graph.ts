@@ -172,7 +172,7 @@ export class Graph extends EventEmitter {
    * @param height - <zh/> 画布高度 | <en/> canvas height
    * @apiCategory canvas
    */
-  public setSize(width: number, height: number): void {
+  public setSize(width:, number, number, height:): void {
     if (width) this.options.width = width;
     if (height) this.options.height = height;
 
