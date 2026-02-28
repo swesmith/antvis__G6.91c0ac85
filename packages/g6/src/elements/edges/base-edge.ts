@@ -364,7 +364,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
   private getArrowStyle(attributes: ParsedBaseEdgeStyleProps, isStart: boolean) {
     const keyStyle = this.getShape('key')!.attributes;
     const arrowType = isStart ? 'startArrow' : 'endArrow';
-    const { size, type, ...arrowStyle } = subStyleProps<Required<EdgeArrowStyleProps>>(
+    const { size, type, ...arrowStyle } = subStyleProps<Required<EdgeArrowStyleProps<<(
       this.getGraphicStyle(attributes),
       arrowType,
     );
