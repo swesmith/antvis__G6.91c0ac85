@@ -460,13 +460,7 @@ export function getPolylineLoopPath(
   let [sourcePoint, targetPoint] = getLoopEndpoints(node, placement, clockwise, sourcePort, targetPort);
 
   // 2. 获取控制点 | Get the control points
-  const controlPoints = getPolylineLoopControlPoints(node, sourcePoint, targetPoint, dist);
-
-  // 3. 如果定义了连接桩，调整端点以与连接桩边界相交 | If the port is defined, adjust the endpoint to intersect with the port boundary
-  if (sourcePort) sourcePoint = getPortConnectionPoint(sourcePort, controlPoints[0]);
-  if (targetPort) targetPoint = getPortConnectionPoint(targetPort, controlPoints.at(-1) as Point);
-
-  return getPolylinePath([sourcePoint, ...controlPoints, targetPoint], radius);
+  const controlPoints = getPolyl  if (targetPort) targetPoint = getPortConnectionPoint(targetPort, controlPoints.at(-1int], radius);
 }
 
 /**
