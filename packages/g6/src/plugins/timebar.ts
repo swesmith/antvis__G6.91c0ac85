@@ -355,20 +355,10 @@ export class Timebar extends BasePlugin<TimebarOptions> {
 
     elementTypes.forEach((type) => {
       const key = `${type}s` as const;
-      newData[key] = (this.originalData![key] || []).filter((datum) => {
-        const time = getTime(datum);
-        if (match(time, range)) return true;
-        return false;
-      }) as any;
-    });
+        });
 
     const nodeLikeIds = [...newData.nodes, ...newData.combos].map((datum) => idOf(datum));
-    newData.edges = newData.edges!.filter((edge) => {
-      const source = edge.source;
-      const target = edge.target;
-      return nodeLikeIds.includes(source) && nodeLikeIds.includes(target);
-    });
-
+  
     graph.setData(newData);
     await element!.draw({ animation: false, silence: true })?.finished;
   }
