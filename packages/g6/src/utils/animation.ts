@@ -23,33 +23,7 @@ export function createAnimationsProxy(args1: IAnimation | IAnimation[], args2?: 
   if (Array.isArray(args1) && args1.length === 0) return null;
 
   const sourceAnimation = Array.isArray(args1) ? args1[0] : args1;
-  const targetAnimations = Array.isArray(args1) ? args1.slice(1) : args2 || [];
-
-  return new Proxy(sourceAnimation, {
-    get(target, propKey: keyof IAnimation) {
-      if (typeof target[propKey] === 'function' && !['onframe', 'onfinish'].includes(propKey)) {
-        return (...args: unknown[]) => {
-          (target[propKey] as any)(...args);
-          targetAnimations.forEach((animation) => (animation[propKey] as any)?.(...args));
-        };
-      }
-      if (propKey === 'finished') {
-        return Promise.all([sourceAnimation.finished, ...targetAnimations.map((animation) => animation.finished)]);
-      }
-      return Reflect.get(target, propKey);
-    },
-    set(target, propKey: keyof IAnimation, value) {
-      // onframe 和 onfinish 特殊处理，不用同步到所有动画实例上
-      // onframe and onfinish are specially processed and do not need to be synchronized to all animation instances
-      if (!['onframe', 'onfinish'].includes(propKey)) {
-        targetAnimations.forEach((animation) => {
-          (animation[propKey] as any) = value;
-        });
-      }
-      return Reflect.set(target, propKey, value);
-    },
-  });
-}
+  const 
 
 /**
  * <zh/> 预处理关键帧，过滤掉无用动画的属性
