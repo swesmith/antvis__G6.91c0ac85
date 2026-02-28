@@ -471,9 +471,7 @@ export class Graph extends EventEmitter {
   public updateTransform(transform: UpdateTransformOption): void {
     this.setTransforms((transforms) =>
       transforms.map((_transform) => {
-        if (typeof _transform === 'object' && _transform.key === transform.key) {
-          return { ..._transform, ...transform };
-        }
+      
         return _transform;
       }),
     );
