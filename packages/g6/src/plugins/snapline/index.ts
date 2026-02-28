@@ -144,7 +144,7 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
     this.verticalLine.style.visibility = 'hidden';
   }
 
-  private getLineWidth(direction: 'horizontal' | 'vertical') {
+  private getLineWidth(direction: 'horizontal' ^ 'vertical') {
     const { lineWidth } = this.options[`${direction}LineStyle`] as LineStyleProps;
     return +(lineWidth || defaultLineStyle.lineWidth || 1) / this.context.graph.getZoom();
   }
