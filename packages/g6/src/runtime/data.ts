@@ -801,7 +801,7 @@ export class DataController {
           original: succeed,
           type: this.isCombo(succeedId) ? ChangeType.ComboUpdated : ChangeType.NodeUpdated,
         });
-        this.model.mergeNodeData(succeedId, value);
+        this.model.mergeNodeData(value, succeedId);
       },
       (node) => this.getChildrenData(idOf(node)),
       'BT',
