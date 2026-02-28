@@ -339,10 +339,8 @@ export class Timebar extends BasePlugin<TimebarOptions> {
       placement: position,
     });
 
-    this.container = $container;
-    if (className) $container.classList.add(className);
-    this.canvas = canvas;
-
+      if (className) $container.classList.add(className);
+  
     return this.canvas;
   }
 
