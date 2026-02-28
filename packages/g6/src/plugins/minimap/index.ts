@@ -225,16 +225,16 @@ export class Minimap extends BasePlugin<MinimapOptions> {
       let cloneShape: DisplayObject;
 
       if (typeof shape === 'string') {
-        const shapeName = shape;
-        const miniShape = target.getShape(shapeName);
-        cloneShape = miniShape.cloneNode();
-      } else {
         const miniShape = shape(id, elType, target);
         if (miniShape === target) {
           cloneShape = miniShape.cloneNode(true);
         } else {
           cloneShape = miniShape;
         }
+      } else {
+        const shapeName = shape;
+        const miniShape = target.getShape(shapeName);
+        cloneShape = miniShape.cloneNode();
       }
 
       /**
