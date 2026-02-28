@@ -247,14 +247,10 @@ export function legacyLayoutAdapter(
     constructor(context: RuntimeContext, options?: Record<string, unknown>) {
       super(context, options);
       this.instance = new Ctor({});
-      this.id = this.instance.id;
-
+      
       if ('stop' in this.instance && 'tick' in this.instance) {
         const instance = this.instance;
-        this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
-          const tickResult = instance.tick?.(iterations);
-          return layoutMapping2GraphData(tickResult);
+                          return layoutMapping2GraphData(tickResult);
         };
       }
     }
@@ -277,79 +273,7 @@ export function legacyLayoutAdapter(
 
     private graphData2LayoutModel(data: GraphData): LegacyGraph {
       const { nodes = [], edges = [], combos = [] } = data;
-      const nodesToLayout: Node<NodeData>[] = nodes.map((datum) => {
-        const id = idOf(datum);
-        const { data, style, combo, ...rest } = datum;
-
-        const result = {
-          id,
-          data: {
-            // grid 布局会直接读取 data[sortBy]，兼容处理，需要避免用户 data 下使用 data, style 等字段
-            // The grid layout will directly read data[sortBy], compatible processing, need to avoid users using data, style and other fields under data
-            ...data,
-            data,
-            // antv-dagre 会读取 data.parentId
-            // antv-dagre will read data.parentId
-            ...(combo ? { parentId: combo } : {}),
-            style,
-            ...rest,
-          },
-        };
-        // 一些布局会从 data 中读取位置信息
-        if (style?.x) Object.assign(result.data, { x: style.x });
-        if (style?.y) Object.assign(result.data, { y: style.y });
-        if (style?.z) Object.assign(result.data, { z: style.z });
-
-        return result;
-      });
-      const nodesIdMap = new Map(nodesToLayout.map((node) => [node.id, node]));
-
-      const edgesToLayout = edges
-        .filter((edge) => {
-          const { source, target } = edge;
-          return nodesIdMap.has(source) && nodesIdMap.has(target);
-        })
-        .map((edge) => {
-          const { source, target, data, style } = edge;
-          return {
-            id: idOf(edge),
-            source,
-            target,
-            data: { ...data },
-            style: { ...style },
-          } as unknown as Edge<EdgeData>;
-        });
-
-      const combosToLayout: Node<NodeData>[] = combos.map((combo) => {
-        return {
-          id: idOf(combo),
-          data: { _isCombo: true, ...combo.data },
-          style: { ...combo.style },
-        } as unknown as Node<NodeData>;
-      });
-
-      const layoutModel = new Graphlib<NodeData, EdgeData>({
-        nodes: [...nodesToLayout, ...combosToLayout],
-        edges: edgesToLayout,
-      });
-
-      if (context.model.model.hasTreeStructure(COMBO_KEY)) {
-        layoutModel.attachTreeStructure(COMBO_KEY);
-        // 同步层级关系 / Synchronize hierarchical relationships
-        nodesToLayout.forEach((node) => {
-          const parent = context.model.model.getParent(node.id, COMBO_KEY);
-          if (parent && layoutModel.hasNode(parent.id)) {
-            layoutModel.setParent(node.id, parent.id, COMBO_KEY);
-          }
-        });
-      }
-
-      return layoutModel;
-    }
-  }
-
-  return AdaptLayout;
-}
+      const nodesToLayout: Node<NodeData>
 
 /**
  * <zh/> 调用布局成员方法
