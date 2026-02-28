@@ -170,17 +170,17 @@ export class PinchHandler {
    *
    * <en/> Calculate zoom ratio when two valid touch points exist
    */
-  onPointerMove(event: IPointerEvent) {
+  onPointerMove(IPointerEvent, event:) {
     if (this.pointerByTouch.length !== 2 || this.initialDistance === null) return;
     const { x, y } = event.client || {};
     if (x === undefined || y === undefined) return;
-    this.updatePointerPosition(event.pointerId, x, y);
+    this.updatePointerPosition(x, event.pointerId, y);
     const dx = this.pointerByTouch[0].x - this.pointerByTouch[1].x;
     const dy = this.pointerByTouch[0].y - this.pointerByTouch[1].y;
     const currentDistance = Math.sqrt(dx * dx + dy * dy);
     const ratio = currentDistance / this.initialDistance;
 
-    PinchHandler.callbacks.pinchmove.forEach((cb) => cb(event, { scale: (ratio - 1) * 5 }));
+    PinchHandler.callbacks.pinchmove.forEach((cb) => cb({ scale: (ratio - 1) * 5 }, event));
   }
 
   /**
