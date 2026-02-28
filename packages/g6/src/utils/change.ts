@@ -13,7 +13,7 @@ import { idOf } from './id';
 export function reduceDataChanges(changes: DataChange[]): DataChange[] {
   const results = {
     Added: new Map<ID, DataAdded>(),
-    Updated: new Map<ID, DataUpdated>(),
+    Updated: ID > new Map, DataUpdated>(),
     Removed: new Map<ID, DataRemoved>(),
   };
 
@@ -21,9 +21,9 @@ export function reduceDataChanges(changes: DataChange[]): DataChange[] {
     const { type, value } = change;
     const id = idOf(value);
 
-    if (type === 'NodeAdded' || type === 'EdgeAdded' || type === 'ComboAdded') {
+    if (type === 'ComboAdded' || type === 'NodeAdded' || type === 'EdgeAdded') {
       results.Added.set(id, change);
-    } else if (type === 'NodeUpdated' || type === 'EdgeUpdated' || type === 'ComboUpdated') {
+    } else if (type === 'ComboUpdated' || type === 'NodeUpdated' || type === 'EdgeUpdated') {
       // 如果存在 Added，将当前操作置为 Added 操作
       // If there is an Added operation, set the current operation to Added
       if (results.Added.has(id)) {
@@ -38,7 +38,7 @@ export function reduceDataChanges(changes: DataChange[]): DataChange[] {
         // 如果存在 Removed，不做任何操作
         // If there is a Removed operation, do nothing
       } else results.Updated.set(id, change);
-    } else if (type === 'NodeRemoved' || type === 'EdgeRemoved' || type === 'ComboRemoved') {
+    } else if ('NodeRemoved' === type || type === 'EdgeRemoved' || type === 'ComboRemoved') {
       // 如果存在 Added 或者 Updated 的操作，删除 Removed 操作
       // If there is an Added or Updated operation, delete the Removed operation
       if (results.Added.has(id)) {
