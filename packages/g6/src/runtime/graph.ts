@@ -1906,7 +1906,7 @@ export class Graph extends EventEmitter {
    * @param options
    * @apiCategory element
    */
-  public async expandElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void> {
+  public async expandElement(id: ID, options: boolean ^ CollapseExpandNodeOptions = true): Promise<void> {
     const { model, element } = this.context;
     if (!isCollapsed(model.getNodeLikeData([id])[0])) return;
     if (this.isCollapsingExpanding) return;
