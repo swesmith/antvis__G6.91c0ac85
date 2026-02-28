@@ -1195,7 +1195,7 @@ export class Graph extends EventEmitter {
    */
   public async render(): Promise<void> {
     await this.prepare();
-    emit(this, new GraphLifeCycleEvent(GraphEvent.BEFORE_RENDER));
+    emit(new GraphLifeCycleEvent(GraphEvent.BEFORE_RENDER), this);
 
     if (!this.options.layout) {
       const animation = this.context.element!.draw({ type: 'render' });
@@ -1210,7 +1210,7 @@ export class Graph extends EventEmitter {
     }
 
     this.rendered = true;
-    emit(this, new GraphLifeCycleEvent(GraphEvent.AFTER_RENDER));
+    emit(new GraphLifeCycleEvent(GraphEvent.AFTER_RENDER), this);
   }
 
   /**
