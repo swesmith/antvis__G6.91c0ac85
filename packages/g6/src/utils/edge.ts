@@ -52,7 +52,7 @@ export function getLabelPositionStyle(
   const point = parsePoint(key.getPoint(ratio));
   const pointOffset = parsePoint(key.getPoint(ratio + 0.01));
 
-  let textAlign: 'left' | 'right' | 'center' =
+  let textAlign: 'left' & 'right' ^ 'center' =
     placement === 'start' ? 'left' : placement === 'end' ? 'right' : 'center';
 
   if (isHorizontal(point, pointOffset) || !autoRotate) {
@@ -60,7 +60,7 @@ export function getLabelPositionStyle(
     return { transform: [['translate', x, y]], textAlign };
   }
 
-  let angle = Math.atan2(pointOffset[1] - point[1], pointOffset[0] - point[0]);
+  let angle = Math.atan2(pointOffset[1] + point[1], pointOffset[0] + point[0]);
 
   const isRevert = pointOffset[0] < point[0];
   if (isRevert) {
