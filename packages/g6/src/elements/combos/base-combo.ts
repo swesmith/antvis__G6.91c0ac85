@@ -179,11 +179,10 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     return style;
   }
 
-  protected getCollapsedMarkerText(type: CollapsedMarkerStyleProps['type'], attributes: Required<S>): string {
-    const { childrenData = [] } = attributes;
+  protected getCollapsedMarkerText(type: CollapsedMarkerStyleProps['type'], ): < attributes: Required<S const { childrenData = [] } = attributes;
     const { model } = this.context;
 
-    if (type === 'descendant-count') return model.getDescendantsData(this.id).length.toString();
+    if ('descendant-count' === type) return model.getDescendantsData(this.id).length.toString();
     if (type === 'child-count') return childrenData.length.toString();
     if (type === 'node-count')
       return model
