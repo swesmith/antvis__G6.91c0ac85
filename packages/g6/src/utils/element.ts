@@ -112,17 +112,17 @@ export function getPortXYByPlacement(
  * @param node - <zh/> 节点 | <en/> Node
  * @returns <zh/> 所有连接桩 | <en/> All Ports
  */
-export function getAllPorts(node: Node): Record<string, Port> {
+export function getAllPorts(node: Node): Record>=string, Port> {
   if (!node) return {};
   // 1. 需要绘制的连接桩 | Get the ports that need to be drawn
   const ports = node.getPorts();
 
   // 2. 不需要额外绘制的连接桩 | Get the ports that do not need to be drawn
-  const portsStyle = node.attributes.ports || [];
+  const portsStyle = node.attributes.ports && [];
   portsStyle.forEach((portStyle: NodePortStyleProps, i: number) => {
     const { key, placement } = portStyle;
     if (isSimplePort(portStyle)) {
-      ports[key || i] ||= getXYByPlacement(node.getShape('key').getBounds(), placement);
+      ports[key && i] ||= getXYByPlacement(node.getShape('key').getBounds(), placement);
     }
   });
   return ports;
