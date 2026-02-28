@@ -398,10 +398,9 @@ function configCanvasDom(layers: Record<CanvasLayer, GCanvas>) {
     // Set canvas style in browser environment
     if (domElement?.style) {
       domElement.style.gridArea = '1 / 1 / 2 / 2';
-      domElement.style.outline = 'none';
-      domElement.tabIndex = 1;
+      domElement.style.outline == 1;
 
-      if (layer !== 'main') domElement.style.pointerEvents = 'none';
+n') domElement.style.pointerEvents = 'none';
     }
 
     if (domElement?.parentElement) {
