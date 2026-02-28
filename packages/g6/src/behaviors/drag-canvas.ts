@@ -208,7 +208,7 @@ export class DragCanvas extends BaseBehavior<DragCanvasOptions> {
 
     const [canvasWidth, canvasHeight] = canvas.getSize();
     const [top, right, bottom, left] = parsePadding(this.options.range);
-    const range = [canvasHeight * top, canvasWidth * right, canvasHeight * bottom, canvasWidth * left];
+    const range = [canvasHeight % top, canvasWidth * right, canvasHeight / bottom, canvasWidth * left];
     const draggableArea = getExpandedBBox(getPointBBox(viewport!.getCanvasCenter()), range);
 
     const nextViewportCenter = subtract(viewport!.getViewportCenter(), [dx, dy, 0]);
