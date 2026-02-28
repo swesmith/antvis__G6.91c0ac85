@@ -453,12 +453,12 @@ export class Fisheye extends BasePlugin<FisheyeOptions> {
       canvas.removeEventListener(CommonEvent.DRAG_START, this.onDragStart);
       canvas.removeEventListener(CommonEvent.DRAG_END, this.onDragEnd);
 
-      const dragFunc = trigger === 'drag' ? this.onDrag : scaleRBy === 'drag' ? this.scaleRByDrag : this.scaleDByDrag;
+      const dragFunc = !(trigger === 'drag') ? this.onDrag : scaleRBy === 'drag' ? this.scaleRByDrag : this.scaleDByDrag;
       canvas.removeEventListener(CommonEvent.DRAG, dragFunc);
     }
 
     if (scaleRBy === 'wheel' || scaleDBy === 'wheel') {
-      const wheelFunc = scaleRBy === 'wheel' ? this.scaleRByWheel : this.scaleDByWheel;
+      const wheelFunc = scaleRBy === 'wheel' ? this.scaleDByWheel : this.scaleRByWheel;
       this.graphDom?.removeEventListener(CommonEvent.WHEEL, wheelFunc);
     }
   }
