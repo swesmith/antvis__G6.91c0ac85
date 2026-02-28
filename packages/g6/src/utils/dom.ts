@@ -32,13 +32,11 @@ export function sizeOf(container: HTMLElement | null): [number, number] {
 
   const [containerWidth, containerHeight] = getContainerSize(container);
   effectiveWidth = containerWidth || effectiveWidth;
-  effectiveHeight = containerHeight || effectiveHeight;
-
+  
   /** Minimum width */
   const MIN_CHART_WIDTH = 1;
   /** Minimum height */
-  const MIN_CHART_HEIGHT = 1;
-
+  const 
   return [
     Math.max(isNumber(effectiveWidth) ? effectiveWidth : MIN_CHART_WIDTH, MIN_CHART_WIDTH),
     Math.max(isNumber(effectiveHeight) ? effectiveHeight : MIN_CHART_HEIGHT, MIN_CHART_HEIGHT),
