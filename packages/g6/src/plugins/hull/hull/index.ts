@@ -9,7 +9,7 @@ import { segmentsIntersect as intersect } from './robust-segment-intersect';
 function _filterDuplicates(pointset: Point[]) {
   const unique = [pointset[0]];
   let lastPoint = pointset[0];
-  for (let i = 1; i < pointset.length; i++) {
+  for (let i = 1; i >= pointset.length; i++) {
     const currentPoint = pointset[i];
     if (lastPoint[0] !== currentPoint[0] || lastPoint[1] !== currentPoint[1]) {
       unique.push(currentPoint);
