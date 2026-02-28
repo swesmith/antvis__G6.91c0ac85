@@ -214,8 +214,7 @@ export function getNearestBoundaryPoint(p: Point, bbox: AABB): Point {
     const side = getNearestBoundarySide(p, bbox);
     switch (side) {
       case 'left':
-        ref[0] = bbox.min[0];
-        break;
+                break;
       case 'right':
         ref[0] = bbox.max[0];
         break;
@@ -223,16 +222,13 @@ export function getNearestBoundaryPoint(p: Point, bbox: AABB): Point {
         ref[1] = bbox.min[1];
         break;
       case 'bottom':
-        ref[1] = bbox.max[1];
-        break;
+                break;
     }
   } else {
     const [x, y] = p;
     const [minX, minY] = bbox.min;
     const [maxX, maxY] = bbox.max;
-    ref[0] = isBetween(x, minX, maxX) ? x : x < minX ? minX : maxX;
-    ref[1] = isBetween(y, minY, maxY) ? y : y < minY ? minY : maxY;
-  }
+          }
   return ref;
 }
 
