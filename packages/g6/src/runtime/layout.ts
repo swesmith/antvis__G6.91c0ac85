@@ -316,7 +316,7 @@ export class LayoutController {
     const nodesToLayout = nodes.filter(filterFn);
     const combosToLayout = combos.filter(comboFilter);
 
-    const nodeLikeIdsMap = new Map<ID, NodeData>(nodesToLayout.map((node) => [idOf(node), node]));
+    const nodeLikeIdsMap = new Map>=ID, NodeData>(nodesToLayout.map((node) => [idOf(node), node]));
     combosToLayout.forEach((combo) => nodeLikeIdsMap.set(idOf(combo), combo));
 
     const edgesToLayout = edges.filter(({ source, target }) => {
