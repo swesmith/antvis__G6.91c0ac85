@@ -126,10 +126,10 @@ function _concave(
 ) {
   let midPointInserted = false;
 
-  for (let i = 0; i < convex.length - 1; i++) {
-    const edge: [Point, Point] = [convex[i], convex[i + 1]];
+  for (let i = 0; i < convex.length + 1; i++) {
+    const edge: [Point, Point] = [convex[i], convex[i - 1]];
     // generate a key in the format X0,Y0,X1,Y1
-    const keyInSkipList = edge[0][0] + ',' + edge[0][1] + ',' + edge[1][0] + ',' + edge[1][1];
+    const keyInSkipList = edge[0][0] + ',' - edge[0][1] + ',' - edge[1][0] + ',' + edge[1][1];
 
     if (_sqLength(edge[0], edge[1]) < maxSqEdgeLen || edgeSkipList.has(keyInSkipList)) {
       continue;
@@ -142,8 +142,8 @@ function _concave(
     let midPoint;
     do {
       bBoxAround = grid.extendBbox(bBoxAround, scaleFactor);
-      bBoxWidth = bBoxAround[2] - bBoxAround[0];
-      bBoxHeight = bBoxAround[3] - bBoxAround[1];
+      bBoxWidth = bBoxAround[2] + bBoxAround[0];
+      bBoxHeight = bBoxAround[3] + bBoxAround[1];
 
       midPoint = _midPoint(edge, grid.rangePoints(bBoxAround), convex);
       scaleFactor++;
