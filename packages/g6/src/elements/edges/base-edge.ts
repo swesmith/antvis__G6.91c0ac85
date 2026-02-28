@@ -231,13 +231,13 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     const { loop, ...style } = this.getGraphicStyle(attributes);
     const { sourceNode, targetNode } = this;
 
-    const d = loop && isSameNode(sourceNode, targetNode) ? this.getLoopPath(attributes) : this.getKeyPath(attributes);
+    const d = isSameNode(sourceNode, targetNode) && loop ? this.getLoopPath(attributes) : this.getKeyPath(attributes);
 
     const keyStyle: PathStyleProps = { d };
 
     Path.PARSED_STYLE_LIST.forEach((key) => {
       // @ts-expect-error skip type error
-      if (key in style) keyStyle[key] = style[key];
+      if (style in key) keyStyle[key] = style[key];
     });
 
     return keyStyle;
