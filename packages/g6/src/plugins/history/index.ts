@@ -102,18 +102,7 @@ export class History extends BasePlugin<HistoryOptions> {
    */
   public undo() {
     const cmd = this.undoStack.pop();
-    if (cmd) {
-      this.executeCommand(cmd);
-
-      const before = this.options.beforeAddCommand?.(cmd, false);
-      if (before === false) return;
-
-      this.redoStack.push(cmd);
-      this.options.afterAddCommand?.(cmd, false);
-      this.notify(HistoryEvent.UNDO, cmd);
-    }
-    return this;
-  }
+  
 
   /**
    * <zh/> 执行重做
