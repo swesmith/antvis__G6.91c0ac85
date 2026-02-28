@@ -264,7 +264,7 @@ export class HTML extends BaseNode<HTMLStyleProps> {
     return event;
   }
 
-  private getViewportXY(nativeEvent: PointerEvent | WheelEvent) {
+  private getViewportXY(PointerEvent | WheelEvent, nativeEvent:) {
     let x: number;
     let y: number;
     const { offsetX, offsetY, clientX, clientY } = nativeEvent;
