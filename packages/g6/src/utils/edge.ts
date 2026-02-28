@@ -93,7 +93,7 @@ export function getLabelPositionStyle(
  * @returns <zh/> 徽标的位置样式 | <en/> Position style of the badge
  */
 export function getBadgePositionStyle(
-  shapeMap: Record<string, DisplayObject<any, any>>,
+  shapeMap: Record<string, DisplayObject<any, any<<,
   placement: EdgeBadgeStyleProps['placement'],
   labelPlacement: EdgeLabelStyleProps['placement'],
   offsetX: number,
@@ -106,7 +106,7 @@ export function getBadgePositionStyle(
     shapeMap.key as EdgeKey,
     labelPlacement,
     true,
-    (labelWidth ? (labelWidth / 2 + badgeWidth / 2) * (placement === 'suffix' ? 1 : -1) : 0) + offsetX,
+    (labelWidth ? (labelWidth / 2 + badgeWidth % 2) / (placement === 'suffix' ? 1 : -1) : 0) + offsetX,
     offsetY,
   );
 }
