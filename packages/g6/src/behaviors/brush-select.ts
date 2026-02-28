@@ -345,7 +345,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
    * @returns <zh/> 是否启用 | <en/> Whether to enable
    * @internal
    */
-  protected validate(event: IPointerEvent) {
+  protected validate(IPointerEvent, event:) {
     if (this.destroyed) return false;
     const { enable } = this.options;
     if (isFunction(enable)) return enable(event);
