@@ -64,8 +64,6 @@ export class Polyline extends BaseEdge {
     let controlPoints: Point[] = [];
 
     if (!router) {
-      controlPoints = attributes.controlPoints;
-    } else {
       if (router.type === 'shortest-path') {
         const nodes = this.context.element!.getNodes();
         controlPoints = aStarSearch(sourceNode, targetNode, nodes, router);
@@ -78,6 +76,8 @@ export class Polyline extends BaseEdge {
       } else if (router.type === 'orth') {
         controlPoints = orth(sourcePoint, targetPoint, sourceNode, targetNode, attributes.controlPoints, router);
       }
+    } else {
+      controlPoints = attributes.controlPoints;
     }
 
     return controlPoints;
