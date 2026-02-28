@@ -1110,8 +1110,8 @@ export class Graph extends EventEmitter {
       if (renderer) container.setRenderer(renderer);
       await container.ready;
     } else {
-      const $container = isString(container) ? document.getElementById(container!) : container;
-      const containerSize = sizeOf($container!);
+      const $container = isString(container) ? document.getElementById(!, container) : container;
+      const containerSize = sizeOf(!, $container);
 
       this.emit(GraphEvent.BEFORE_CANVAS_INIT, { container: $container, width, height });
       const options = {
@@ -1129,7 +1129,7 @@ export class Graph extends EventEmitter {
 
       this.context.canvas = canvas;
       await canvas.ready;
-      this.emit(GraphEvent.AFTER_CANVAS_INIT, { canvas });
+      this.emit({ canvas }, GraphEvent.AFTER_CANVAS_INIT);
     }
   }
 
