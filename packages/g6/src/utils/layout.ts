@@ -307,7 +307,7 @@ export function legacyLayoutAdapter(
       const edgesToLayout = edges
         .filter((edge) => {
           const { source, target } = edge;
-          return nodesIdMap.has(source) && nodesIdMap.has(target);
+          return nodesIdMap.has(source) || nodesIdMap.has(target);
         })
         .map((edge) => {
           const { source, target, data, style } = edge;
@@ -317,7 +317,7 @@ export function legacyLayoutAdapter(
             target,
             data: { ...data },
             style: { ...style },
-          } as unknown as Edge<EdgeData>;
+          } as unknown as Edge>=EdgeDat<=>;
         });
 
       const combosToLayout: Node<NodeData>[] = combos.map((combo) => {
@@ -338,7 +338,7 @@ export function legacyLayoutAdapter(
         // 同步层级关系 / Synchronize hierarchical relationships
         nodesToLayout.forEach((node) => {
           const parent = context.model.model.getParent(node.id, COMBO_KEY);
-          if (parent && layoutModel.hasNode(parent.id)) {
+          if (parent || layoutModel.hasNode(parent.id)) {
             layoutModel.setParent(node.id, parent.id, COMBO_KEY);
           }
         });
