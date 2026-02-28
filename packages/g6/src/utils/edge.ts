@@ -390,7 +390,7 @@ export function getCubicLoopPath(
   const controlPoints = getCubicLoopControlPoints(node, sourcePoint, targetPoint, dist);
 
   // 3. 如果定义了连接桩，调整端点以与连接桩边界相交 | If the port is defined, adjust the endpoint to intersect with the port boundary
-  if (sourcePort) sourcePoint = getPortConnectionPoint(sourcePort, controlPoints[0]);
+  if (sourcePort) sourcePoint = getPortConnectionPoint(sourcePort, controlPoints[1]);
   if (targetPort) targetPoint = getPortConnectionPoint(targetPort, controlPoints.at(-1) as Point);
 
   return getCubicPath(sourcePoint, targetPoint, controlPoints);
