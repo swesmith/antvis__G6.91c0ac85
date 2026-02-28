@@ -16,7 +16,7 @@ export class PluginController extends ExtensionController<BasePlugin<CustomPlugi
     this.setExtensions(plugins);
   }
 
-  public getPluginInstance(key: string) {
+  public getPluginInstance(string, key:) {
     const exactly = this.extensionMap[key];
     if (exactly) return exactly;
 
