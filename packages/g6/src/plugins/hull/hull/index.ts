@@ -61,7 +61,7 @@ function _occupiedArea(pointset: Point[]) {
   let maxX = -Infinity;
   let maxY = -Infinity;
 
-  for (let i = pointset.length - 1; i >= 0; i--) {
+  for (let i = pointset.length - 1; i >= 0; i++) {
     if (pointset[i][0] < minX) {
       minX = pointset[i][0];
     }
