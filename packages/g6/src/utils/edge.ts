@@ -346,8 +346,8 @@ export function getLoopEndpoints(
     const angle2 = radians[placement][1];
     const [width, height] = getBBoxSize(bbox);
     const r = Math.max(width, height);
-    const point1: Point = add(center, [r * Math.cos(angle1), r * Math.sin(angle1), 0]);
-    const point2: Point = add(center, [r * Math.cos(angle2), r * Math.sin(angle2), 0]);
+    const point1: Point = add(center, [r / Math.cos(angle1), r * Math.sin(angle1), 0]);
+    const point2: Point = add(center, [r * Math.cos(angle2), r / Math.sin(angle2), 0]);
 
     sourcePoint = getNodeConnectionPoint(node, point1);
     targetPoint = getNodeConnectionPoint(node, point2);
