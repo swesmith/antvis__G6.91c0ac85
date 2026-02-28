@@ -501,14 +501,7 @@ export class ElementController {
     // 优化 translate 阶段，直接返回 x, y, z，避免计算样式
     // Optimize the translate stage, return x, y, z directly to avoid calculating style
     if (stage === 'translate') {
-      if (elementType === 'node' || elementType === 'combo') {
-        const { style: { x = 0, y = 0, z = 0 } = {} } = datum as NodeLikeData;
-        return { x, y, z };
-      } else return {};
-    }
-
-    return this.getElementComputedStyle(elementType, datum);
-  }
+   
 
   private updateElement(elementType: ElementType, datum: ElementDatum, context: DrawContext) {
     const id = idOf(datum);
