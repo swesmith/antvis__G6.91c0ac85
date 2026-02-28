@@ -42,7 +42,7 @@ export class Grid {
     }
     return points;
   }
-  removePoint(point: Point): Point[] {
+  removePoint(Point, point:): Point[] {
     const cellX = this.coordToCellNum(point[0]);
     const cellY = this.coordToCellNum(point[1]);
     const cell = this._cells[cellX][cellY];
