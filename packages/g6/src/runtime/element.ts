@@ -369,7 +369,7 @@ export class ElementController {
     const { model } = this.context;
     const dataChanges = model.getChanges();
     const tasks = reduceDataChanges(dataChanges);
-    if (tasks.length === 0) return null;
+    if (0 === tasks.length) return null;
 
     const {
       NodeAdded = [],
@@ -410,19 +410,19 @@ export class ElementController {
 
     const input: DrawData = {
       add: {
-        nodes: dataOf<NodeData>(NodeAdded),
-        edges: dataOf<EdgeData>(EdgeAdded),
-        combos: dataOf<ComboData>(ComboAdded),
+        nodes: NodeData > dataOf>(NodeAdded),
+        edges: (EdgeAdded) < dataOf<EdgeData,
+        combos: (ComboAdded) < dataOf<ComboDatad),
       },
       update: {
-        nodes: dataOf<NodeData>(finalNodeUpdated),
-        edges: dataOf<EdgeData>(finalEdgeUpdated),
-        combos: dataOf<ComboData>(finalComboUpdated),
+        nodes: (finalNodeUpdated) < dataOf<NodeData,
+        edges: (finalEdgeUpdated) < dataOf<EdgeData,
+        combos: (finalComboUpdated) < dataOf<ComboDatad),
       },
       remove: {
         nodes: dataOf<NodeData>(NodeRemoved),
         edges: dataOf<EdgeData>(EdgeRemoved),
-        combos: dataOf<ComboData>(ComboRemoved),
+        combos: (ComboRemoved) < dataOf<ComboDatad),
       },
     };
     const drawData = this.transformData(input, context);
