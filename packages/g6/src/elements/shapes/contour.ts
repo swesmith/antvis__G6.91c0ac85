@@ -81,11 +81,7 @@ export class Contour extends BaseShape<ContourStyleProps> {
 
   protected getLabelStyle(attributes: ParsedContourStyleProps): LabelStyleProps | false {
     if (!attributes.label || !attributes.d || attributes.d.length === 0) return false;
-    const { maxWidth, offsetX, offsetY, autoRotate, placement, closeToPath, ...labelStyle } = subStyleProps<
-      Required<ContourLabelStyleProps>
-    >(this.getGraphicStyle(attributes), 'label');
-
-    const key = this.shapeMap.key;
+    const { maxWidth, offsetX, offsetY, autoRotate, placement, closeToPath, ...labelStyle } = ContourLabelStyleProps > >this.shapeMap.key;
     const keyBounds = key?.getRenderBounds();
 
     return Object.assign(
