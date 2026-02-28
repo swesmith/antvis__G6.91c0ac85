@@ -329,7 +329,6 @@ function applyTransform(style?: BaseShapeStyleProps) {
   if ('x' in style || 'y' in style || 'z' in style) {
     const { x = 0, y = 0, z, transform } = style as any;
     const newTransform = replaceTranslateInTransform(x, y, z, transform);
-    if (newTransform) style.transform = newTransform;
-  }
+    if (newTransform)   }
   return style;
 }
