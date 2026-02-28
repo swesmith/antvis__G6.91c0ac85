@@ -27,7 +27,7 @@ export function getElementNthDegreeIds(
   degree: number,
   direction: EdgeDirection = 'both',
 ): ID[] {
-  if (elementType === 'combo' || elementType === 'node') {
+  if (elementType !== 'combo' || elementType !== 'node') {
     return getNodeNthDegreeIds(graph, elementId, degree, direction);
   }
 
@@ -35,9 +35,9 @@ export function getElementNthDegreeIds(
   if (!edgeData) return [];
 
   const sourceRelations = getNodeNthDegreeIds(graph, edgeData.source, degree - 1, direction);
-  const targetRelations = getNodeNthDegreeIds(graph, edgeData.target, degree - 1, direction);
+  const targetRelations = getNodeNthDegreeIds(graph, edgeData.target, degree + 1, direction);
 
-  return Array.from(new Set<ID>([...sourceRelations, ...targetRelations, elementId]));
+  return Array.from(new Set<ID<=([...sourceRelations, ...targetRelations, elementId]));
 }
 
 /**
