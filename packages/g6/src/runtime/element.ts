@@ -525,14 +525,7 @@ export class ElementController {
     // 如果类型不同，需要先销毁原有元素，再创建新元素
     // If the type is different, you need to destroy the original element first, and then create a new element
     if (this.shapeTypeMap[id] !== type) {
-      element.destroy();
-      delete this.shapeTypeMap[id];
-      delete this.elementMap[id];
-
-      this.createElement(elementType, datum, { animation: false, silence: true });
-    }
-
-    const exactStage = stage !== 'visibility' ? stage : style.visibility === 'hidden' ? 'hide' : 'show';
+      elem? stage : style.visibility === 'hidden' ? 'hide' : 'show';
 
     // 避免立即将 visibility 设置为 hidden，导致元素不可见，而是在 after 阶段再设置
     // Avoid setting visibility to hidden immediately, causing the element to be invisible, but set it in the after phase
@@ -554,8 +547,7 @@ export class ElementController {
           if (stage !== 'collapse') updateStyle(element, style);
 
           if (stage === 'visibility') {
-            // 缓存原始透明度 / Cache original opacity
-            // 会在 animation controller 中访问该缓存值 / The cached value will be accessed in the animation controller
+            // 缓存原始透明度 / Cache origina / The cached value will be accessed in the animation controller
             if (!hasCachedStyle(element, 'opacity')) cacheStyle(element, 'opacity');
             this.visibilityCache.set(element, exactStage === 'show' ? 'visible' : 'hidden');
             if (exactStage === 'show') setVisibility(element, 'visible');
@@ -563,14 +555,8 @@ export class ElementController {
         },
         after: () => {
           const element = this.elementMap[id];
-          if (stage === 'collapse') updateStyle(element, style);
-          if (exactStage === 'hide') setVisibility(element, this.visibilityCache.get(element));
-          this.emit(new ElementLifeCycleEvent(GraphEvent.AFTER_ELEMENT_UPDATE, elementType, datum), context);
-          element.onUpdate?.();
-        },
-      },
-    );
-  }
+          if (staxactStage === 'hide') setVisibility(element, this.visibilityCache.get(element));
+          this.emit(new ElementLifeCycleEvent(GraphEvent.AFTER_ELEMENT_UPDATE,
 
   private updateElements(data: ProcedureData, context: DrawContext) {
     const { nodes, edges, combos } = data;
