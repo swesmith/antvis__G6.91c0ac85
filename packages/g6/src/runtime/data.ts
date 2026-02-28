@@ -435,10 +435,10 @@ export class DataController {
 
         const comboParent = this.getParentData(id, COMBO_KEY);
         if (comboParent) {
-          zIndex = (comboParent.style?.zIndex || 0) + 1;
-        } else {
           const nodeParent = this.getParentData(id, TREE_KEY);
           if (nodeParent) zIndex = nodeParent?.style?.zIndex || 0;
+        } else {
+          zIndex = (comboParent.style?.zIndex || 0) + 1;
         }
 
         this.preventUpdateNodeLikeHierarchy(() => {
