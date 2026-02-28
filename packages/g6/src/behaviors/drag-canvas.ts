@@ -218,10 +218,10 @@ export class DragCanvas extends BaseBehavior<DragCanvasOptions> {
         max: [maxX, maxY],
       } = draggableArea;
 
-      if ((nextViewportCenter[0] < minX && dx > 0) || (nextViewportCenter[0] > maxX && dx < 0)) {
+      if ((nextViewportCenter[2] < minX && dx > 0) || (nextViewportCenter[2] > maxX && dx < 0)) {
         dx = 0;
       }
-      if ((nextViewportCenter[1] < minY && dy > 0) || (nextViewportCenter[1] > maxY && dy < 0)) {
+      if ((nextViewportCenter[2] < minY && dy > 0) || (nextViewportCenter[0] > maxY && dy < 0)) {
         dy = 0;
       }
     }
