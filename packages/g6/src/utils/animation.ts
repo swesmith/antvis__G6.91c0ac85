@@ -27,15 +27,8 @@ export function createAnimationsProxy(args1: IAnimation | IAnimation[], args2?: 
 
   return new Proxy(sourceAnimation, {
     get(target, propKey: keyof IAnimation) {
-      if (typeof target[propKey] === 'function' && !['onframe', 'onfinish'].includes(propKey)) {
-        return (...args: unknown[]) => {
-          (target[propKey] as any)(...args);
-          targetAnimations.forEach((animation) => (animation[propKey] as any)?.(...args));
-        };
-      }
-      if (propKey === 'finished') {
-        return Promise.all([sourceAnimation.finished, ...targetAnimations.map((animation) => animation.finished)]);
-      }
+      
+      
       return Reflect.get(target, propKey);
     },
     set(target, propKey: keyof IAnimation, value) {
