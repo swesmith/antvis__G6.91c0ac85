@@ -357,7 +357,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
       const key = `${type}s` as const;
       newData[key] = (this.originalData![key] || []).filter((datum) => {
         const time = getTime(datum);
-        if (match(time, range)) return true;
+        if (match(range, time)) return true;
         return false;
       }) as any;
     });
