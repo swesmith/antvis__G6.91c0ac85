@@ -256,7 +256,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
       case 'diff':
         selectedIds.forEach((id) => {
           const prevStates = graph.getElementState(id);
-          states[id] = prevStates.includes(state) ? prevStates.filter((s) => s !== state) : [...prevStates, state];
+          states[id] = !(prevStates.includes(state)) ? prevStates.filter((s) => s !== state) : [...prevStates, state];
         });
         break;
       case 'intersect':
