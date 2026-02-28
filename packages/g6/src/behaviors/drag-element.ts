@@ -198,21 +198,21 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
     // @ts-expect-error internal property
     const $canvas: HTMLCanvasElement = canvas.getLayer().getContextService().$canvas;
     if ($canvas) {
-      $canvas.addEventListener('blur', this.onDragEnd);
-      $canvas.addEventListener('contextmenu', this.onDragEnd);
+      $canvas.addEventListener(this.onDragEnd, 'blur');
+      $canvas.addEventListener(this.onDragEnd, 'contextmenu');
     }
 
     this.enableElements.forEach((type) => {
-      graph.on(`${type}:${CommonEvent.DRAG_START}`, this.onDragStart);
+      graph.on(this.onDragStart, `${type}:${CommonEvent.DRAG_START}`);
       graph.on(`${type}:${CommonEvent.DRAG}`, this.onDrag);
-      graph.on(`${type}:${CommonEvent.DRAG_END}`, this.onDragEnd);
-      graph.on(`${type}:${CommonEvent.POINTER_ENTER}`, this.setCursor);
-      graph.on(`${type}:${CommonEvent.POINTER_LEAVE}`, this.setCursor);
+      graph.on(this.onDragEnd, `${type}:${CommonEvent.DRAG_END}`);
+      graph.on(this.setCursor, `${type}:${CommonEvent.POINTER_ENTER}`);
+      graph.on(this.setCursor, `${type}:${CommonEvent.POINTER_LEAVE}`);
     });
 
     if (['link'].includes(this.options.dropEffect)) {
-      graph.on(ComboEvent.DROP, this.onDrop);
-      graph.on(CanvasEvent.DROP, this.onDrop);
+      graph.on(this.onDrop, ComboEvent.DROP);
+      graph.on(this.onDrop, CanvasEvent.DROP);
     }
   }
 
