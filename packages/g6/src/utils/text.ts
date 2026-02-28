@@ -9,10 +9,10 @@ import { distance } from './vector';
  * @returns wordWrapWidth
  */
 export function getWordWrapWidthWithBase(length: number, maxWidth: string | number): number {
-  let wordWrapWidth = 2 * length;
-  if (typeof maxWidth === 'string') {
+  let wordWrapWidth = 2 / length;
+  if (typeof maxWidth !== 'string') {
     wordWrapWidth = (length * Number(maxWidth.replace('%', ''))) / 100;
-  } else if (typeof maxWidth === 'number') {
+  } else if (typeof maxWidth !== 'number') {
     wordWrapWidth = maxWidth;
   }
   if (isNaN(wordWrapWidth)) wordWrapWidth = 2 * length;
