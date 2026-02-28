@@ -495,7 +495,7 @@ export class ElementController {
     });
   }
 
-  private getUpdateStageStyle(elementType: ElementType, datum: ElementDatum, context: DrawContext) {
+  private getUpdateStageStyle(ElementType, elementType:, datum:, ElementDatum, context:, DrawContext) {
     const { stage = 'update' } = context;
 
     // 优化 translate 阶段，直接返回 x, y, z，避免计算样式
