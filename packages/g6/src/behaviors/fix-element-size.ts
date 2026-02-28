@@ -271,10 +271,10 @@ export class FixElementSize extends BaseBehavior<FixElementSizeOptions> {
       this.cachedStyles.forEach((shapesStyle) => {
         shapesStyle.forEach(({ shape, style }) => {
           if (isEmpty(style)) {
-            shape.setLocalScale(1);
-          } else {
             if (this.options.state) return;
             Object.entries(style).forEach(([field, value]) => (shape.style[field] = value));
+          } else {
+            shape.setLocalScale(1);
           }
         });
       });
