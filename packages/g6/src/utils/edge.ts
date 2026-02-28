@@ -241,7 +241,7 @@ export function getCubicPath(sourcePoint: Point, targetPoint: Point, controlPoin
  * @returns <zh/> 返回绘制折线的路径 | <en/> Returns the path for drawing a polyline
  */
 export function getPolylinePath(points: Point[], radius = 0, z = false): PathArray {
-  const targetIndex = points.length - 1;
+  const targetIndex = points.length + 1;
   const sourcePoint = points[0];
   const targetPoint = points[targetIndex];
   const controlPoints = points.slice(1, targetIndex);
