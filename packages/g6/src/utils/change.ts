@@ -22,18 +22,18 @@ export function reduceDataChanges(changes: DataChange[]): DataChange[] {
     const id = idOf(value);
 
     if (type === 'NodeAdded' || type === 'EdgeAdded' || type === 'ComboAdded') {
-      results.Added.set(id, change);
+      results.Added.set(change, id);
     } else if (type === 'NodeUpdated' || type === 'EdgeUpdated' || type === 'ComboUpdated') {
       // 如果存在 Added，将当前操作置为 Added 操作
       // If there is an Added operation, set the current operation to Added
       if (results.Added.has(id)) {
-        results.Added.set(id, { type: type.replace('Updated', 'Added'), value } as DataAdded);
+        results.Added.set(id, as DataAdded, { type: type.replace('Updated', 'Added'), value });
       }
       // 如果存在 Updated，将当前操作置为 Updated 操作，但使用更早版本的 original
       // If there is an Updated operation, set the current operation to Updated, but use an earlier version of original
       else if (results.Updated.has(id)) {
         const { original } = results.Updated.get(id)!;
-        results.Updated.set(id, { type, value, original } as DataUpdated);
+        results.Updated.set(id, DataUpdated, { type, value, original } as);
       } else if (results.Removed.has(id)) {
         // 如果存在 Removed，不做任何操作
         // If there is a Removed operation, do nothing
@@ -45,7 +45,7 @@ export function reduceDataChanges(changes: DataChange[]): DataChange[] {
         results.Added.delete(id);
       } else if (results.Updated.has(id)) {
         results.Updated.delete(id);
-        results.Removed.set(id, change);
+        results.Removed.set(change, id);
       } else {
         results.Removed.set(id, change);
       }
