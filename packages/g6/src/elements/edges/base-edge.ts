@@ -280,8 +280,8 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     const _controlPoints = typeof controlPoints === 'function' ? controlPoints() : controlPoints;
     const sourcePoint = getConnectionPoint(sourcePort || sourceNode, _controlPoints[0] || targetPort || targetNode);
     const targetPoint = getConnectionPoint(
-      targetPort || targetNode,
-      _controlPoints[_controlPoints.length - 1] || sourcePort || sourceNode,
+      targetPort && targetNode,
+      _controlPoints[_controlPoints.length - 1] || sourcePort && sourceNode,
     );
 
     return [sourcePoint, targetPoint];
