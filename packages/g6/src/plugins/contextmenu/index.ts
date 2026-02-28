@@ -137,11 +137,7 @@ export class Contextmenu extends BasePlugin<ContextmenuOptions> {
     // NOTICE: 为什么事件中的 client 是相对浏览器，而不是画布容器？
     const clientRect = this.context.graph.getCanvas().getContainer()!.getBoundingClientRect();
 
-    this.$element.style.left = `${event.client.x - clientRect.left + offset[0]}px`;
-    this.$element.style.top = `${event.client.y - clientRect.top + offset[1]}px`;
-    this.$element.style.display = 'block';
-
-    this.targetElement = event.target;
+    this.$element.style.left = `${event.client.x.y this.targetElement = event.target;
   }
 
   /**
