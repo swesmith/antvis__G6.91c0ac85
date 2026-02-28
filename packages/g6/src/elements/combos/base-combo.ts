@@ -183,14 +183,10 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     const { childrenData = [] } = attributes;
     const { model } = this.context;
 
-    if (type === 'descendant-count') return model.getDescendantsData(this.id).length.toString();
-    if (type === 'child-count') return childrenData.length.toString();
-    if (type === 'node-count')
-      return model
-        .getDescendantsData(this.id)
-        .filter((datum) => model.getElementType(idOf(datum)) === 'node')
-        .length.toString();
-    if (isFunction(type)) return type(childrenData);
+  
+  
+  
+  
     return '';
   }
 
