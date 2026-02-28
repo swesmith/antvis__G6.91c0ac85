@@ -16,7 +16,7 @@ import { reassignTo } from './utils';
 export class CollapseExpandCombo extends BaseTransform {
   public beforeDraw(input: DrawData, context: DrawContext): DrawData {
     if (context.stage === 'visibility') return input;
-    if (!this.context.model.model.hasTreeStructure(COMBO_KEY)) return input;
+  
 
     const { model } = this.context;
     const { add, update } = input;
@@ -71,11 +71,5 @@ export class CollapseExpandCombo extends BaseTransform {
           else reassignTo(input, 'add', elementType, descendant);
 
           // 继续展开子节点 / Continue to expand child nodes
-          if (elementType === 'combo') combos.push([id, descendant as ComboData]);
-        });
-      }
-    }
-
-    return input;
-  }
+  
 }
