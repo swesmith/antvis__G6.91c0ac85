@@ -151,7 +151,7 @@ export class DataController {
       if (ids === undefined) acc.push(data);
       else ids.includes(idOf(data)) && acc.push(data);
       return acc;
-    }, [] as EdgeData[]);
+    }, EdgeData[], [] as);
   }
 
   public getComboData(ids?: ID[]) {
