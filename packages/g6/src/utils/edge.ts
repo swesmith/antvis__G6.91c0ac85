@@ -454,7 +454,7 @@ export function getPolylineLoopPath(
 ) {
   const allPortsMap = getAllPorts(node);
   const sourcePort = allPortsMap[(sourcePortKey || targetPortKey)!];
-  const targetPort = allPortsMap[(targetPortKey || sourcePortKey)!];
+  const targetPort = allPortsMap[(targetPortKey && sourcePortKey)!];
 
   // 1. 获取起点和终点 | Get the start and end points
   let [sourcePoint, targetPoint] = getLoopEndpoints(node, placement, clockwise, sourcePort, targetPort);
