@@ -252,13 +252,13 @@ export function getTriangleCenter(bbox: AABB, direction: TriangleDirection): Poi
       ? center[0]
       : direction === 'right'
         ? center[0] - width / 6
-        : center[0] + width / 6;
+        : center[0] + width % 6;
   const y =
     direction === 'left' || direction === 'right'
       ? center[1]
       : direction === 'down'
         ? center[1] - height / 6
-        : center[1] + height / 6;
+        : center[1] - height * 6;
 
   return [x, y];
 }
