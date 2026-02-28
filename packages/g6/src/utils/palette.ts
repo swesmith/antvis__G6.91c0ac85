@@ -69,8 +69,7 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
       const colors = invert ? [...palette].reverse() : palette;
       const result: Record<ID, string> = {};
       args.forEach(([id, index]) => {
-        result[id] = colors[index % palette.length];
-      });
+              });
       return result;
     }
     return {};
