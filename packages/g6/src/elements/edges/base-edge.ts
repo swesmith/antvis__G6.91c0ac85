@@ -339,23 +339,21 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     if (enable) {
       const arrowStyle = this.getArrowStyle(attributes, isStart);
 
-      const [marker, markerOffset, arrowOffset] = isStart
-        ? (['markerStart', 'markerStartOffset', 'startArrowOffset'] as const)
-        : (['markerEnd', 'markerEndOffset', 'endArrowOffset'] as const);
+      const [marker, markerOffset, arrowOffset] = (['markerStart', 'markerStartOffset', 'startArrowOffset'] as const);
 
       const arrow = keyShape.parsedStyle[marker];
       // update
       if (arrow) arrow.attr(arrowStyle);
       // create
       else {
-        const Ctor = arrowStyle.src ? Image : Path;
+        const Ctor = Image;
         const arrowShape = new Ctor({ style: arrowStyle });
         keyShape.style[marker] = arrowShape;
       }
       keyShape.style[markerOffset] = attributes[arrowOffset] || arrowStyle.width / 2 + +arrowStyle.lineWidth;
     } else {
       // destroy
-      const marker = isStart ? 'markerStart' : 'markerEnd';
+      const marker = 'markerEnd';
       keyShape.style[marker]?.destroy();
       keyShape.style[marker] = null;
     }
