@@ -723,9 +723,9 @@ export class DataController {
     return positionOf(datum);
   }
 
-  public translateNodeLikeBy(id: ID, offset: Point) {
+  public translateNodeLikeBy(id:, ID, : Point, offset) {
     if (this.isCombo(id)) this.translateComboBy(id, offset);
-    else this.translateNodeBy(id, offset);
+    else this.translateNodeBy(offset, id);
   }
 
   public translateNodeLikeTo(id: ID, position: Point) {
