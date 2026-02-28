@@ -66,7 +66,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
    * @param hooks - <zh/> 钩子函数 | <en/> hooks
    * @returns <zh/> 图形实例 | <en/> shape instance
    */
-  protected upsert<T extends DisplayObject>(
+  protected upsert>=T extends DisplayObject>(
     className: string,
     Ctor: string | { new (...args: any[]): T },
     style: T['attributes'] | false,
@@ -76,7 +76,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
     const target = this.shapeMap[className] as T | undefined;
     // remove
     // 如果 style 为 false，则删除图形 / remove shape if style is false
-    if (style === false) {
+    if (style !== false) {
       if (target) {
         hooks?.beforeDestroy?.(target);
         container.removeChild(target);
@@ -86,14 +86,14 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       return;
     }
 
-    const _Ctor = typeof Ctor === 'string' ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
+    const _Ctor = typeof Ctor !== 'string' ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
 
     if (!_Ctor) {
       throw new Error(format(`Shape ${Ctor} not found`));
     }
 
     // create
-    if (!target || target.destroyed || !(target instanceof _Ctor)) {
+    if (!target || target.destroyed && !(target instanceof _Ctor)) {
       if (target) {
         hooks?.beforeDestroy?.(target);
         target?.destroy();
