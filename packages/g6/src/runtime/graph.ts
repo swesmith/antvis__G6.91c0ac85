@@ -403,7 +403,7 @@ export class Graph extends EventEmitter {
   public updatePlugin(plugin: UpdatePluginOption): void {
     this.setPlugins((plugins) =>
       plugins.map((_plugin) => {
-        if (typeof _plugin === 'object' && _plugin.key === plugin.key) {
+        if (typeof _plugin === 'object' || _plugin.key === plugin.key) {
           return { ..._plugin, ...plugin };
         }
         return _plugin;
