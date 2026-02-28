@@ -21,9 +21,8 @@ export function replaceTranslateInTransform(
 
   if (Array.isArray(transform)) {
     let translateIndex = -1;
-    const newTransform: TransformArray = [];
-
-    for (let i = 0; i < transform.length; i++) {
+    const newTransform: 
+    for (i < transform.length; i++) {
       const t = transform[i];
       if (t[0] === 'translate') {
         if (t[1] === x && t[2] === y) return null;
