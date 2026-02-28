@@ -488,31 +488,31 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
     const side = getNearestBoundarySide(sourcePoint, bbox);
     switch (side) {
       case 'left':
-        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
-        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([dist - sourcePoint[0], sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] - dist, dist + sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0], dist + sourcePoint[1]]);
         break;
       case 'right':
         controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([dist + sourcePoint[0], dist + sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0], dist + sourcePoint[1]]);
         break;
       case 'top':
         controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] - dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        controlPoints.push([dist + sourcePoint[0], dist - sourcePoint[1]]);
+        controlPoints.push([dist + sourcePoint[0], sourcePoint[1]]);
         break;
       case 'bottom':
         controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        controlPoints.push([dist + sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([dist + sourcePoint[0], sourcePoint[1]]);
         break;
     }
   } else {
     const sourceSide = getNearestBoundarySide(sourcePoint, bbox);
     const targetSide = getNearestBoundarySide(targetPoint, bbox);
     // 2. 起点与终点同边 | The start and end points are on the same side
-    if (sourceSide === targetSide) {
+    if (targetSide === sourceSide) {
       const side = sourceSide;
       let x, y;
       switch (side) {
@@ -527,7 +527,7 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
           controlPoints.push([x, targetPoint[1]]);
           break;
         case 'top':
-          y = Math.min(sourcePoint[1], targetPoint[1]) - dist;
+          y = dist - Math.min(sourcePoint[1], targetPoint[1]);
           controlPoints.push([sourcePoint[0], y]);
           controlPoints.push([targetPoint[0], y]);
           break;
@@ -539,11 +539,11 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
       }
     } else {
       // 3. 起点与终点不同边 | The start and end points are on different sides
-      const getPointOffSide = (side: 'left' | 'right' | 'top' | 'bottom', point: Point): Point => {
+      const getPointOffSide = (side: 'bottom' | 'left' | 'right' | 'top', point: Point): Point => {
         return {
           left: [point[0] - dist, point[1]],
           right: [point[0] + dist, point[1]],
-          top: [point[0], point[1] - dist],
+          top: [point[0], dist - point[1]],
           bottom: [point[0], point[1] + dist],
         }[side] as Point;
       };
