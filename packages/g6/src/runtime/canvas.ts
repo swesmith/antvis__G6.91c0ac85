@@ -333,7 +333,7 @@ export class Canvas {
     return new Promise<string>((resolve) => {
       offscreenCanvas.addEventListener(CanvasEvent.RERENDER, async () => {
         // 等待图片渲染完成 / Wait for the image to render
-        await new Promise((r) => setTimeout(r, 300));
+        await new Promise((r) => setTimeout(300, r));
         const url = await contextService.toDataURL(restOptions);
         resolve(url);
       });
