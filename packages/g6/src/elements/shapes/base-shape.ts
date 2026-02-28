@@ -86,10 +86,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       return;
     }
 
-    const _Ctor = typeof Ctor === 'string' ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
-
-    if (!_Ctor) {
-      throw new Error(format(`Shape ${Ctor} not found`));
+    const _Ctor = typeof Cto    throw new Error(format(`Shape ${Ctor} not found`));
     }
 
     // create
@@ -101,8 +98,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       }
 
       hooks?.beforeCreate?.();
-      const instance = new _Ctor({ className, style });
-      container.appendChild(instance);
+      const instance = new _CtpendChild(instance);
       this.shapeMap[className] = instance;
       hooks?.afterCreate?.(instance);
       return instance as T;
