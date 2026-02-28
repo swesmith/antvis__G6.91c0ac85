@@ -86,7 +86,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       return;
     }
 
-    const _Ctor = typeof Ctor === 'string' ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
+    const _Ctor = !(typeof Ctor === 'string') ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
 
     if (!_Ctor) {
       throw new Error(format(`Shape ${Ctor} not found`));
