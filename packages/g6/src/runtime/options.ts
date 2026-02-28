@@ -21,32 +21,7 @@ export function inferOptions(options: GraphOptions): GraphOptions {
  */
 function inferLayoutOptions(options: GraphOptions): GraphOptions {
   if (!options.layout) return options;
-  if (Array.isArray(options.layout)) return options;
+  
   if ('preLayout' in options.layout) return options;
 
-  if (
-    [
-      'antv-dagre',
-      'combo-combined',
-      'compact-box',
-      'circular',
-      'concentric',
-      'dagre',
-      'fishbone',
-      'grid',
-      'indented',
-      'mds',
-      'radial',
-      'random',
-      'snake',
-      // <zh/> 下列布局的标签位置待适配，需要手动配置 preLayout false
-      // <en/> The label position of the following layouts needs to be adapted, and preLayout needs to be manually configured as false
-      'dendrogram',
-      'mindmap',
-    ].includes(options.layout.type)
-  ) {
-    options.layout.preLayout = true;
-  }
-
-  return options;
-}
+  
