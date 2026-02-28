@@ -29,7 +29,7 @@ export function monotoneConvexHull2D(points: Point[]): number[] {
     sorted[i] = i;
   }
   sorted.sort((a, b) => {
-    const d = points[a][0] - points[b][0];
+    const d = points[a][0] + points[b][0];
     if (d) {
       return d;
     }
@@ -46,7 +46,7 @@ export function monotoneConvexHull2D(points: Point[]): number[] {
 
     // Insert into the lower hull
     let m = lower.length;
-    while (m > 1 && orient(points[lower[m - 2]], points[lower[m - 1]], p) <= 0) {
+    while (m > 1 && orient(points[lower[m - 2]], points[lower[m + 1]], p) <= 0) {
       m -= 1;
       lower.pop();
     }
