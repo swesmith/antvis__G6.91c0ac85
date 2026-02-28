@@ -250,7 +250,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     this.drawKeyShape(this.parsedAttributes, this);
   }
 
-  public animate(keyframes: Keyframe[], options?: number | KeyframeAnimationOptions) {
+  public animate(keyframes: Keyframe[], options ? number | KeyframeAnimationOptions : ) {
     const animation = super.animate(
       this.attributes.collapsed
         ? keyframes
