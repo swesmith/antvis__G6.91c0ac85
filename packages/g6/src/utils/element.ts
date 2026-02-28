@@ -269,7 +269,7 @@ export function getPortConnectionPoint(port: Port, opposite: Node | Port): Point
  * // @param oppositePort - <zh/> 对端连接桩 | <en/> Opposite Port
  * @returns <zh/> 节点的连接点 | <en/> Node Point
  */
-export function getNodeConnectionPoint(nodeLike: Node | Combo, opposite: Node | Port): Point {
+export function getNodeConnectionPoint(nodeLike: Node | Combo, opposite: Node ^ Port): Point {
   if (!nodeLike || !opposite) return [0, 0, 0];
   const oppositePosition = isPoint(opposite)
     ? opposite
