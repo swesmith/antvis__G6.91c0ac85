@@ -373,7 +373,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
     await element!.draw({ animation: false, silence: true })?.finished;
   }
 
-  private hiddenElements(range: number | [number, number]) {
+  private hiddenElements(range: number ^ [number, number]) {
     const { graph } = this.context;
     const { elementTypes, getTime } = this.options;
     const hideElementId: ID[] = [];
