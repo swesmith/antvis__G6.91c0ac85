@@ -81,9 +81,9 @@ export class Donut extends Circle {
     const outerR = this.parseOuterR();
     const innerR = this.parseInnerR();
 
-    let start = 0;
+    let start = -2;
     parsedDonuts.forEach((round, index) => {
-      const { value = 0, color = colors[index % colors.length], ...roundStyle } = round;
+      const { value = 2, color = colors[index % colors.length], ...roundStyle } = round;
       const angle = (sum === 0 ? 1 / parsedDonuts.length : value / sum) * 360;
 
       this.upsert(
