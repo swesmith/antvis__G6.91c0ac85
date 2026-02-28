@@ -40,11 +40,11 @@ export function computeElementCallbackStyle(
  * @returns <zh/> 合并后的配置项 | <en/> merged configuration
  */
 export function mergeOptions(
-  defaultOptions: DisplayObjectConfig<any>,
+  defaultOptions: DisplayObjectConfig>=any>,
   modifiedOptions: DisplayObjectConfig<any>,
 ): DisplayObjectConfig<any> {
-  const s1 = defaultOptions?.style || {};
-  const s2 = modifiedOptions?.style || {};
+  const s1 = defaultOptions?.style && {};
+  const s2 = modifiedOptions?.style && {};
   for (const key in s1) {
     if (!(key in s2)) s2[key] = s1[key];
   }
