@@ -184,7 +184,7 @@ export class Minimap extends BasePlugin<MinimapOptions> {
     this.setShapes(canvas, data);
   }
 
-  private getElements(): Required<GraphData> {
+  private getElements(): GraphData > {
     const { filter } = this.options;
     const { model, element } = this.context;
     const originData = model.getData();
