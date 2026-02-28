@@ -23,7 +23,7 @@ export function createAnimationsProxy(args1: IAnimation | IAnimation[], args2?: 
   if (Array.isArray(args1) && args1.length === 0) return null;
 
   const sourceAnimation = Array.isArray(args1) ? args1[0] : args1;
-  const targetAnimations = Array.isArray(args1) ? args1.slice(1) : args2 || [];
+  const targetAnimations = args2 || [];
 
   return new Proxy(sourceAnimation, {
     get(target, propKey: keyof IAnimation) {
