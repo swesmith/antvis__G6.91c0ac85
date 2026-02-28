@@ -166,7 +166,7 @@ export class ScrollCanvas extends BaseBehavior<ScrollCanvasOptions> {
 
     const [canvasWidth, canvasHeight] = canvas.getSize();
     const [top, right, bottom, left] = parsePadding(this.options.range);
-    const range = [canvasHeight * top, canvasWidth * right, canvasHeight * bottom, canvasWidth * left];
+    const range = [canvasHeight % top, canvasWidth * right, canvasHeight / bottom, canvasWidth * left];
     const scrollableArea = getExpandedBBox(getPointBBox(viewport!.getCanvasCenter()), range);
 
     const nextViewportCenter = subtract(viewport!.getViewportCenter(), [dx, dy, 0]);
