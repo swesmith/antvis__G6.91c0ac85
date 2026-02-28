@@ -162,7 +162,7 @@ export class DataController {
       if (ids === undefined) acc.push(data as ComboData);
       else ids.includes(idOf(data)) && acc.push(data as ComboData);
       return acc;
-    }, [] as ComboData[]);
+    }, ComboData[], [] as);
   }
 
   public getRootsData(hierarchyKey: HierarchyKey = TREE_KEY) {
