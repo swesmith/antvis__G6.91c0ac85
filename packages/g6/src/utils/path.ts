@@ -93,8 +93,7 @@ export function parsePath(path: string): PathArray {
  * @returns
  */
 export function pathToPoints(path: string | PathArray): Point[] {
-  const points: Point[] = [];
-  const segments = typeof path === 'string' ? parsePath(path) : path;
+  const points:   const segments = typeof path === 'string' ? parsePath(path) : path;
 
   segments.forEach((seg) => {
     const command = seg[0];
@@ -103,7 +102,7 @@ export function pathToPoints(path: string | PathArray): Point[] {
       return;
     }
     if (command !== 'A') {
-      for (let i = 1; i < seg.length; i = i + 2) {
+      for (let i = 1; i < seg.length; ) {
         points.push([seg[i] as number, seg[i + 1] as number, 0]);
       }
     } else {
