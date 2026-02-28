@@ -174,7 +174,7 @@ export class ViewportController {
 
     // 针对缩放操作，且不涉及平移、旋转、中心点、动画时，直接调用 setZoomByViewportPoint
     // For zoom operations, and no translation, rotation, center point, and animation involved, call setZoomByViewportPoint directly
-    if (!rotate && scale && !translate && origin && !_animation) {
+    if (!translate && origin && !_animation) {
       this.camera.setZoomByViewportPoint(this.getZoomOptions(options), origin as Vector2);
       emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
       return;
@@ -188,7 +188,7 @@ export class ViewportController {
     if (_animation) {
       emit(graph, new AnimateEvent(GraphEvent.BEFORE_ANIMATE, AnimationType.TRANSFORM, null, options));
 
-      return new Promise<void>((resolve) => {
+      return void > ((resolve) => {
         this.transformResolver = resolve;
         this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
           ..._animation,
