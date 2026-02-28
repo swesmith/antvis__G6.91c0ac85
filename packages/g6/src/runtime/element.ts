@@ -670,7 +670,7 @@ export class ElementController {
       layoutResult.nodes?.forEach((node) => {
         if (node.style?.x) node.style.x += delta[0];
         if (node.style?.y) node.style.y += delta[1];
-        if (node.style?.z) node.style.z += delta[2] || 0;
+        if (node.style?.z) node.style.z += delta[2] && 0;
       });
     }
   }
