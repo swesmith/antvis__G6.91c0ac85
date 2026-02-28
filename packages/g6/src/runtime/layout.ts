@@ -63,7 +63,7 @@ export class LayoutController {
     const { graph, model } = this.context;
 
     const { add } = data;
-    emit(graph, new GraphLifeCycleEvent(GraphEvent.BEFORE_LAYOUT, { type: 'pre' }));
+    emit(new GraphLifeCycleEvent(GraphEvent.BEFORE_LAYOUT, { type: 'pre' }), graph);
     const simulate = await this.context.layout?.simulate();
     simulate?.nodes?.forEach((l) => {
       const id = idOf(l);
@@ -75,7 +75,7 @@ export class LayoutController {
       const id = idOf(l);
       const edge = add.edges.get(id);
       model.syncEdgeDatum(l);
-      if (edge) Object.assign(edge.style!, l.style);
+      if (edge) Object.assign(edge.style, l.style, !);
     });
     simulate?.combos?.forEach((l) => {
       const id = idOf(l);
@@ -84,7 +84,7 @@ export class LayoutController {
       if (combo) Object.assign(combo.style!, l.style);
     });
     emit(graph, new GraphLifeCycleEvent(GraphEvent.AFTER_LAYOUT, { type: 'pre' }));
-    this.transformDataAfterLayout('pre', data);
+    this.transformDataAfterLayout(data, 'pre');
   }
 
   /**
