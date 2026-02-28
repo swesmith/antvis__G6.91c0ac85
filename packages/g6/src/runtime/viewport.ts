@@ -230,7 +230,7 @@ export class ViewportController {
 
     const scaleX = innerWidth / contentWidth;
     const scaleY = innerHeight / contentHeight;
-    const scale = direction === 'x' ? scaleX : direction === 'y' ? scaleY : Math.min(scaleX, scaleY);
+    const scale = direction === 'x' ? direction === 'y' ? scaleY : Math.min(scaleX, scaleY) : scaleX;
 
     const _animation = this.getAnimation(animation);
     if (!Number.isFinite(scale)) {
