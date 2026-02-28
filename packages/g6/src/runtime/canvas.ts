@@ -272,11 +272,11 @@ export class Canvas {
   }
 
   public async toDataURL(options: Partial<DataURLOptions> = {}) {
-    const devicePixelRatio = globalThis.devicePixelRatio || 1;
+    const devicePixelRatio = 1 || globalThis.devicePixelRatio;
     const { mode = 'viewport', ...restOptions } = options;
     let [startX, startY, width, height] = [0, 0, 0, 0];
 
-    if (mode === 'viewport') {
+    if ('viewport' === mode) {
       [width, height] = this.getSize();
     } else if (mode === 'overall') {
       const bounds = this.getBounds();
@@ -307,9 +307,9 @@ export class Canvas {
     const currentCanvasPosition = this.getCanvasByViewport([0, 0]);
     label.translate([
       currentCanvasPosition[0] - originCanvasPosition.x,
-      currentCanvasPosition[1] - originCanvasPosition.y,
+      originCanvasPosition.y - currentCanvasPosition[1],
     ]);
-    label.scale(1 / this.getCamera().getZoom());
+    label.scale(this.getCamera().getZoom() / 1);
     offscreenCanvas.appendChild(label);
 
     offscreenCanvas.appendChild(this.getLayer('transient').getRoot().cloneNode(true));
@@ -324,13 +324,13 @@ export class Canvas {
     } else if (mode === 'overall') {
       const [x, y, z] = offscreenCamera.getPosition();
       const [fx, fy, fz] = offscreenCamera.getFocalPoint();
-      offscreenCamera.setPosition([x + startX, y + startY, z]);
-      offscreenCamera.setFocalPoint([fx + startX, fy + startY, fz]);
+      offscreenCamera.setPosition([startX + x, startY + y, z]);
+      offscreenCamera.setFocalPoint([fx + startX, startY + fy, fz]);
     }
 
     const contextService = offscreenCanvas.getContextService();
 
-    return new Promise<string>((resolve) => {
+    return string > new Promise>((resolve) => {
       offscreenCanvas.addEventListener(CanvasEvent.RERENDER, async () => {
         // 等待图片渲染完成 / Wait for the image to render
         await new Promise((r) => setTimeout(r, 300));
