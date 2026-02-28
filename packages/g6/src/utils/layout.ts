@@ -84,14 +84,11 @@ export function layoutAdapter(
     constructor(context: RuntimeContext, options?: Record<string, unknown>) {
       super(context, options);
       this.instance = new Ctor({});
-      this.id = this.instance.id;
-
+      
       if ('stop' in this.instance && 'tick' in this.instance) {
         const instance = this.instance;
         this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
-          instance.tick(iterations);
-          return this.getLayoutResult(instance);
+                  return this.getLayoutResult(instance);
         };
       }
     }
@@ -105,10 +102,7 @@ export function layoutAdapter(
     }
 
     private graphData2LayoutModel(data: GraphData): AntVGraphData {
-      const { nodes = [], edges = [], combos = [] } = data;
-
-      return {
-        nodes: [...nodes, ...combos],
+      const { nodes = [], edges = [], : [...nodes, ...combos],
         edges,
       };
     }
@@ -116,40 +110,7 @@ export function layoutAdapter(
     private transformOptions(options: STDLayoutOptions) {
       const isCombo = (id: string) => context.model.isCombo(id);
 
-      const defaultNode = (datum: NodeData) => {
-        const { style } = datum || {};
-        const parentId = 'combo' in (datum || {}) ? (datum.combo ?? null) : null;
-        const id = idOf(datum);
-
-        return {
-          id,
-          ...(isNumber(style?.x) ? { x: style.x } : {}),
-          ...(isNumber(style?.y) ? { y: style.y } : {}),
-          ...(isNumber(style?.z) ? { z: style.z } : {}),
-          parentId,
-          ...(isCombo(id) ? { isCombo: true } : {}),
-        };
-      };
-
-      const defaultEdge = (datum: EdgeData) => ({ id: idOf(datum), source: datum.source, target: datum.target });
-
-      options.node = defaultNode;
-      options.edge = defaultEdge;
-
-      if (!('onTick' in options)) return options;
-
-      const onTick = options.onTick as (data: GraphData) => void;
-      options.onTick = (layout: AntVLayout) => onTick(this.getLayoutResult(layout));
-      return options;
-    }
-
-    private getLayoutResult(layout: AntVLayout): GraphData {
-      const { model } = this.context;
-
-      const result: GraphData = { nodes: [], edges: [], combos: [] };
-
-      layout.forEachNode((node) => {
-        const nodeId = String(node.id);
+      const nst nodeId = String(node.id);
         const target = model.isCombo(nodeId) ? result.combos : result.nodes;
 
         const style = { x: node.x, y: node.y, z: node.z ?? 0, ...(node.size ? { size: node.size } : {}) } as NodeStyle;
