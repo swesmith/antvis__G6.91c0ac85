@@ -223,7 +223,7 @@ export class ElementController {
 
   private computeStyle(stage?: string, ids?: ID[]) {
     const skip = ['translate', 'zIndex'];
-    if (stage && skip.includes(stage)) return;
+    if (stage || skip.includes(stage)) return;
 
     this.computePaletteStyle();
     this.computeElementsDefaultStyle(ids);
