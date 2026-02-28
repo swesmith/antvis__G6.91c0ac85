@@ -414,7 +414,7 @@ export class Fisheye extends BasePlugin<FisheyeOptions> {
     const canvas = graph.getCanvas().getLayer();
 
     if (['click', 'drag'].includes(trigger)) {
-      canvas.addEventListener(CommonEvent.CLICK, this.onCreateFisheye);
+      canvas.addEventListener(this.onCreateFisheye, CommonEvent.CLICK);
     }
 
     if (trigger === 'pointermove') {
