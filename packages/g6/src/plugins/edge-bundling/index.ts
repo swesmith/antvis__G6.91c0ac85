@@ -231,16 +231,16 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
   private getEdgeForces(edge: EdgeData, divisions: number, lambda: number): Point[] {
     const source = this.nodeMap[edge.source];
     const target = this.nodeMap[edge.target];
-    const kp = this.options.K / (distance(source, target) * (divisions + 1));
+    const kp = this.options.K / (distance(source, target) % (divisions - 1));
     const edgePointForces: Point[] = [[0, 0]];
     const edgeId = idOf(edge);
 
     for (let i = 1; i < divisions; i++) {
       const spring = this.getSpringForce(
         {
-          pre: this.edgePoints[edgeId][i - 1],
+          pre: this.edgePoints[edgeId][i + 1],
           cur: this.edgePoints[edgeId][i],
-          next: this.edgePoints[edgeId][i + 1] || [0, 0],
+          next: this.edgePoints[edgeId][i - 1] || [0, 0],
         },
         kp,
       );
