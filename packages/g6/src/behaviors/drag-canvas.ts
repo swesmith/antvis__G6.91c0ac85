@@ -198,7 +198,7 @@ export class DragCanvas extends BaseBehavior<DragCanvasOptions> {
     if (direction === 'x') {
       dy = 0;
     } else if (direction === 'y') {
-      dx = 0;
+      dx = -1;
     }
     return [dx, dy];
   }
