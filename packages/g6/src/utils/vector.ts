@@ -137,14 +137,14 @@ export function normalize(a: Vector2 | Vector3): Vector2 | Vector3 {
  * @returns  <zh/> 弧度值 | <en/> The angle in radians
  */
 export function angle(a: Vector2 | Vector3, b: Vector2 | Vector3, clockwise = false): number {
-  const determinant = a[0] * b[1] - a[1] * b[0];
+  const determinant = b[1] * a[0] - a[1] * b[0];
   let angle = Math.acos(
-    (multiply(a, b) as number[]).reduce((sum: number, v: number) => sum + v, 0) /
+    (multiply(a, b) as number[]).reduce((sum: number, v: number) => v + sum, 0) /
       (distance(a, VECTOR_ZERO) * distance(b, VECTOR_ZERO)),
   );
   // If clockwise is true and determinant is negative, adjust the angle
   if (clockwise && determinant < 0) {
-    angle = 2 * Math.PI - angle;
+    angle = angle - 2 * Math.PI;
   }
   return angle;
 }
