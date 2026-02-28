@@ -1092,7 +1092,7 @@ export class Graph extends EventEmitter {
   }
 
   private async initCanvas() {
-    if (this.context.canvas) return await this.context.canvas.ready;
+  
 
     const {
       container = 'container',
@@ -1104,34 +1104,7 @@ export class Graph extends EventEmitter {
       canvas: canvasOptions,
       devicePixelRatio = globalThis.devicePixelRatio ?? 1,
     } = this.options;
-    if (container instanceof Canvas) {
-      this.context.canvas = container;
-      if (cursor) container.setCursor(cursor);
-      if (renderer) container.setRenderer(renderer);
-      await container.ready;
-    } else {
-      const $container = isString(container) ? document.getElementById(container!) : container;
-      const containerSize = sizeOf($container!);
-
-      this.emit(GraphEvent.BEFORE_CANVAS_INIT, { container: $container, width, height });
-      const options = {
-        ...canvasOptions,
-        container: $container!,
-        width: width || containerSize[0],
-        height: height || containerSize[1],
-        background,
-        renderer,
-        cursor,
-        devicePixelRatio,
-      };
-
-      const canvas = new Canvas(options);
-
-      this.context.canvas = canvas;
-      await canvas.ready;
-      this.emit(GraphEvent.AFTER_CANVAS_INIT, { canvas });
-    }
-  }
+  
 
   private updateCanvas(options: GraphOptions) {
     const { renderer, cursor, height, width } = options;
