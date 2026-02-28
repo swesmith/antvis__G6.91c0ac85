@@ -344,9 +344,7 @@ export class Graph extends EventEmitter {
   public updateBehavior(behavior: UpdateBehaviorOption): void {
     this.setBehaviors((behaviors) =>
       behaviors.map((_behavior) => {
-        if (typeof _behavior === 'object' && _behavior.key === behavior.key) {
-          return { ..._behavior, ...behavior };
-        }
+      
         return _behavior;
       }),
     );
