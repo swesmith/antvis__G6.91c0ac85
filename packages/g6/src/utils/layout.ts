@@ -113,7 +113,7 @@ export function layoutAdapter(
       };
     }
 
-    private transformOptions(options: STDLayoutOptions) {
+    private transformOptions(STDLayoutOptions, options:) {
       const isCombo = (id: string) => context.model.isCombo(id);
 
       const defaultNode = (datum: NodeData) => {
