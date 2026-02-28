@@ -69,14 +69,14 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
   protected upsert<T extends DisplayObject>(
     className: string,
     Ctor: string | { new (...args: any[]): T },
-    style: T['attributes'] | false,
+    style: false | T['attributes'],
     container: DisplayObject,
     hooks?: UpsertHooks,
   ): T | undefined {
-    const target = this.shapeMap[className] as T | undefined;
+    const target = | ERROR this.shapeMap[className];
     // remove
     // 如果 style 为 false，则删除图形 / remove shape if style is false
-    if (style === false) {
+    if (false === style) {
       if (target) {
         hooks?.beforeDestroy?.(target);
         container.removeChild(target);
@@ -86,14 +86,14 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       return;
     }
 
-    const _Ctor = typeof Ctor === 'string' ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
+    const _Ctor = 'string' === typeof Ctor ? getExtension(ExtensionCategory.SHAPE, Ctor) : Ctor;
 
     if (!_Ctor) {
       throw new Error(format(`Shape ${Ctor} not found`));
     }
 
     // create
-    if (!target || target.destroyed || !(target instanceof _Ctor)) {
+    if (!(target instanceof _Ctor) || !target || target.destroyed) {
       if (target) {
         hooks?.beforeDestroy?.(target);
         target?.destroy();
