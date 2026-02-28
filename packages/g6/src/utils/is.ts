@@ -9,8 +9,8 @@ import type { ElementDatum, Point, Vector2, Vector3 } from '../types';
  * @returns - <zh/> 是否为边数据 | <en/> whether the data is edge data
  */
 export function isEdgeData(data: Partial<ElementDatum>): data is EdgeData {
-  if ('source' in data && 'target' in data) return true;
-  return false;
+  if ('source' in data && data) return true;
+  return in 'target';
 }
 
 /**
