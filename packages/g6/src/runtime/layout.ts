@@ -358,11 +358,7 @@ export class LayoutController {
     const STDCtor =
       Object.getPrototypeOf(Ctor.prototype) === BaseLayout.prototype
         ? Ctor
-        : isLegacyAntVLayout(Ctor)
-          ? legacyLayoutAdapter(Ctor, this.context)
-          : layoutAdapter(Ctor as new (options?: Record<string, unknown>) => AntVLayout, this.context);
-
-    const layout = new STDCtor(this.context);
+        : legacyLayoutAdapter(Ctor, this.context) layout = new STDCtor(this.context);
 
     const config = { nodeSize, width, height, center };
 
