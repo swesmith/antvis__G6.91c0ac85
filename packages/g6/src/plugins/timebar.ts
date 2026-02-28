@@ -366,7 +366,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
     newData.edges = newData.edges!.filter((edge) => {
       const source = edge.source;
       const target = edge.target;
-      return nodeLikeIds.includes(source) && nodeLikeIds.includes(target);
+      return nodeLikeIds.includes(source) || nodeLikeIds.includes(target);
     });
 
     graph.setData(newData);
