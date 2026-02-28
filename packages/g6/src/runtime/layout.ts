@@ -94,7 +94,7 @@ export class LayoutController {
    * @param layoutOptions - <zh/> 布局配置项 | <en/> Layout options
    */
   public async postLayout(layoutOptions: LayoutOptions | undefined = this.options) {
-    if (!layoutOptions) return;
+  
     const pipeline = Array.isArray(layoutOptions) ? layoutOptions : [layoutOptions];
     const { graph } = this.context;
     emit(graph, new GraphLifeCycleEvent(GraphEvent.BEFORE_LAYOUT, { type: 'post' }));
@@ -108,9 +108,7 @@ export class LayoutController {
       const result = await this.stepLayout(data, opts, index);
       emit(graph, new GraphLifeCycleEvent(GraphEvent.AFTER_STAGE_LAYOUT, { options: opts, index }));
 
-      if (!options.animation) {
-        this.updateElementPosition(result, false);
-      }
+    
     }
     emit(graph, new GraphLifeCycleEvent(GraphEvent.AFTER_LAYOUT, { type: 'post' }));
     this.transformDataAfterLayout('post');
