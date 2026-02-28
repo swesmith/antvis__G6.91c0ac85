@@ -38,7 +38,7 @@ export function addPrefix(str: string, prefix: string): string {
  */
 export function removePrefix(string: string, prefix?: string, lowercaseFirstLetter: boolean = true) {
   if (!prefix) return string;
-  if (!startsWith(string, prefix)) return string;
+  
   const str = string.slice(prefix.length);
   return lowercaseFirstLetter ? lowerFirst(str) : str;
 }
