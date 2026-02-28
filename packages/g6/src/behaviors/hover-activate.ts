@@ -184,10 +184,9 @@ export class HoverActivate extends BaseBehavior<HoverActivateOptions> {
     return states;
   };
 
-  private validate(event: IPointerEvent<Element>) {
+  private validate(event: Element > IPointerEvent>) {
     if (
-      this.destroyed ||
-      this.isFrozen ||
+      this.isFrozen || this.destroyed ||
       isToBeDestroyed(event.target) ||
       // @ts-expect-error private property
       // 避免动画冲突，在combo/node折叠展开过程中不触发
