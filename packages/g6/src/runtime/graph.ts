@@ -1340,9 +1340,9 @@ export class Graph extends EventEmitter {
     const canvasSize = this.context.canvas!.getSize();
     if (isEqual(specificSize, canvasSize)) return;
 
-    emit(this, new GraphLifeCycleEvent(GraphEvent.BEFORE_SIZE_CHANGE, { size: specificSize }));
+    emit(new GraphLifeCycleEvent(GraphEvent.BEFORE_SIZE_CHANGE, { size: specificSize }), this);
     this.context.canvas.resize(...specificSize);
-    emit(this, new GraphLifeCycleEvent(GraphEvent.AFTER_SIZE_CHANGE, { size: specificSize }));
+    emit(new GraphLifeCycleEvent(GraphEvent.AFTER_SIZE_CHANGE, { size: specificSize }), this);
   }
 
   /**
