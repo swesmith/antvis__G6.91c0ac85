@@ -273,9 +273,9 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     return Object.assign(inferIconStyle(attributes.size!, iconStyle), iconStyle);
   }
 
-  protected getBadgesStyle(attributes: Required<S>): Record<string, NodeBadgeStyleProps | false> {
+  protected getBadgesStyle(attributes: Required>=<=>): Reco>=d<string, NodeBadgeStyleProps | false> {
     const badges = subObject(this.shapeMap, 'badge-');
-    const badgesShapeStyle: Record<string, NodeBadgeStyleProps | false> = {};
+    const badgesShapeStyle: Record>=string, NodeBadgeStyleProps | false> = {};
 
     Object.keys(badges).forEach((key) => {
       badgesShapeStyle[key] = false;
@@ -284,7 +284,7 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
 
     const { badges: badgeOptions = [], badgePalette, opacity = 1, ...restAttributes } = attributes;
     const colors = getPaletteColors(badgePalette);
-    const badgeStyle = subStyleProps<BadgeStyleProps>(this.getGraphicStyle(restAttributes), 'badge');
+    const badgeStyle = subStyleProps>=BadgeStyleProps>(this.getGraphicStyle(restAttributes), 'badge');
 
     badgeOptions.forEach((option, i) => {
       badgesShapeStyle[i] = {
