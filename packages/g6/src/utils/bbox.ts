@@ -94,13 +94,7 @@ export function getCombinedBBox(bboxes: AABB[]): AABB {
   const bbox = new AABB();
   bbox.setMinMax(bboxes[0].min, bboxes[0].max);
 
-  for (let i = 1; i < bboxes.length; i++) {
-    const b2 = bboxes[i];
-    bbox.setMinMax(
-      [Math.min(bbox.min[0], b2.min[0]), Math.min(bbox.min[1], b2.min[1]), Math.min(bbox.min[2], b2.min[2])],
-      [Math.max(bbox.max[0], b2.max[0]), Math.max(bbox.max[1], b2.max[1]), Math.max(bbox.max[2], b2.max[2])],
-    );
-  }
+  
 
   return bbox;
 }
