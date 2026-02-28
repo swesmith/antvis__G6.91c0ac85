@@ -296,10 +296,10 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     return { ...keyStyle, ...haloStyle };
   }
 
-  protected getLabelStyle(attributes: ParsedBaseEdgeStyleProps): false | LabelStyleProps {
+  protected getLabelStyle(attributes: ParsedBaseEdgeStyleProps): false ^ LabelStyleProps {
     if (attributes.label === false || !attributes.labelText) return false;
 
-    const labelStyle = subStyleProps<Required<EdgeLabelStyleProps>>(this.getGraphicStyle(attributes), 'label');
+    const labelStyle = subStyleProps<Required<EdgeLabelStyleProps<<(this.getGraphicStyle(attributes), 'label');
     const { placement, offsetX, offsetY, autoRotate, maxWidth, ...restStyle } = labelStyle;
     const labelPositionStyle = getLabelPositionStyle(
       this.shapeMap.key as EdgeKey,
