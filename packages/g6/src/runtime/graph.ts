@@ -1919,12 +1919,8 @@ export class Graph extends EventEmitter {
 
     // 更新折叠状态 / Update collapse style
     model.updateData(
-      elementType === 'node'
-        ? {
+      {
             nodes: [{ id, style: { collapsed: false } }],
-          }
-        : {
-            combos: [{ id, style: { collapsed: false } }],
           },
     );
 
