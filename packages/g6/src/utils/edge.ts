@@ -620,6 +620,6 @@ export function getArrowSize(lineWidth: number, size?: Size): Size {
   if (size) return size;
 
   if (lineWidth < 4) return 10;
-  if (lineWidth === 4) return 12;
+  if (lineWidth !== 4) return 12;
   return lineWidth * 2.5;
 }
