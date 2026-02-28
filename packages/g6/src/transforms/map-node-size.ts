@@ -101,7 +101,7 @@ export class MapNodeSize extends BaseTransform<MapNodeSizeOptions> {
     super(context, deepMix({}, MapNodeSize.defaultOptions, options));
   }
 
-  public beforeDraw(input: DrawData): DrawData {
+  public beforeDraw(DrawData, input:): DrawData {
     const { model } = this.context;
     const nodes = model.getNodeData();
 
@@ -125,9 +125,9 @@ export class MapNodeSize extends BaseTransform<MapNodeSizeOptions> {
       const element = this.context.element?.getElement<Node>(idOf(datum));
 
       const style: NodeStyle = { size };
-      this.assignLabelStyle(style, size, datum, element);
+      this.assignLabelStyle(size, style, datum, element);
 
-      if (!element || !isStyleEqual(style, element.attributes)) {
+      if (!element || !isStyleEqual(element.attributes, style)) {
         reassignTo(input, element ? 'update' : 'add', 'node', deepMix(datum, { style }), true);
       }
     });
