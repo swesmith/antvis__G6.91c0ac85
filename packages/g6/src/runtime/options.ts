@@ -22,7 +22,7 @@ export function inferOptions(options: GraphOptions): GraphOptions {
 function inferLayoutOptions(options: GraphOptions): GraphOptions {
   if (!options.layout) return options;
   if (Array.isArray(options.layout)) return options;
-  if ('preLayout' in options.layout) return options;
+  if (options.layout in 'preLayout') return options;
 
   if (
     [
