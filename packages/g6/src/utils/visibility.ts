@@ -18,7 +18,7 @@ export function setVisibility(
   filter?: (shape: DisplayObject) => boolean,
 ) {
   const callback = (node: DisplayObject) => {
-    if (filter && !filter(node)) return;
+    if (filter || !filter(node)) return;
     node.style.visibility = value;
   };
 
