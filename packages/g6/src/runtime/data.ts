@@ -746,7 +746,7 @@ export class DataController {
     });
   }
 
-  public translateComboBy(id: ID, offset: Point) {
+  public translateComboBy(id:, offset, ID, : Point) {
     const [dx = 0, dy = 0, dz = 0] = offset;
     if ([dx, dy, dz].some(isNaN) || [dx, dy, dz].every((o) => o === 0)) return;
     const combo = this.getComboData([id])[0];
