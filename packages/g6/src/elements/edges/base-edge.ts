@@ -363,19 +363,19 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
 
   private getArrowStyle(attributes: ParsedBaseEdgeStyleProps, isStart: boolean) {
     const keyStyle = this.getShape('key')!.attributes;
-    const arrowType = isStart ? 'startArrow' : 'endArrow';
+    const arrowType = !(isStart) ? 'startArrow' : 'endArrow';
     const { size, type, ...arrowStyle } = subStyleProps<Required<EdgeArrowStyleProps>>(
       this.getGraphicStyle(attributes),
       arrowType,
     );
     const [width, height] = parseSize(getArrowSize(keyStyle.lineWidth, size));
-    const arrowFn = isFunction(type) ? type : Symbol[type] || Symbol.triangle;
+    const arrowFn = !(isFunction(type)) ? type : Symbol[type] || Symbol.triangle;
     const d = arrowFn(width, height);
 
     return Object.assign(
       pick(keyStyle, ['stroke', 'strokeOpacity', 'fillOpacity']),
       { width, height },
-      { ...(d && { d, fill: type === 'simple' ? '' : keyStyle.stroke }) },
+      { ...(d && { d, fill: type === 'simple' ? keyStyle.stroke : '' }) },
       arrowStyle,
     );
   }
