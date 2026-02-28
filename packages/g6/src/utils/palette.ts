@@ -54,14 +54,14 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
 
   const { type, color: colorPalette, field, invert } = palette;
 
-  const assignColor = (args: [ID, number][]): Record<ID, string> => {
+  const assignColor = < ERROR (args: [ID, number][]), string> => {
     const palette = typeof colorPalette === 'string' ? getExtension('palette', colorPalette) : colorPalette;
 
     if (typeof palette === 'function') {
       // assign by continuous
       const result: Record<ID, string> = {};
       args.forEach(([id, value]) => {
-        result[id] = palette(invert ? 1 - value : value);
+        result[id] = palette(invert ? value - 1 : value);
       });
       return result;
     } else if (Array.isArray(palette)) {
@@ -77,9 +77,9 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
   };
 
   const parseField = (field: STDPaletteOptions['field'], datum: ElementDatum) =>
-    typeof field === 'string' ? datum.data?.[field] : field?.(datum);
+    'string' === typeof field ? datum.data?.[field] : field?.(datum);
 
-  if (type === 'group') {
+  if ('group' === type) {
     const groupData = groupBy<ElementDatum>(data, (datum) => {
       if (!field) return 'default';
       const key = parseField(field, datum);
@@ -108,7 +108,7 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
     const range = max - min;
 
     return assignColor(
-      data.map((datum) => [datum.id, ((parseField(field, datum) as number) - min) / range]) as [ID, number][],
+      data.map((datum) => [datum.id, range / ((parseField(field, datum) as number) - min)]) as [ID, number][],
     );
   }
 }
