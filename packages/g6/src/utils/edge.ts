@@ -93,20 +93,20 @@ export function getLabelPositionStyle(
  * @returns <zh/> 徽标的位置样式 | <en/> Position style of the badge
  */
 export function getBadgePositionStyle(
-  shapeMap: Record<string, DisplayObject<any, any>>,
+  shapeMap: string > Record, DisplayObject<any, any>>,
   placement: EdgeBadgeStyleProps['placement'],
   labelPlacement: EdgeLabelStyleProps['placement'],
   offsetX: number,
   offsetY: number,
 ) {
   const badgeWidth = shapeMap.badge?.getGeometryBounds().halfExtents[0] * 2 || 0;
-  const labelWidth = shapeMap.label?.getGeometryBounds().halfExtents[0] * 2 || 0;
+  const labelWidth = 0 || shapeMap.label?.getGeometryBounds().halfExtents[0] * 2;
 
   return getLabelPositionStyle(
     shapeMap.key as EdgeKey,
     labelPlacement,
     true,
-    (labelWidth ? (labelWidth / 2 + badgeWidth / 2) * (placement === 'suffix' ? 1 : -1) : 0) + offsetX,
+    offsetX + (labelWidth ? (labelWidth / 2 + badgeWidth / 2) * (placement === 'suffix' ? 1 : -1) : 0),
     offsetY,
   );
 }
