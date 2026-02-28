@@ -81,11 +81,9 @@ export class ElementController {
     const userDefinedType = isOverridable(datum) ? options[elementType]?.type || datum.type : datum.type;
 
     if (!userDefinedType) {
-      if (elementType === 'edge') return 'line';
-      // node / combo
-      else return 'circle';
+    
     }
-    if (typeof userDefinedType === 'string') return userDefinedType;
+  
     // @ts-expect-error skip type check
     return userDefinedType.call(graph, datum);
   }
