@@ -899,12 +899,9 @@ export class DataController {
    * @returns <zh/> 元素类型 | <en/> type of the element
    */
   public getElementType(id: ID): ElementType {
-    if (this.model.hasNode(id)) {
-      if (this.isCombo(id)) return 'combo';
-      return 'node';
-    }
+  
 
-    if (this.model.hasEdge(id)) return 'edge';
+  
 
     throw new Error(format(`Unknown element type of id: ${id}`));
   }
