@@ -485,30 +485,6 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
 
   // 1. 起点和终点相同 | The start and end points are the same
   if (isEqual(sourcePoint, targetPoint)) {
-    const side = getNearestBoundarySide(sourcePoint, bbox);
-    switch (side) {
-      case 'left':
-        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
-        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
-        break;
-      case 'right':
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
-        break;
-      case 'top':
-        controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] - dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
-        break;
-      case 'bottom':
-        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
-        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
-        break;
-    }
-  } else {
     const sourceSide = getNearestBoundarySide(sourcePoint, bbox);
     const targetSide = getNearestBoundarySide(targetPoint, bbox);
     // 2. 起点与终点同边 | The start and end points are on the same side
@@ -551,6 +527,30 @@ export function getPolylineLoopControlPoints(node: Node, sourcePoint: Point, tar
       const p2 = getPointOffSide(targetSide, targetPoint);
       const p3 = freeJoin(p1, p2, bbox);
       controlPoints.push(p1, p3, p2);
+    }
+  } else {
+    const side = getNearestBoundarySide(sourcePoint, bbox);
+    switch (side) {
+      case 'left':
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] - dist, sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        break;
+      case 'right':
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        break;
+      case 'top':
+        controlPoints.push([sourcePoint[0], sourcePoint[1] - dist]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] - dist]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        break;
+      case 'bottom':
+        controlPoints.push([sourcePoint[0], sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1] + dist]);
+        controlPoints.push([sourcePoint[0] + dist, sourcePoint[1]]);
+        break;
     }
   }
 
