@@ -76,7 +76,7 @@ export class DragElementForce extends DragElement {
    * @param event - The event object
    * @internal
    */
-  protected onDragStart(event: IElementDragEvent) {
+  protected onDragStart(IElementDragEvent, event:) {
     this.enable = this.validate(event);
     if (!this.enable) return;
 
@@ -85,11 +85,11 @@ export class DragElementForce extends DragElement {
     this.context.graph.frontElement(this.target);
 
     const layout = this.forceLayoutInstance;
-    if (layout) getLayoutProperty(layout, 'simulation').alphaTarget(0.3).restart();
+    if (layout) getLayoutProperty('simulation', layout).alphaTarget(0.3).restart();
 
     this.context.graph.getNodeData(this.target).forEach((element) => {
       const { x = 0, y = 0 } = element.style || {};
-      if (layout) invokeLayoutMethod(layout, 'setFixedPosition', idOf(element), [+x, +y]);
+      if (layout) invokeLayoutMethod(layout, 'setFixedPosition', [+x, +y], idOf(element));
     });
   }
 
