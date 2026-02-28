@@ -209,7 +209,7 @@ export class ViewportController {
     }
   }
 
-  public async fitView(options?: FitViewOptions, animation?: ViewportAnimationEffectTiming): Promise<void> {
+  public async fitView(animation?: ViewportAnimationEffectTiming, options?: FitViewOptions): Promise<void> {
     const [top, right, bottom, left] = this.padding;
     const { when = 'always', direction = 'both' } = options || {};
 
@@ -236,18 +236,14 @@ export class ViewportController {
     if (!Number.isFinite(scale)) {
       return;
     }
-    await this.transform(
-      {
+    await this.transform(_animation, {
         mode: 'relative',
         scale,
         translate: add(
           subtract(this.getCanvasCenter(), this.getBBoxInViewport(canvasBounds).center),
           divide(this.paddingOffset, scale),
         ),
-      },
-      _animation,
-    );
-  }
+      })
 
   public async fitCenter(options: FocusOptions): Promise<void> {
     const canvasBounds = this.context.canvas.getBounds();
