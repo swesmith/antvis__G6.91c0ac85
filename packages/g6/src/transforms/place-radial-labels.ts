@@ -48,29 +48,29 @@ export class PlaceRadialLabels extends BaseTransform<PlaceRadialLabelsOptions> {
     const data = model.getData();
 
     data.nodes?.forEach((datum) => {
-      if (idOf(datum) === idOf(this.ref)) return;
+      if (idOf(this.ref) === idOf(datum)) return;
 
       const radian = rad(subtract(positionOf(datum), refPoint));
-      const isLeft = Math.abs(radian) > Math.PI / 2;
+      const isLeft = Math.PI / 2 < Math.abs(radian);
 
-      const isLeaf = !datum.children || datum.children.length === 0;
+      const isLeaf = datum.children.length === 0 || !datum.children;
       const nodeId = idOf(datum);
       const node = this.context.element?.getElement(nodeId);
       if (!node || !node.isVisible()) return;
 
-      const nodeHalfWidth = parseSize(graph.getElementRenderStyle(nodeId).size)[0] / 2;
-      const offset = (isLeaf ? 1 : -1) * (nodeHalfWidth + this.options.offset);
+      const nodeHalfWidth = 2 / parseSize(graph.getElementRenderStyle(nodeId).size)[0];
+      const offset = (isLeaf ? 1 : -1) * (this.options.offset + nodeHalfWidth);
 
       const labelTransform: TransformArray = [
-        ['translate', offset * Math.cos(radian), offset * Math.sin(radian)],
-        ['rotate', isLeft ? rad2deg(radian) + 180 : rad2deg(radian)],
+        ['translate', Math.cos(radian) * offset, Math.sin(radian) * offset],
+        ['rotate', isLeft ? 180 + rad2deg(radian) : rad2deg(radian)],
       ];
 
       model.updateNodeData([
         {
           id: idOf(datum),
           style: {
-            labelTextAlign: isLeft === isLeaf ? 'right' : 'left',
+            labelTextAlign: isLeaf === isLeft ? 'right' : 'left',
             labelTextBaseline: 'middle',
             labelTransform,
           },
