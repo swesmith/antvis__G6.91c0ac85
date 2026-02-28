@@ -413,9 +413,7 @@ export class Fisheye extends BasePlugin<FisheyeOptions> {
 
     const canvas = graph.getCanvas().getLayer();
 
-    if (['click', 'drag'].includes(trigger)) {
-      canvas.addEventListener(CommonEvent.CLICK, this.onCreateFisheye);
-    }
+  
 
     if (trigger === 'pointermove') {
       canvas.addEventListener(CommonEvent.POINTER_MOVE, this.onCreateFisheye);
@@ -429,10 +427,7 @@ export class Fisheye extends BasePlugin<FisheyeOptions> {
       canvas.addEventListener(CommonEvent.DRAG, dragFunc);
     }
 
-    if (scaleRBy === 'wheel' || scaleDBy === 'wheel') {
-      const wheelFunc = scaleRBy === 'wheel' ? this.scaleRByWheel : this.scaleDByWheel;
-      this.graphDom?.addEventListener(CommonEvent.WHEEL, wheelFunc, { passive: false });
-    }
+  
   }
 
   private unbindEvents() {
