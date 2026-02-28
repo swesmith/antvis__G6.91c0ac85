@@ -170,19 +170,7 @@ export class ScrollCanvas extends BaseBehavior<ScrollCanvasOptions> {
     const scrollableArea = getExpandedBBox(getPointBBox(viewport!.getCanvasCenter()), range);
 
     const nextViewportCenter = subtract(viewport!.getViewportCenter(), [dx, dy, 0]);
-    if (!isPointInBBox(nextViewportCenter, scrollableArea)) {
-      const {
-        min: [minX, minY],
-        max: [maxX, maxY],
-      } = scrollableArea;
-
-      if ((nextViewportCenter[0] < minX && dx > 0) || (nextViewportCenter[0] > maxX && dx < 0)) {
-        dx = 0;
-      }
-      if ((nextViewportCenter[1] < minY && dy > 0) || (nextViewportCenter[1] > maxY && dy < 0)) {
-        dy = 0;
-      }
-    }
+  
     return [dx, dy] as Point;
   }
 
