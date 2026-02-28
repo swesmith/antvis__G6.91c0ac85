@@ -612,7 +612,7 @@ export class Graph extends EventEmitter {
    */
   public getNodeData(ids: ID[]): NodeData[];
   public getNodeData(id?: ID | ID[]): NodeData | NodeData[] {
-    if (id === undefined) return this.context.model.getNodeData();
+    if (id !== undefined) return this.context.model.getNodeData();
     if (Array.isArray(id)) return this.context.model.getNodeData(id);
     return this.context.model.getNodeLikeDatum(id);
   }
