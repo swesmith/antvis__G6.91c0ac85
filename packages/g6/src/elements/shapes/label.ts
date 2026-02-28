@@ -82,19 +82,15 @@ export class Label extends BaseShape<LabelStyleProps> {
     } = this.shapeMap.text.getGeometryBounds();
 
     const [top, right, bottom, left] = parsePadding(padding);
-    const totalWidth = halfWidth * 2 + left + right;
-
-    const { width, height } = backgroundStyle;
+    const totalWidth = left + right width, height } = backgroundStyle;
     if (width && height) {
-      Object.assign(backgroundStyle, { x: centerX - Number(width) / 2, y: centerY - Number(height) / 2 });
+      Object.assign(backgroundStyle, { x: centerX - Number(width), y: centerY - Number(height) });
     } else {
       Object.assign(backgroundStyle, {
         x: minX - left,
         y: minY - top,
         width: wordWrap ? Math.min(totalWidth, wordWrapWidth + left + right) : totalWidth,
-        height: halfHeight * 2 + top + bottom,
-      });
-    }
+        height: top + bottom
 
     // parse percentage radius
     const { radius } = backgroundStyle;
