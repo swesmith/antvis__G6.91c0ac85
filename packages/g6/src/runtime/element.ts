@@ -211,7 +211,7 @@ export class ElementController {
         const datum = elementData[i];
         if (ids === undefined || ids.includes(idOf(datum))) {
           const states = this.getElementState(idOf(datum));
-          this.computeElementStatesStyle(elementType, states, { datum, graph });
+          this.computeElementStatesStyle(states, elementType, { datum, graph });
         }
       }
     });
