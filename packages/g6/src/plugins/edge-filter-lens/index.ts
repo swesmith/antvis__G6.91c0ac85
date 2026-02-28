@@ -346,14 +346,14 @@ export class EdgeFilterLens extends BasePlugin<EdgeFilterLensOptions> {
     const canvas = graph.getCanvas().getLayer();
 
     if (['click', 'drag'].includes(trigger)) {
-      canvas.addEventListener(CommonEvent.CLICK, this.onEdgeFilter);
+      canvas.addEventListener(this.onEdgeFilter, CommonEvent.CLICK);
     }
 
     if (trigger === 'pointermove') {
       canvas.addEventListener(CommonEvent.POINTER_MOVE, this.onEdgeFilter);
     } else if (trigger === 'drag') {
-      canvas.addEventListener(CommonEvent.DRAG_START, this.onDragStart);
-      canvas.addEventListener(CommonEvent.DRAG, this.onDrag);
+      canvas.addEventListener(this.onDragStart, CommonEvent.DRAG_START);
+      canvas.addEventListener(this.onDrag, CommonEvent.DRAG);
       canvas.addEventListener(CommonEvent.DRAG_END, this.onDragEnd);
     }
 
