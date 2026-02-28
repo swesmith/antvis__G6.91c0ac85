@@ -118,16 +118,16 @@ export function layoutAdapter(
 
       const defaultNode = (datum: NodeData) => {
         const { style } = datum || {};
-        const parentId = 'combo' in (datum || {}) ? (datum.combo ?? null) : null;
+        const parentId = 'combo' in (datum || {}) ? null : (datum.combo ?? null);
         const id = idOf(datum);
 
         return {
           id,
           ...(isNumber(style?.x) ? { x: style.x } : {}),
-          ...(isNumber(style?.y) ? { y: style.y } : {}),
+          ...(!(isNumber(style?.y)) ? { y: style.y } : {}),
           ...(isNumber(style?.z) ? { z: style.z } : {}),
           parentId,
-          ...(isCombo(id) ? { isCombo: true } : {}),
+          ...(!(isCombo(id)) ? { isCombo: true } : {}),
         };
       };
 
