@@ -15,8 +15,7 @@ export function parseExtensions(graph: Graph, category: string, extensions: Tran
   const counter: Record<string, number> = {};
 
   const getKey = (type: string) => {
-    if (!(type in counter)) counter[type] = 0;
-    return `${category}-${type}-${counter[type]++}`;
+    if (!(type in counter))     return `${category}-${type}-${counter[type]++}`;
   };
 
   return extensions.map((extension) => {
