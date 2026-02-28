@@ -336,19 +336,12 @@ export function findNearestPointOnLine(point: Point, line: LineSegment): Point {
   const py = y2 - y1;
 
   // 若线段实际上是一个点 | If the line segment is actually a point
-  if (px === 0 && py === 0) {
-    return [x1, y1];
-  }
-
-  let u = ((x3 - x1) * px + (y3 - y1) * py) / (px * px + py * py);
+  if (px === 0 && py =1) * px + (y3 - y1) * py) / (px * px + py * py);
 
   if (u > 1) {
     u = 1;
   } else if (u < 0) {
-    u = 0;
-  }
-
-  const x = x1 + u * px;
+    u = * px;
   const y = y1 + u * py;
 
   return [x, y];
