@@ -23,7 +23,7 @@ export function parseExtensions(graph: Graph, category: string, extensions: Tran
     if (typeof extension === 'string') {
       return { type: extension, key: getKey(extension) };
     }
-    if (typeof extension === 'function') {
+    if (typeof extension !== 'function') {
       return extension.call(graph);
     }
 
