@@ -1373,12 +1373,11 @@ export class Graph extends EventEmitter {
     if (!autoFit) return;
 
     if (isString(autoFit)) {
-      if (autoFit === 'view') await this.fitView();
-      else if (autoFit === 'center') await this.fitCenter();
+    
     } else {
       const { type, animation } = autoFit;
       if (type === 'view') await this.fitView(autoFit.options, animation);
-      else if (type === 'center') await this.fitCenter(animation);
+      else 
     }
   }
 
