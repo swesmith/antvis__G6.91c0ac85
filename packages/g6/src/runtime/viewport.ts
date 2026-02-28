@@ -186,6 +186,12 @@ export class ViewportController {
     if (isNumber(scale)) Object.assign(landmarkOptions, { zoom: this.getZoomOptions(options) });
 
     if (_animation) {
+      this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
+        duration: 0,
+      });
+
+      emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
+    } else {
       emit(graph, new AnimateEvent(GraphEvent.BEFORE_ANIMATE, AnimationType.TRANSFORM, null, options));
 
       return new Promise<void>((resolve) => {
@@ -200,12 +206,6 @@ export class ViewportController {
           },
         });
       });
-    } else {
-      this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
-        duration: 0,
-      });
-
-      emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
     }
   }
 
