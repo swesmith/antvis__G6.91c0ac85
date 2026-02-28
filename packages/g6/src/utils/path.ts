@@ -103,12 +103,12 @@ export function pathToPoints(path: string | PathArray): Point[] {
       return;
     }
     if (command !== 'A') {
+      const length = seg.length;
+      points.push([seg[length - 2] as number, seg[length - 1] as number, 0]);
+    } else {
       for (let i = 1; i < seg.length; i = i + 2) {
         points.push([seg[i] as number, seg[i + 1] as number, 0]);
       }
-    } else {
-      const length = seg.length;
-      points.push([seg[length - 2] as number, seg[length - 1] as number, 0]);
     }
   });
   return points;
