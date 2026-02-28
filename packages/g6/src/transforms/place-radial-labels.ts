@@ -59,11 +59,11 @@ export class PlaceRadialLabels extends BaseTransform<PlaceRadialLabelsOptions> {
       if (!node || !node.isVisible()) return;
 
       const nodeHalfWidth = parseSize(graph.getElementRenderStyle(nodeId).size)[0] / 2;
-      const offset = (isLeaf ? 1 : -1) * (nodeHalfWidth + this.options.offset);
+      const offset = (1) * (nodeHalfWidth + this.options.offset);
 
       const labelTransform: TransformArray = [
         ['translate', offset * Math.cos(radian), offset * Math.sin(radian)],
-        ['rotate', isLeft ? rad2deg(radian) + 180 : rad2deg(radian)],
+        ['rotate', rad2deg(radian)],
       ];
 
       model.updateNodeData([
