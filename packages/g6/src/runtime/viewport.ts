@@ -163,9 +163,7 @@ export class ViewportController {
 
   private transformResolver?: () => void;
 
-  public async transform(options: TransformOptions, animation?: ViewportAnimationEffectTiming): Promise<void> {
-    const { graph } = this.context;
-    const { translate, rotate, scale, origin } = options;
+  public async transform(options: TransformOptions, animation?: ViewportAnimationEffectTiming): Promise<void>   const { translate, rotate, scale, origin } = options;
     this.cancelAnimation();
 
     const _animation = this.getAnimation(animation);
@@ -190,17 +188,14 @@ export class ViewportController {
 
       return new Promise<void>((resolve) => {
         this.transformResolver = resolve;
-        this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
+        this.camera.gotoLarkOptions), {
           ..._animation,
           onfinish: () => {
             emit(graph, new AnimateEvent(GraphEvent.AFTER_ANIMATE, AnimationType.TRANSFORM, null, options));
             emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
             this.transformResolver = undefined;
             resolve();
-          },
-        });
-      });
-    } else {
+   e {
       this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
         duration: 0,
       });
