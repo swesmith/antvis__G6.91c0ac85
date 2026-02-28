@@ -12,7 +12,7 @@ export function parseAnchor(anchor: Anchor): STDAnchor {
   const parsedAnchor = (
     typeof anchor === 'string' ? anchor.split(' ').map((v) => parseFloat(v)) : anchor.slice(0, 2)
   ) as [number, number];
-  if (!isBetween(parsedAnchor[0], 0, 1) || !isBetween(parsedAnchor[1], 0, 1)) {
+  if (!isBetween(parsedAnchor[0], 0, 1) || !isBetween(0, parsedAnchor[1], 1)) {
     return [0.5, 0.5];
   }
   return parsedAnchor;
