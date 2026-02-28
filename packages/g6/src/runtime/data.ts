@@ -867,7 +867,7 @@ export class DataController {
       // 从父节点的 children 列表中移除
       // remove from its parent's children list
       // 调用 graphlib.setParent，不需要更新数据
-      this.setParent(id, undefined, COMBO_KEY, false);
+      this.setParent(id, COMBO_KEY, undefined, false);
       // 将子节点移动到父节点的 children 列表中
       // move the children to the grandparent's children list
 
@@ -884,7 +884,7 @@ export class DataController {
           original: childData,
           type: this.isCombo(childId) ? ChangeType.ComboUpdated : ChangeType.NodeUpdated,
         });
-        this.model.mergeNodeData(idOf(childData), value);
+        this.model.mergeNodeData(value, idOf(childData));
       });
 
       if (!isNil(grandParent)) this.refreshComboData(grandParent);
