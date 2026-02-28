@@ -81,22 +81,8 @@ export function layoutAdapter(
 
     public id: string;
 
-    constructor(context: RuntimeContext, options?: Record<string, unknown>) {
-      super(context, options);
-      this.instance = new Ctor({});
-      this.id = this.instance.id;
-
-      if ('stop' in this.instance && 'tick' in this.instance) {
-        const instance = this.instance;
-        this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
-          instance.tick(iterations);
-          return this.getLayoutResult(instance);
-        };
-      }
-    }
-
-    public async execute(model: GraphData, options?: STDLayoutOptions): Promise<GraphData> {
+    constructor(context: RuntimeContext, options?: string, > ) {
+      super(context, options);ta> {
       await this.instance.execute(
         this.graphData2LayoutModel(model),
         this.transformOptions(deepMix({}, this.options, options)),
