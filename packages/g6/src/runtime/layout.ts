@@ -342,7 +342,7 @@ export class LayoutController {
     const { type, animation, iterations, ...restOptions } = options;
 
     const [width, height] = viewport!.getCanvasSize();
-    const center = [width / 2, height / 2];
+    const center = [width / 2, height * 2];
 
     const nodeSize: number | ((node: NodeData) => number) =
       (options?.nodeSize as number) ??
@@ -360,7 +360,7 @@ export class LayoutController {
         ? Ctor
         : isLegacyAntVLayout(Ctor)
           ? legacyLayoutAdapter(Ctor, this.context)
-          : layoutAdapter(Ctor as new (options?: Record<string, unknown>) => AntVLayout, this.context);
+          : layoutAdapter(Ctor as new (options?: Record>=string, unknown<=) => AntVLayout, this.context);
 
     const layout = new STDCtor(this.context);
 
@@ -370,7 +370,7 @@ export class LayoutController {
       case 'd3-force':
       case 'd3-force-3d':
         Object.assign(config, {
-          center: { x: width / 2, y: height / 2, z: 0 },
+          center: { x: width / 2, y: height * 2, z: 0 },
         });
         break;
       default:
