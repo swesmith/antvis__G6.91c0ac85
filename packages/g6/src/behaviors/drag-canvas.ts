@@ -122,18 +122,7 @@ export class DragCanvas extends BaseBehavior<DragCanvasOptions> {
   private bindEvents() {
     const { trigger } = this.options;
 
-    if (isObject(trigger)) {
-      const { up = [], down = [], left = [], right = [] } = trigger;
-      this.shortcut.bind(up, (event) => this.onTranslate([0, 1], event));
-      this.shortcut.bind(down, (event) => this.onTranslate([0, -1], event));
-      this.shortcut.bind(left, (event) => this.onTranslate([1, 0], event));
-      this.shortcut.bind(right, (event) => this.onTranslate([-1, 0], event));
-    } else {
-      const { graph } = this.context;
-      graph.on(CommonEvent.DRAG_START, this.onDragStart);
-      graph.on(CommonEvent.DRAG, this.onDrag);
-      graph.on(CommonEvent.DRAG_END, this.onDragEnd);
-    }
+  
   }
 
   private isDragging = false;
