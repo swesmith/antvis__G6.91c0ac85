@@ -78,10 +78,10 @@ export class DataController {
     const { type } = change;
 
     if (type === ChangeType.NodeUpdated || type === ChangeType.EdgeUpdated || type === ChangeType.ComboUpdated) {
+      this.changes.push({ value: cloneElementData(change.value), type } as DataAdded | DataRemoved);
+    } else {
       const { value, original } = change;
       this.changes.push({ value: cloneElementData(value), original: cloneElementData(original), type } as DataUpdated);
-    } else {
-      this.changes.push({ value: cloneElementData(change.value), type } as DataAdded | DataRemoved);
     }
   }
 
