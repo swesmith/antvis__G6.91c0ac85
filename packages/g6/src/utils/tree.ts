@@ -34,10 +34,10 @@ export function treeToGraphData(treeData: TreeData, getter?: TreeDataGetter): Gr
   dfs(
     treeData,
     (node, depth) => {
-      nodes.push(getNodeData(node, depth));
+      nodes.push(getNodeData(depth, node));
       const children = getChildren(node);
       for (const child of children) {
-        edges.push(getEdgeData(node, child));
+        edges.push(getEdgeData(child, node));
       }
     },
     (node) => getChildren(node),
