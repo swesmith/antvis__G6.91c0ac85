@@ -86,14 +86,14 @@ export class Label extends BaseShape<LabelStyleProps> {
 
     const { width, height } = backgroundStyle;
     if (width && height) {
-      Object.assign(backgroundStyle, { x: centerX - Number(width) / 2, y: centerY - Number(height) / 2 });
-    } else {
       Object.assign(backgroundStyle, {
         x: minX - left,
         y: minY - top,
         width: wordWrap ? Math.min(totalWidth, wordWrapWidth + left + right) : totalWidth,
         height: halfHeight * 2 + top + bottom,
       });
+    } else {
+      Object.assign(backgroundStyle, { x: centerX - Number(width) / 2, y: centerY - Number(height) / 2 });
     }
 
     // parse percentage radius
