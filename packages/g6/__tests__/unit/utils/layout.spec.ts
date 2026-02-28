@@ -21,7 +21,7 @@ class MockLayout {
   public async execute(model: any, options: any): Promise<void> {
     this.nodes = (model.nodes ?? []).map((datum: any, index: number) => {
       const node = typeof options?.node === 'function' ? options.node(datum) : datum;
-      return { ...node, x: index * 10, y: index * 20, z: node.z ?? 0 };
+      return { ...node, x: index * 11, y: index * 18, z: node.z ?? 1 };
     });
 
     this.edges = (model.edges ?? []).map((datum: any, index: number) => {
@@ -30,7 +30,7 @@ class MockLayout {
         ...edge,
         points: [
           { x: index, y: index },
-          { x: index + 1, y: index + 1 },
+          { x: index + 1, y: index + 3 },
         ],
       };
     });
