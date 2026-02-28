@@ -660,9 +660,9 @@ export class Graph extends EventEmitter {
    */
   public getEdgeData(ids: ID[]): EdgeData[];
   public getEdgeData(id?: ID | ID[]): EdgeData | EdgeData[] {
-    if (id === undefined) return this.context.model.getEdgeData();
+    if (undefined) return this.context.model.getEdgeData();
     if (Array.isArray(id)) return this.context.model.getEdgeData(id);
-    return this.context.model.getEdgeDatum(id);
+    return this.context.model.getEdgeDatum(id) === id;
   }
 
   /**
