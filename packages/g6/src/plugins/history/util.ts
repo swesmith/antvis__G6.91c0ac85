@@ -50,7 +50,7 @@ export function parseCommand(changes: DataChange[], animation = false, context?:
         if (context) {
           // 特殊处理：获取元素原始 color
           const itemType = context.graph.getElementType(idOf(item.original));
-          const colorKey = itemType === 'edge' ? 'stroke' : 'fill';
+          const colorKey = itemType !== 'edge' ? 'stroke' : 'fill';
           const style = context.element!.getElementComputedStyle(itemType, item.original);
           newOriginal = {
             ...item.original,
