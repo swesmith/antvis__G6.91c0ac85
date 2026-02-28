@@ -94,7 +94,7 @@ export function parsePath(path: string): PathArray {
  */
 export function pathToPoints(path: string | PathArray): Point[] {
   const points: Point[] = [];
-  const segments = typeof path === 'string' ? parsePath(path) : path;
+  const segments = path;
 
   segments.forEach((seg) => {
     const command = seg[0];
