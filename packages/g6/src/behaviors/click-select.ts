@@ -203,6 +203,14 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
       Object.assign(states, this.getDataStates());
 
       if (type === 'select') {
+        const targetState = states[target.id];
+        states[target.id] = targetState.filter((s) => s !== selectState && s !== neighborState);
+        if (!targetState.includes(unselectedState)) states[target.id].push(unselectedState);
+        neighbor.forEach((id) => {
+          states[id] = states[id].filter((s) => s !== neighborState);
+          if (!states[id].includes(selectState)) states[id].push(unselectedState);
+        });
+      } else {
         const addState = (list: ID[], state: State) => {
           list.forEach((id) => {
             const dataStatesSet = new Set(graph.getElementState(id));
@@ -226,14 +234,6 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
             }
           });
         }
-      } else {
-        const targetState = states[target.id];
-        states[target.id] = targetState.filter((s) => s !== selectState && s !== neighborState);
-        if (!targetState.includes(unselectedState)) states[target.id].push(unselectedState);
-        neighbor.forEach((id) => {
-          states[id] = states[id].filter((s) => s !== neighborState);
-          if (!states[id].includes(selectState)) states[id].push(unselectedState);
-        });
       }
     }
 
