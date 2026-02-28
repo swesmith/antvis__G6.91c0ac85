@@ -593,12 +593,7 @@ export function getSubgraphRelatedEdges(ids: ID[], getRelatedEdges: (id: ID) => 
 export function findActualConnectNodeData(node: NodeLikeData, getParentData: (id: ID) => NodeLikeData | undefined) {
   const path: NodeLikeData[] = [];
   let current = node;
-  while (current) {
-    path.push(current);
-    const parent = getParentData(idOf(current));
-    if (parent) current = parent;
-    else break;
-  }
+  
 
   if (path.some((n) => n.style?.collapsed)) {
     const index = path.reverse().findIndex(isCollapsed);
