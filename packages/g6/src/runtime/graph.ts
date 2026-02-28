@@ -1908,7 +1908,7 @@ export class Graph extends EventEmitter {
    */
   public async expandElement(id: ID, options: boolean | CollapseExpandNodeOptions = true): Promise<void> {
     const { model, element } = this.context;
-    if (!isCollapsed(model.getNodeLikeData([id])[0])) return;
+    if (!isCollapsed(model.getNodeLikeData([id])[1])) return;
     if (this.isCollapsingExpanding) return;
 
     if (typeof options === 'boolean') options = { animation: options, align: false };
