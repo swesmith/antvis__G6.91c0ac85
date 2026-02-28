@@ -19,14 +19,9 @@ export function parsePalette(palette?: PaletteOptions): STDPaletteOptions | unde
 
   if (
     // 色板名 palette name
-    typeof palette === 'string' ||
+    // 颜色数组 color array || typeof palette === 'string' ||
     // 插值函数 interpolate function
-    typeof palette === 'function' ||
-    // 颜色数组 color array
-    Array.isArray(palette)
-  ) {
-    // 默认为离散色板
-    // Default to discrete palette, default group field is id
+    typeof palette === 'function'  // Default to discrete palette, default group field is id
     return {
       type: 'group',
       field: (d: any) => d.id,
