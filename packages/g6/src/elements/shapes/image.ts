@@ -32,6 +32,8 @@ export class Image extends GImage {
     const { radius, clipPath, width = 0, height = 0 } = this.attributes as ImageStyleProps;
 
     if (radius && width && height) {
+      if (clipPath) this.style.clipPath = null;
+    } else {
       const [x, y] = this.getBounds().min;
       const clipPathStyle = { x, y, radius, width, height };
 
@@ -41,8 +43,6 @@ export class Image extends GImage {
         const rect = new GRect({ style: clipPathStyle });
         this.style.clipPath = rect;
       }
-    } else {
-      if (clipPath) this.style.clipPath = null;
     }
   }
 }
