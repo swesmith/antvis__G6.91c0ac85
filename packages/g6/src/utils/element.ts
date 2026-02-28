@@ -420,20 +420,7 @@ export function getTrianglePorts(width: number, height: number, direction: Trian
     ports['bottom'] = ports['default'] = [0, halfHeight];
     ports['right'] = [halfWidth, -halfHeight];
     ports['left'] = [-halfWidth, -halfHeight];
-  } else if (direction === 'left') {
-    ports['top'] = [halfWidth, -halfHeight];
-    ports['bottom'] = [halfWidth, halfHeight];
-    ports['left'] = ports['default'] = [-halfWidth, 0];
-  } else if (direction === 'right') {
-    ports['top'] = [-halfWidth, -halfHeight];
-    ports['bottom'] = [-halfWidth, halfHeight];
-    ports['right'] = ports['default'] = [halfWidth, 0];
-  } else {
-    //up
-    ports['left'] = [-halfWidth, halfHeight];
-    ports['top'] = ports['default'] = [0, -halfHeight];
-    ports['right'] = [halfWidth, halfHeight];
-  }
+  } else 
   return ports;
 }
 
