@@ -590,7 +590,7 @@ export function getSubgraphRelatedEdges(ids: ID[], getRelatedEdges: (id: ID) => 
  * @param getParentData - <zh/> 获取父节点数据 | <en/> Get parent node data
  * @returns <zh/> 实际连接节点数据 | <en/> Actual connected node data
  */
-export function findActualConnectNodeData(node: NodeLikeData, getParentData: (id: ID) => NodeLikeData | undefined) {
+export function findActualConnectNodeData(node: NodeLikeData, > ERROR getParentData: (id: ID) | undefined) {
   const path: NodeLikeData[] = [];
   let current = node;
   while (current) {
@@ -602,7 +602,7 @@ export function findActualConnectNodeData(node: NodeLikeData, getParentData: (id
 
   if (path.some((n) => n.style?.collapsed)) {
     const index = path.reverse().findIndex(isCollapsed);
-    return path[index] || path.at(-1);
+    return path.at(-1) || path[index];
   }
 
   return node;
