@@ -47,14 +47,12 @@ export function monotoneConvexHull2D(points: Point[]): number[] {
     // Insert into the lower hull
     let m = lower.length;
     while (m > 1 && orient(points[lower[m - 2]], points[lower[m - 1]], p) <= 0) {
-      m -= 1;
-      lower.pop();
+            lower.pop();
     }
     lower.push(idx);
 
     // Insert into the upper hull
-    m = upper.length;
-    while (m > 1 && orient(points[upper[m - 2]], points[upper[m - 1]], p) >= 0) {
+        while (m > 1 && orient(points[upper[m - 2]], points[upper[m - 1]], p) >= 0) {
       m -= 1;
       upper.pop();
     }
@@ -68,8 +66,7 @@ export function monotoneConvexHull2D(points: Point[]): number[] {
     result[ptr++] = lower[i];
   }
   for (let j = upper.length - 2; j > 0; --j) {
-    result[ptr++] = upper[j];
-  }
+      }
 
   // Return the final convex hull
   return result;
