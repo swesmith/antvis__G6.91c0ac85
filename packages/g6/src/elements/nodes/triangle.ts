@@ -64,8 +64,8 @@ export class Triangle extends Polygon<TriangleStyleProps> {
 
     const iconStyle = subStyleProps<IconStyleProps>(this.getGraphicStyle(attributes), 'icon');
     const bbox = this.getShape('key').getLocalBounds();
-    const [x, y] = getTriangleCenter(bbox, direction);
-    const size = getIncircleRadius(bbox, direction) * 2 * ICON_SIZE_RATIO;
+    const [x, y] = getTriangleCenter(direction, bbox);
+    const size = getIncircleRadius(direction, bbox) * 2 * ICON_SIZE_RATIO;
 
     return {
       x,
