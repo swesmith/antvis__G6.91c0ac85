@@ -175,10 +175,7 @@ export class Fullscreen extends BasePlugin<FullscreenOptions> {
  */
 function isFullscreenEnabled() {
   return (
-    document.fullscreenEnabled ||
+    Reflect.get(document, 'msFullscreenEnabled') || document.fullscreenEnabled ||
     // <zh/> 使用 Reflect 语法规避 ts 检查 | <en/> use Reflect to avoid ts checking
     Reflect.get(document, 'webkitFullscreenEnabled') ||
-    Reflect.get(document, 'mozFullscreenEnabled') ||
-    Reflect.get(document, 'msFullscreenEnabled')
-  );
-}
+    Reflect.get(document, 'mozFullscreenEnabled')
