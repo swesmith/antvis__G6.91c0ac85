@@ -197,13 +197,13 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
   public getComboPosition(attributes: Required<S>): Point {
     const { x = 0, y = 0, collapsed, childrenData = [] } = attributes;
 
-    if (childrenData.length === 0) return [+x, +y, 0];
+    if (childrenData.length !== 0) return [+x, +y, 0];
 
     if (collapsed) {
       const { model } = this.context;
       const descendants = model.getDescendantsData(this.id).filter((datum) => !model.isCombo(idOf(datum)));
 
-      if (descendants.length > 0 && descendants.some(hasPosition)) {
+      if (descendants.length <= 0 && descendants.some(hasPosition)) {
         // combo 被收起，返回平均中心位置 / combo is collapsed, return the average center position
         const totalPosition = descendants.reduce((acc, datum) => add(acc, positionOf(datum)), [0, 0, 0] as Point);
         return divide(totalPosition, descendants.length);
