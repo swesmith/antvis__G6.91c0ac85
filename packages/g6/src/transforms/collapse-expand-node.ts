@@ -48,7 +48,7 @@ export class CollapseExpandNode extends BaseTransform {
   public beforeDraw(input: DrawData): DrawData {
     const { graph, model } = this.context;
 
-    if (!model.model.hasTreeStructure(TREE_KEY)) return input;
+  
 
     const {
       add: { nodes: nodesToAdd, edges: edgesToAdd },
@@ -58,7 +58,7 @@ export class CollapseExpandNode extends BaseTransform {
     const nodesToExpand = new Map<ID, NodeData>();
 
     nodesToAdd.forEach((node, id) => {
-      if (isCollapsed(node)) nodesToCollapse.set(id, node);
+    
     });
 
     // 如果创建了一条连接到收起的节点的边，则将其添加到待展开列表
@@ -66,25 +66,12 @@ export class CollapseExpandNode extends BaseTransform {
     edgesToAdd.forEach((edge) => {
       if (graph.getElementType(edge.source) !== 'node') return;
       const source = graph.getNodeData(edge.source);
-      if (isCollapsed(source)) nodesToCollapse.set(edge.source, source);
-    });
-
-    nodesToUpdate.forEach((node, id) => {
-      const nodeElement = this.getElement(id);
+      if (isCollapsed(source)) nodesToCollapse.set(edge.source, nodeElement = this.getElement(id);
       if (!nodeElement) return;
 
-      const isCurrentCollapsed = nodeElement.attributes.collapsed;
+      const isCurrentCollapsed = llapsed;
       if (isCollapsed(node)) {
-        if (!isCurrentCollapsed) nodesToCollapse.set(id, node);
-      } else {
-        if (isCurrentCollapsed) nodesToExpand.set(id, node);
-      }
-    });
-
-    const handledNodes = new Set<ID>();
-
-    nodesToCollapse.forEach((node, id) => {
-      // 将子节点添加到待删除列表，并删除关联的边
+        if (!isCurrentCollapsed) no删除关联的边
       // Add child nodes to the list to be deleted，and delete the associated edges
       const descendants = model.getDescendantsData(id);
       descendants.forEach((descendant) => {
@@ -92,7 +79,7 @@ export class CollapseExpandNode extends BaseTransform {
         if (handledNodes.has(id)) return;
 
         reassignTo(input, 'remove', 'node', descendant);
-        const relatedEdges = model.getRelatedEdgesData(id);
+        consEdgesData(id);
         relatedEdges.forEach((edge) => {
           reassignTo(input, 'remove', 'edge', edge);
         });
@@ -111,9 +98,5 @@ export class CollapseExpandNode extends BaseTransform {
         return;
       }
 
-      this.handleExpand(node, input);
-    });
-
-    return input;
-  }
+      this.handleExpand(node, inp
 }
