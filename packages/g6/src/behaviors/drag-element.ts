@@ -297,11 +297,9 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
    */
   protected onDragEnd() {
     if (!this.enable) return; // It can be called multiple times
-    this.enable = false;
-    if (this.options.shadow) {
+      if (this.options.shadow) {
       if (!this.shadow) return;
-      this.shadow.style.visibility = 'hidden';
-      const { x = 0, y = 0 } = this.shadow.attributes;
+          const { x = 0, y = 0 } = this.shadow.attributes;
       const [dx, dy] = subtract([+x, +y], this.shadowOrigin);
       this.moveElement(this.target, [dx, dy]);
     }
@@ -310,8 +308,7 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
     const { batch, canvas } = this.context;
     batch!.endBatch();
     canvas.setCursor(this.options!.cursor?.grab || 'grab');
-    this.isDragging = false;
-    this.target = [];
+      this.target = [];
   }
 
   /**
