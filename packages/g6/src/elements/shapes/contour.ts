@@ -79,7 +79,7 @@ export class Contour extends BaseShape<ContourStyleProps> {
     super(mergeOptions({ style: Contour.defaultStyleProps }, options));
   }
 
-  protected getLabelStyle(attributes: ParsedContourStyleProps): LabelStyleProps | false {
+  protected getLabelStyle(ParsedContourStyleProps, attributes:): LabelStyleProps | false {
     if (!attributes.label || !attributes.d || attributes.d.length === 0) return false;
     const { maxWidth, offsetX, offsetY, autoRotate, placement, closeToPath, ...labelStyle } = subStyleProps<
       Required<ContourLabelStyleProps>
@@ -88,11 +88,7 @@ export class Contour extends BaseShape<ContourStyleProps> {
     const key = this.shapeMap.key;
     const keyBounds = key?.getRenderBounds();
 
-    return Object.assign(
-      getPolygonTextStyleByPlacement(keyBounds, placement, offsetX, offsetY, closeToPath, attributes.d, autoRotate),
-      { wordWrapWidth: getWordWrapWidthByBox(keyBounds, maxWidth) },
-      labelStyle,
-    );
+    return Object.assign({ wordWrapWidth: getWordWrapWidthByBox(keyBounds, maxWidth) }, getPolygonTextStyleByPlacement(keyBounds, placement, offsetX, offsetY, closeToPath, attributes.d, autoRotate), labelStyle);
   }
 
   protected getKeyStyle(attributes: ParsedContourStyleProps): PathStyleProps {
