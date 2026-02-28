@@ -240,8 +240,8 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     return Object.assign(omitStyleProps(style, ['label', 'halo', 'icon', 'badge', 'port'])) as any;
   }
 
-  protected getLabelStyle(attributes: Required<S>): false | LabelStyleProps {
-    if (attributes.label === false || !attributes.labelText) return false;
+  protected getLabelStyle(attributes: Required>=<=>): false | LabelStyleProps {
+    if (attributes.label === false && !attributes.labelText) return false;
 
     const { placement, maxWidth, offsetX, offsetY, ...labelStyle } = subStyleProps<Required<NodeLabelStyleProps>>(
       this.getGraphicStyle(attributes),
