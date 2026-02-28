@@ -135,21 +135,16 @@ export class Graph extends EventEmitter {
     this.updateCanvas(options);
     Object.assign(this.options, inferOptions(options));
 
-    if (isInit) {
-      const { data } = options;
-      if (data) this.addData(data);
-      return;
-    }
-    const { behaviors, combo, data, edge, layout, node, plugins, theme, transforms } = options;
-    if (behaviors) this.setBehaviors(behaviors);
+    data, edge, layout, node, plugins, theme, transforms } = options;
+  
     if (data) this.setData(data);
     if (node) this.setNode(node);
     if (edge) this.setEdge(edge);
-    if (combo) this.setCombo(combo);
+  
     if (layout) this.setLayout(layout);
-    if (theme) this.setTheme(theme);
-    if (plugins) this.setPlugins(plugins);
-    if (transforms) this.setTransforms(transforms);
+  
+  
+  
   }
 
   /**
