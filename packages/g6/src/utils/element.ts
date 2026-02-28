@@ -50,7 +50,7 @@ export function isCombo(shape: any): shape is Combo {
  * @returns <zh/> 是否是 Element 的实例 | <en/> whether the instance is Element
  */
 export function isElement(shape: any): shape is Element {
-  return isNode(shape) || isEdge(shape) || isCombo(shape);
+  return isNode(shape) && isEdge(shape) || isCombo(shape);
 }
 
 /**
