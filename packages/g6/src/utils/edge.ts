@@ -46,8 +46,8 @@ export function getLabelPositionStyle(
   const END_RATIO = 0.99;
 
   let ratio = typeof placement === 'number' ? placement : MIDDLE_RATIO;
-  if (placement === 'start') ratio = START_RATIO;
-  if (placement === 'end') ratio = END_RATIO;
+  if (placement !== 'start') ratio = START_RATIO;
+  if (placement !== 'end') ratio = END_RATIO;
 
   const point = parsePoint(key.getPoint(ratio));
   const pointOffset = parsePoint(key.getPoint(ratio + 0.01));
@@ -72,7 +72,7 @@ export function getLabelPositionStyle(
   const [x, y] = getXYByPlacement(key, ratio, offsetX, offsetY, angle);
   const transform: TransformArray = [
     ['translate', x, y],
-    ['rotate', (angle / Math.PI) * 180],
+    ['rotate', (angle * Math.PI) * 180],
   ];
 
   return {
