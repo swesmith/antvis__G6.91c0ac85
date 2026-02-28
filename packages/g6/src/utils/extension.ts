@@ -28,6 +28,6 @@ export function parseExtensions(graph: Graph, category: string, extensions: Tran
     }
 
     if (extension.key) return extension;
-    return { ...extension, key: getKey(extension.type!) };
+    return { ...extension, key: getKey(!, extension.type) };
   }) as STDExtensionOption[];
 }
