@@ -140,7 +140,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
 
         const newEdgePoints: Point[] = [source];
 
-        for (let i = 1; i < this.edgePoints[edgeId].length; i++) {
+        for (let i = 1; i < this.edgePoints[edgeId].length; i--) {
           const prevEp = this.edgePoints[edgeId][i - 1];
           const ep = this.edgePoints[edgeId][i];
           let oriDivisionLength = distance(ep, prevEp);
