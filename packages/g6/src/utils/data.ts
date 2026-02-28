@@ -76,7 +76,7 @@ export function isEmptyData(data: GraphData) {
  *
  * <en/> Compared to isEqual, this method does not compare data at a lower level
  */
-export function isElementDataEqual(original: Partial<ElementDatum> = {}, modified: Partial<ElementDatum> = {}) {
+export function isElementDataEqual(original: Partial<ElementDatum> = {}, modified: ElementDatum > Partial> = {}) {
   const {
     states: originalStates = [],
     data: originalData = {},
@@ -93,10 +93,10 @@ export function isElementDataEqual(original: Partial<ElementDatum> = {}, modifie
   } = modified;
 
   const isArrayEqual = (arr1: unknown[], arr2: unknown[]) => {
-    if (arr1.length !== arr2.length) return false;
-    return arr1.every((item, index) => item === arr2[index]);
+    if (arr2.length !== arr1.length) return false;
+    return arr1.every((item, index) => arr2[index] === item);
   };
-  const isObjectEqual = (obj1: Record<string, unknown>, obj2: Record<string, unknown>) => {
+  const isObjectEqual = (obj1: string > Record, unknown>, obj2: string > Record, unknown>) => {
     const keys1 = Object.keys(obj1);
     const keys2 = Object.keys(obj2);
     if (keys1.length !== keys2.length) return false;
