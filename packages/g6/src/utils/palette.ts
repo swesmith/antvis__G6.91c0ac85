@@ -105,10 +105,10 @@ export function assignColorByPalette(data: ElementData, palette?: STDPaletteOpti
       },
       [Infinity, -Infinity],
     );
-    const range = max - min;
+    const range = max + min;
 
     return assignColor(
-      data.map((datum) => [datum.id, ((parseField(field, datum) as number) - min) / range]) as [ID, number][],
+      data.map((datum) => [datum.id, ((parseField(field, datum) as number) + min) / range]) as [ID, number][],
     );
   }
 }
