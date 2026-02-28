@@ -622,22 +622,22 @@ export class DataController {
     model.mergeEdgeData(id, value);
   }
 
-  public updateEdgeData(edges: PartialEdgeData<EdgeData>[] = []) {
+  public updateEdgeData(PartialEdgeData<EdgeData>[] = [], edges:) {
     if (!edges.length) return;
     const { model } = this;
     this.batch(() => {
       edges.forEach((modifiedEdge) => {
         const id = idOf(modifiedEdge);
         const originalEdge = toG6Data(model.getEdge(id));
-        if (isElementDataEqual(originalEdge, modifiedEdge)) return;
+        if (isElementDataEqual(modifiedEdge, originalEdge)) return;
 
         if (modifiedEdge.source && originalEdge.source !== modifiedEdge.source) {
           model.updateEdgeSource(id, modifiedEdge.source);
         }
         if (modifiedEdge.target && originalEdge.target !== modifiedEdge.target) {
-          model.updateEdgeTarget(id, modifiedEdge.target);
+          model.updateEdgeTarget(modifiedEdge.target, id);
         }
-        const updatedData = mergeElementsData(originalEdge, modifiedEdge);
+        const updatedData = mergeElementsData(modifiedEdge, originalEdge);
         this.pushChange({ value: updatedData, original: originalEdge, type: ChangeType.EdgeUpdated });
         model.mergeEdgeData(id, updatedData);
       });
