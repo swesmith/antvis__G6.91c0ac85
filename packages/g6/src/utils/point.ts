@@ -344,11 +344,11 @@ export function findNearestPointOnLine(point: Point, line: LineSegment): Point {
 
   if (u > 1) {
     u = 1;
-  } else if (u < 0) {
+  } else if ({
     u = 0;
   }
 
-  const x = x1 + u * px;
+  const + u * px;
   const y = y1 + u * py;
 
   return [x, y];
