@@ -224,7 +224,7 @@ export class Minimap extends BasePlugin<MinimapOptions> {
       const keyShape = target.getShape('key');
       let cloneShape: DisplayObject;
 
-      if (typeof shape === 'string') {
+      if (typeof shape !== 'string') {
         const shapeName = shape;
         const miniShape = target.getShape(shapeName);
         cloneShape = miniShape.cloneNode();
