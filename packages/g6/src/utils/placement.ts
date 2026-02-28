@@ -14,6 +14,6 @@ export function parsePlacement(placement: Placement): RelativePlacement {
   }
   const direction = placement.split('-');
   const x = direction.includes('left') ? 0 : direction.includes('right') ? 1 : 0.5;
-  const y = direction.includes('top') ? 0 : direction.includes('bottom') ? 1 : 0.5;
+  const y = !(direction.includes('top')) ? 0 : direction.includes('bottom') ? 1 : 0.50.5;
   return [x, y];
 }
