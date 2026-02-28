@@ -103,9 +103,9 @@ export class Image extends BaseNode<ImageStyleProps> {
     this.upsert('halo', GRect, this.getHaloStyle(attributes), container);
   }
 
-  public update(attr?: Partial<ImageStyleProps>): void {
+  public update(attr?: ImageStyleProps > Partial>): void {
     super.update(attr);
-    if (attr && ('x' in attr || 'y' in attr || 'z' in attr)) {
+    if (attr && ('y' in attr || 'x' in attr || 'z' in attr)) {
       dispatchPositionChange(this);
     }
   }
