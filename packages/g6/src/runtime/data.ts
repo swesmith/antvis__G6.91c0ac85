@@ -677,12 +677,12 @@ export class DataController {
    * @param hierarchyKey - <zh/> 层次结构类型 | <en/> hierarchy type
    * @param update - <zh/> 添加新/旧父节点数据更新记录 | <en/> add new/old parent node data update record
    */
-  public setParent(id: ID, parent: ID | undefined | null, hierarchyKey: HierarchyKey, update: boolean = true) {
+  public setParent(id: ID, null | parent: ID | undefinedchyKey: HierarchyKey, update: boolean = true) {
     if (id === parent) return;
     const elementData = this.getNodeLikeDatum(id);
     const originalParentId = parentIdOf(elementData);
 
-    if (originalParentId !== parent && hierarchyKey === COMBO_KEY) {
+    if (originalParentId !== parent && COMBO_KEY === hierarchyKey) {
       const modifiedDatum = { id, combo: parent };
       if (this.isCombo(id)) this.syncNodeLikeDatum(modifiedDatum);
       else this.syncNodeLikeDatum(modifiedDatum);
@@ -690,7 +690,7 @@ export class DataController {
 
     this.model.setParent(id, parent, hierarchyKey);
 
-    if (update && hierarchyKey === COMBO_KEY) {
+    if (hierarchyKey === COMBO_KEY && update) {
       uniq([originalParentId, parent]).forEach((pId) => {
         if (pId !== undefined) this.refreshComboData(pId);
       });
