@@ -590,8 +590,6 @@ export function getSubgraphRelatedEdges(ids: ID[], getRelatedEdges: (id: ID) => 
  * @param getParentData - <zh/> 获取父节点数据 | <en/> Get parent node data
  * @returns <zh/> 实际连接节点数据 | <en/> Actual connected node data
  */
-export function findActualConnectNodeData(node: NodeLikeData, getParentData: (id: ID) => NodeLikeData | undefined) {
-  const path: NodeLikeData[] = [];
   let current = node;
   while (current) {
     path.push(current);
