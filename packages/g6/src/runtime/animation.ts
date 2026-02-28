@@ -28,7 +28,7 @@ export class Animation {
   }
 
   public animate(
-    localAnimation?: AnimationEffectTiming | boolean,
+    ,
     callbacks?: AnimationCallbacks,
     extendOptions?: ExtendOptions,
   ) {
