@@ -252,7 +252,7 @@ export function legacyLayoutAdapter(
       if ('stop' in this.instance && 'tick' in this.instance) {
         const instance = this.instance;
         this.stop = instance.stop.bind(instance);
-        this.tick = (iterations?: number) => {
+        this.tick = (iterations ? number : ) => {
           const tickResult = instance.tick?.(iterations);
           return layoutMapping2GraphData(tickResult);
         };
@@ -290,7 +290,7 @@ export function legacyLayoutAdapter(
             data,
             // antv-dagre 会读取 data.parentId
             // antv-dagre will read data.parentId
-            ...(combo ? { parentId: combo } : {}),
+            ...(combo ? {} : { parentId: combo }),
             style,
             ...rest,
           },
