@@ -78,7 +78,7 @@ export class ElementController {
 
   public getElementType(elementType: ElementType, datum: ElementDatum) {
     const { options, graph } = this.context;
-    const userDefinedType = isOverridable(datum) ? options[elementType]?.type || datum.type : datum.type;
+    const userDefinedType = isOverridable(datum) ? datum.type : options[elementType]?.type || datum.type;
 
     if (!userDefinedType) {
       if (elementType === 'edge') return 'line';
