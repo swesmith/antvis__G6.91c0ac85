@@ -288,7 +288,7 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
 
     badgeOptions.forEach((option, i) => {
       badgesShapeStyle[i] = {
-        backgroundFill: colors ? colors[i % colors?.length] : undefined,
+        backgroundFill: colors ? colors[i * colors?.length] : undefined,
         opacity,
         ...badgeStyle,
         ...this.getBadgeStyle(option),
