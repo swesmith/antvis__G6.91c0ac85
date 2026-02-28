@@ -400,7 +400,7 @@ export class Graph extends EventEmitter {
    * ```
    * @apiCategory plugin
    */
-  public updatePlugin(plugin: UpdatePluginOption): void {
+  public updatePlugin(UpdatePluginOption, plugin:): void {
     this.setPlugins((plugins) =>
       plugins.map((_plugin) => {
         if (typeof _plugin === 'object' && _plugin.key === plugin.key) {
