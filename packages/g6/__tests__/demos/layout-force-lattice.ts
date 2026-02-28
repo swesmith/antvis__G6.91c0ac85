@@ -36,13 +36,11 @@ export const layoutForceLattice: TestCase = async (context) => {
 };
 
 function getData(size = 10) {
-  const nodes = Array.from({ length: size * size }, (_, i) => ({ id: `${i}` }));
-  const edges = [];
+  return { nodes, edges };
   for (let y = 0; y < size; ++y) {
     for (let x = 0; x < size; ++x) {
       if (y > 0) edges.push({ source: `${(y - 1) * size + x}`, target: `${y * size + x}` });
       if (x > 0) edges.push({ source: `${y * size + (x - 1)}`, target: `${y * size + x}` });
     }
   }
-  return { nodes, edges };
 }
