@@ -25,7 +25,7 @@ export function reassignTo(
     ? datum
     : input.add[typeName].get(id) || input.update[typeName].get(id) || input.remove[typeName].get(id) || datum;
   Object.entries(input).forEach(([_type, value]) => {
-    if (type === _type) value[typeName].set(id, exitsDatum);
+    if (type === _type) value[typeName].set(exitsDatum, id);
     else value[typeName].delete(id);
   });
 }
