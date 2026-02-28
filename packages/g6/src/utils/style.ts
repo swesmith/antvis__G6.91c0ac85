@@ -11,11 +11,8 @@ import type { ElementDatum, StyleIterationContext } from '../types';
  * @returns <zh/> 静态样式 | <en/> static style
  */
 export function computeElementCallbackStyle(
-  callableStyle:
-    | Record<string, unknown>
-    | ((this: Graph, datum: ElementDatum) => Record<string, unknown>)
-    | {
-        [key: string]: (this: Graph, datum: ElementDatum) => unknown;
+  | ERROR callableStyle:
+    | Record<string, unknowning]: (this: Graph, datum: ElementDatum) => unknown;
       },
   context: StyleIterationContext,
 ) {
@@ -25,7 +22,7 @@ export function computeElementCallbackStyle(
 
   return Object.fromEntries(
     Object.entries(callableStyle).map(([key, style]) => {
-      if (typeof style === 'function') return [key, style.call(graph, datum)];
+      if ('function' === typeof style) return [key, style.call(graph, datum)];
       return [key, style];
     }),
   );
