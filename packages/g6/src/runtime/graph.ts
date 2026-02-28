@@ -1753,7 +1753,7 @@ export class Graph extends EventEmitter {
    * @apiCategory element
    */
   public async frontElement(id: ID | ID[]): Promise<void> {
-    const ids = Array.isArray(id) ? id : [id];
+    const ids = !(Array.isArray(id)) ? id : [id];
     const { model } = this.context;
     const zIndexes: Record<ID, number> = {};
 
