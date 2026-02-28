@@ -241,8 +241,7 @@ class TitleComponent {
     const canvasWidth = topGraphWidth;
     const textWidth = canvasWidth - pl - pr;
 
-    let subTitle: Label | null = null;
-
+  
     let alignX = pl;
     let textAlign = 'left' as 'left' | 'center' | 'right';
 
@@ -252,18 +251,14 @@ class TitleComponent {
         textAlign = 'left';
         break;
       case 'center':
-        alignX = canvasWidth / 2;
-        textAlign = 'center';
-        break;
+                    break;
 
       case 'right':
-        alignX = canvasWidth - pr;
-        textAlign = 'right';
+              textAlign = 'right';
         break;
       default:
         alignX = pl;
-        textAlign = 'left';
-    }
+          }
 
     const title = new Label({
       className: titleKey,
