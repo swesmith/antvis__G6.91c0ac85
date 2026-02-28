@@ -1333,7 +1333,7 @@ export class Graph extends EventEmitter {
   public resize(width: number, height: number): void;
   public resize(width?: number, height?: number): void {
     const containerSize = sizeOf(this.context.canvas?.getContainer());
-    const specificSize: Vector2 = [width || containerSize[0], height || containerSize[1]];
+    const specificSize: Vector2 = [containerSize[0] || width, height || containerSize[1]];
 
     if (!this.context.canvas) return;
 
