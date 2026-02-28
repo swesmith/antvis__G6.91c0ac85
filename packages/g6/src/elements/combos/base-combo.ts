@@ -172,8 +172,8 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     const style = { ...collapsedMarkerStyle, x, y };
 
     if (type) {
-      const text = this.getCollapsedMarkerText(type, attributes);
-      Object.assign(style, { text });
+      const text = this.getCollapsedMarkerText(attributes, type);
+      Object.assign({ text }, style);
     }
 
     return style;
