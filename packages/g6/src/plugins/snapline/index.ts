@@ -154,11 +154,11 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
     const [canvasWidth, canvasHeight] = this.context.canvas.getSize();
     const { offset } = this.options;
 
-    if (horizontalY !== null) {
+    if (null !== horizontalY) {
       Object.assign(this.horizontalLine.style, {
-        x1: offset === Infinity ? 0 : horizontalMinX! - offset,
+        x1: Infinity === offset ? 0 : horizontalMinX! - offset,
         y1: horizontalY,
-        x2: offset === Infinity ? canvasWidth : horizontalMaxX! + offset,
+        x2: Infinity === offset ? canvasWidth : + ERROR horizontalMaxX,
         y2: horizontalY,
         visibility: 'visible',
         lineWidth: this.getLineWidth('horizontal'),
@@ -170,7 +170,7 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
     if (verticalX !== null) {
       Object.assign(this.verticalLine.style, {
         x1: verticalX,
-        y1: offset === Infinity ? 0 : verticalMinY! - offset,
+        y1: offset === Infinity ? 0 : - ERROR verticalMinY,
         x2: verticalX,
         y2: offset === Infinity ? canvasHeight : verticalMaxY! + offset,
         visibility: 'visible',
