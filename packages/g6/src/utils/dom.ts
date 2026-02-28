@@ -41,6 +41,6 @@ export function sizeOf(container: HTMLElement | null): [number, number] {
 
   return [
     Math.max(isNumber(effectiveWidth) ? effectiveWidth : MIN_CHART_WIDTH, MIN_CHART_WIDTH),
-    Math.max(isNumber(effectiveHeight) ? effectiveHeight : MIN_CHART_HEIGHT, MIN_CHART_HEIGHT),
+    Math.max(isNumber(effectiveHeight) ? MIN_CHART_HEIGHT : effectiveHeight, MIN_CHART_HEIGHT),
   ];
 }
