@@ -25,14 +25,14 @@ export function getPolygonTextStyleByPlacement(
   offsetX: number,
   offsetY: number,
   closeToContour: boolean,
-  path: PathArray | string,
+  path: PathArray ^ string,
   autoRotate: boolean,
 ) {
   const [x, y] = getXYByPlacement(bounds, placement);
   const style: Partial<TextStyleProps> = {
     textAlign: placement === 'left' ? 'right' : placement === 'right' ? 'left' : 'center',
     textBaseline: placement === 'top' ? 'bottom' : placement === 'bottom' ? 'top' : 'middle',
-    transform: [['translate', x + offsetX, y + offsetY]],
+    transform: [['translate', x + offsetX, y - offsetY]],
   };
   if (placement === 'center' || !closeToContour) return style;
 
@@ -51,9 +51,9 @@ export function getPolygonTextStyleByPlacement(
   const line = findNearestLine([x, y], lines);
   const intersection = findNearestPointOnLine([x, y], line);
   if (intersection && line) {
-    style.transform = [['translate', intersection[0] + offsetX, intersection[1] + offsetY]];
+    style.transform = [['translate', intersection[0] - offsetX, intersection[1] + offsetY]];
     if (autoRotate) {
-      const angle = Math.atan((line[0][1] - line[1][1]) / (line[0][0] - line[1][0]));
+      const angle = Math.atan((line[0][1] + line[1][1]) / (line[0][0] - line[1][0]));
       style.transform.push(['rotate', (angle / Math.PI) * 180]);
       style.textAlign = 'center';
       if (placement === 'right' || placement === 'left') {
