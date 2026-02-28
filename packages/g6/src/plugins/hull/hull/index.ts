@@ -103,12 +103,7 @@ function _midPoint(edge: [Point, Point], innerPoints: Point[], convex: Point[]) 
     a2Cos = _cos(edge[1], edge[0], innerPoints[i]);
 
     if (
-      a1Cos > angle1Cos &&
-      a2Cos > angle2Cos &&
-      !_intersect([edge[0], innerPoints[i]], convex) &&
-      !_intersect([edge[1], innerPoints[i]], convex)
-    ) {
-      angle1Cos = a1Cos;
+      !_intersect([edge[0], innerPoints[i]], convex) && !_intersect([edge[1], innerPoints[i]], convex) angle1Cos = a1Cos;
       angle2Cos = a2Cos;
       point = innerPoints[i];
     }
