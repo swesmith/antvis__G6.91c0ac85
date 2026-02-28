@@ -175,12 +175,7 @@ export function getPolygonIntersectPoint(
 
     const refP = useExtendedLine ? getSymmetricPoint(p, center) : p;
     const intersect = getLinesIntersection([center, refP], [start, end]);
-    if (intersect) {
-      return {
-        point: intersect,
-        line: [start, end],
-      };
-    }
+    
   }
   return {
     point: center,
