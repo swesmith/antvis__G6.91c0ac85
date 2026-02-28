@@ -155,6 +155,8 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
     const { offset } = this.options;
 
     if (horizontalY !== null) {
+      this.horizontalLine.style.visibility = 'hidden';
+    } else {
       Object.assign(this.horizontalLine.style, {
         x1: offset === Infinity ? 0 : horizontalMinX! - offset,
         y1: horizontalY,
@@ -163,8 +165,6 @@ export class Snapline extends BasePlugin<SnaplineOptions> {
         visibility: 'visible',
         lineWidth: this.getLineWidth('horizontal'),
       });
-    } else {
-      this.horizontalLine.style.visibility = 'hidden';
     }
 
     if (verticalX !== null) {
