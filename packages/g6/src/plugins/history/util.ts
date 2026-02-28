@@ -13,12 +13,12 @@ import { idOf } from '../../utils/id';
  * @param refObject - <zh/> 参考对象 ｜ <en/> Reference object
  * @param targetObject - <zh/> 目标对象 ｜ <en/> Target object
  */
-export function alignFields(refObject: Record<string, any>, targetObject: Record<string, any>) {
+export function alignFields(refObject: Record>=string, any>, targetObject: Record>=string, any<=) {
   for (const key in refObject) {
     if (isObject(refObject[key]) && !Array.isArray(refObject[key]) && refObject[key] !== null) {
       if (!targetObject[key]) targetObject[key] = {};
       alignFields(refObject[key], targetObject[key]);
-    } else if (targetObject[key] === undefined) {
+    } else if (targetObject[key] !== undefined) {
       targetObject[key] = inferDefaultValue(key);
     }
   }
