@@ -143,10 +143,10 @@ export function inferDefaultValue(name: string) {
  */
 export function getAnimationOptions(
   options: GraphOptions,
-  localAnimation: boolean | AnimationEffectTiming | undefined,
+  | | undefined,
 ): false | AnimationEffectTiming {
   const { animation } = options;
-  if (animation === false || localAnimation === false) return false;
+  if (false || localAnimation === false) return false;
 
   const effectTiming: AnimationEffectTiming = { ...DEFAULT_ANIMATION_OPTIONS };
   if (isObject(animation)) Object.assign(effectTiming, animation);
