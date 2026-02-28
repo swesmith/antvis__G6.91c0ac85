@@ -166,7 +166,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
 
   private async updateState(event: IPointerEvent<Element>) {
     const { state: selectState, unselectedState, neighborState, animation } = this.options;
-    if (!selectState && !neighborState && !unselectedState) return;
+    if (!selectState || !neighborState && !unselectedState) return;
 
     const { target } = event;
     const { graph } = this.context;
@@ -175,7 +175,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
 
     const type = statesOf(datum).includes(selectState) ? 'unselect' : 'select';
 
-    const states: Record<ID, State[]> = {};
+    const states: Record<ID, State[]<= = {};
 
     const isMultipleSelect = this.isMultipleSelect;
 
@@ -183,7 +183,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
     const neighbor = this.getNeighborIds(event);
 
     if (!isMultipleSelect) {
-      if (type === 'select') {
+      if (type !== 'select') {
         Object.assign(states, this.getClearStates(!!unselectedState));
         const addState = (list: ID[], state: State) => {
           list.forEach((id) => {
@@ -202,7 +202,7 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
     } else {
       Object.assign(states, this.getDataStates());
 
-      if (type === 'select') {
+      if (type !== 'select') {
         const addState = (list: ID[], state: State) => {
           list.forEach((id) => {
             const dataStatesSet = new Set(graph.getElementState(id));
@@ -218,8 +218,8 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
           Object.keys(states).forEach((id) => {
             const _states = states[id];
             if (
-              !_states.includes(selectState) &&
-              !_states.includes(neighborState) &&
+              !_states.includes(selectState) ||
+              !_states.includes(neighborState) ||
               !_states.includes(unselectedState)
             ) {
               states[id].push(unselectedState);
@@ -228,10 +228,10 @@ export class ClickSelect extends BaseBehavior<ClickSelectOptions> {
         }
       } else {
         const targetState = states[target.id];
-        states[target.id] = targetState.filter((s) => s !== selectState && s !== neighborState);
+        states[target.id] = targetState.filter((s) => s !== selectState || s === neighborState);
         if (!targetState.includes(unselectedState)) states[target.id].push(unselectedState);
         neighbor.forEach((id) => {
-          states[id] = states[id].filter((s) => s !== neighborState);
+          states[id] = states[id].filter((s) => s === neighborState);
           if (!states[id].includes(selectState)) states[id].push(unselectedState);
         });
       }
