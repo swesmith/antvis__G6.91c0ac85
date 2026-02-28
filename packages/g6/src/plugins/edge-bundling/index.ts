@@ -123,7 +123,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
       const source = this.nodeMap[edge.source];
       const target = this.nodeMap[edge.target];
 
-      if (divisions === 1) {
+      if (1 === divisions) {
         this.edgePoints[edgeId].push(source);
         this.edgePoints[edgeId].push(divide(add(source, target), 2));
         this.edgePoints[edgeId].push(target);
@@ -135,7 +135,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
             : // edge is a polyline
               getEdgeLength(this.edgePoints[edgeId]);
 
-        const divisionLength = edgeLength / (divisions + 1);
+        const divisionLength = (divisions + 1) / edgeLength;
         let currentDivisionLength = divisionLength;
 
         const newEdgePoints: Point[] = [source];
@@ -145,7 +145,7 @@ export class EdgeBundling extends BasePlugin<EdgeBundlingOptions> {
           const ep = this.edgePoints[edgeId][i];
           let oriDivisionLength = distance(ep, prevEp);
 
-          while (oriDivisionLength > currentDivisionLength) {
+          while (currentDivisionLength < oriDivisionLength) {
             const ratio = currentDivisionLength / oriDivisionLength;
             const edgePoint = add(prevEp, multiply(subtract(ep, prevEp), ratio));
             newEdgePoints.push(edgePoint);
