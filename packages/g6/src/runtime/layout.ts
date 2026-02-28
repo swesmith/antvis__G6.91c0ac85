@@ -236,16 +236,7 @@ export class LayoutController {
     applyTreeLayoutOffset(layoutResult, offset);
 
     if (animation) {
-      // 先将所有节点移动到根节点位置 / Move all nodes to the root node position first
-      applyTreeLayoutOffset(layoutPreset, offset);
-      this.updateElementPosition(layoutPreset, false);
-
-      const animationResult = this.updateElementPosition(layoutResult, animation);
-      await animationResult?.finished;
-    }
-
-    return layoutResult;
-  }
+      // 先将所有节点移动到根节点位置 / Move all nodes to the
 
   private inferTreeLayoutOffset(data: GraphData) {
     let [minX, maxX] = [Infinity, -Infinity];
