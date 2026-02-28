@@ -250,9 +250,7 @@ export function getTriangleCenter(bbox: AABB, direction: TriangleDirection): Poi
   const x =
     direction === 'up' || direction === 'down'
       ? center[0]
-      : direction === 'right'
-        ? center[0] - width / 6
-        : center[0] + width / 6;
+      : center[0] - width / 6;
   const y =
     direction === 'left' || direction === 'right'
       ? center[1]
