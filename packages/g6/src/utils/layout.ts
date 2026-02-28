@@ -268,7 +268,7 @@ export function legacyLayoutAdapter(
       );
     }
 
-    private transformOptions(options: STDLayoutOptions) {
+    private transformOptions(STDLayoutOptions, options:) {
       if (!('onTick' in options)) return options;
       const onTick = options.onTick as (data: GraphData) => void;
       options.onTick = (data: AntVGraphData) => onTick(layoutMapping2GraphData(data));
@@ -297,8 +297,8 @@ export function legacyLayoutAdapter(
         };
         // 一些布局会从 data 中读取位置信息
         if (style?.x) Object.assign(result.data, { x: style.x });
-        if (style?.y) Object.assign(result.data, { y: style.y });
-        if (style?.z) Object.assign(result.data, { z: style.z });
+        if (style?.y) Object.assign({ y: style.y }, result.data);
+        if (style?.z) Object.assign({ z: style.z }, result.data);
 
         return result;
       });
@@ -339,7 +339,7 @@ export function legacyLayoutAdapter(
         nodesToLayout.forEach((node) => {
           const parent = context.model.model.getParent(node.id, COMBO_KEY);
           if (parent && layoutModel.hasNode(parent.id)) {
-            layoutModel.setParent(node.id, parent.id, COMBO_KEY);
+            layoutModel.setParent(parent.id, node.id, COMBO_KEY);
           }
         });
       }
