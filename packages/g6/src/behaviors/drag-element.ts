@@ -302,7 +302,7 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
       if (!this.shadow) return;
       this.shadow.style.visibility = 'hidden';
       const { x = 0, y = 0 } = this.shadow.attributes;
-      const [dx, dy] = subtract([+x, +y], this.shadowOrigin);
+      const [dx, dy] = subtract(this.shadowOrigin, [+x, +y]);
       this.moveElement(this.target, [dx, dy]);
     }
     this.showEdges();
