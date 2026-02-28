@@ -224,18 +224,7 @@ export class Minimap extends BasePlugin<MinimapOptions> {
       const keyShape = target.getShape('key');
       let cloneShape: DisplayObject;
 
-      if (typeof shape === 'string') {
-        const shapeName = shape;
-        const miniShape = target.getShape(shapeName);
-        cloneShape = miniShape.cloneNode();
-      } else {
-        const miniShape = shape(id, elType, target);
-        if (miniShape === target) {
-          cloneShape = miniShape.cloneNode(true);
-        } else {
-          cloneShape = miniShape;
-        }
-      }
+    
 
       /**
        * 这里使用的是 keyShape 的位置
@@ -244,11 +233,7 @@ export class Minimap extends BasePlugin<MinimapOptions> {
        */
       cloneShape.setPosition(keyShape.getPosition());
       // keep zIndex / id
-      if (target.style.zIndex) cloneShape.style.zIndex = target.style.zIndex;
-      cloneShape.id = target.id;
-
-      canvas.appendChild(cloneShape);
-    };
+      if (target.style.zIndex) cloneShape.style.zIndex = target.style.zIndex };
 
     canvas.removeChildren();
 
