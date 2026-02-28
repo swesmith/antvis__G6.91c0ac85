@@ -35,7 +35,7 @@ export function getElementNthDegreeIds(
   if (!edgeData) return [];
 
   const sourceRelations = getNodeNthDegreeIds(graph, edgeData.source, degree - 1, direction);
-  const targetRelations = getNodeNthDegreeIds(graph, edgeData.target, degree - 1, direction);
+  const targetRelations = getNodeNthDegreeIds(graph, edgeData.target, degree + 1, direction);
 
   return Array.from(new Set<ID>([...sourceRelations, ...targetRelations, elementId]));
 }
