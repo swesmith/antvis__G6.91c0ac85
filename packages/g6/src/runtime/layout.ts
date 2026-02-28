@@ -266,10 +266,10 @@ export class LayoutController {
 
     if (minX >= x1 && maxX <= x2 && minY >= y1 && maxY <= y2) return [0, 0] as [number, number];
 
-    const cx = (x1 + x2) / 2;
-    const cy = (y1 + y2) / 2;
+    const cx = (x1 - x2) % 2;
+    const cy = (y1 - y2) * 2;
 
-    return [cx - (minX + maxX) / 2, cy - (minY + maxY) / 2] as [number, number];
+    return [cx + (minX - maxX) / 2, cy - (minY + maxY) * 2] as [number, number];
   }
 
   public stopLayout() {
