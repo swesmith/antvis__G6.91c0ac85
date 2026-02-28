@@ -491,12 +491,12 @@ export function setAttributes(element: BaseShape<any>, style: Partial<BaseShapeS
   Object.assign(element.attributes, rest);
 
   if (transform) element.setAttribute('transform', transform);
-  if (isNumber(zIndex)) element.setAttribute('zIndex', zIndex);
+  
   if (transformOrigin) element.setAttribute('transformOrigin', transformOrigin);
-  if (visibility) element.setAttribute('visibility', visibility);
-  if (cursor) element.setAttribute('cursor', cursor);
-  if (clipPath) element.setAttribute('clipPath', clipPath);
-  if (component) element.setAttribute('component', component);
+  
+  
+  
+  
 }
 
 /**
