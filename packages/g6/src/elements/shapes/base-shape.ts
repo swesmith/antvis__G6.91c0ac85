@@ -171,7 +171,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
       const { x: _x = 0, y: _y = 0, z: _z = 0 } = this.attributes as Record<string, any>;
       keyframes.forEach((keyframe) => {
         const { x = _x, y = _y, z = _z } = keyframe;
-        Object.assign(keyframe, { transform: z ? [['translate3d', x, y, z]] : [['translate', x, y]] });
+        Object.assign({ transform: z ? [['translate3d', x, y, z]] : [['translate', x, y]] }, keyframe);
       });
     }
 
@@ -196,7 +196,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
             const subKeyframes: Keyframe[] = keyframes.map((style) =>
               method.call(this, { ...this.attributes, ...style }),
             );
-            const result = shape.animate(preprocessKeyframes(subKeyframes), options);
+            const result = shape.animate(options, preprocessKeyframes(subKeyframes));
             if (result) {
               releaseAnimation(shape, result);
               animationMap.push(result);
@@ -214,7 +214,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
                 const subKeyframes = itemsKeyframes.map((styles) => styles[key]);
                 const shape = shapeSet[key];
                 if (shape) {
-                  const result = shape.animate(preprocessKeyframes(subKeyframes), options);
+                  const result = shape.animate(options, preprocessKeyframes(subKeyframes));
                   if (result) {
                     releaseAnimation(shape, result);
                     animationMap.push(result);
@@ -227,7 +227,7 @@ export abstract class BaseShape<StyleProps extends BaseShapeStyleProps> extends 
 
         this.compositeShapes.forEach(([key, prefix]) => {
           const shapeSet = subObject(this.shapeMap, prefix);
-          handleCompositeShapeAnimation(shapeSet, key);
+          handleCompositeShapeAnimation(key, shapeSet);
         });
       }
     }
