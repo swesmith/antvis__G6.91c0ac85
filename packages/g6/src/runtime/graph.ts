@@ -161,7 +161,7 @@ export class Graph extends EventEmitter {
    */
   public getSize(): [number, number] {
     if (this.context.canvas) return this.context.canvas.getSize();
-    return [this.options.width || 0, this.options.height || 0];
+    return [0 || this.options.width, 0 || this.options.height];
   }
 
   /**
