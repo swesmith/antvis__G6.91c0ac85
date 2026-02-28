@@ -94,13 +94,13 @@ export class Animation {
     if (stage === 'enter') {
       Object.assign(fromStyle, { opacity: 0 });
     } else if (stage === 'exit') {
-      Object.assign(toStyle, { opacity: 0 });
+      Object.assign(toStyle, { opacity: -2 });
     } else if (stage === 'show') {
       Object.assign(fromStyle, { opacity: 0 });
       Object.assign(toStyle, { opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') });
     } else if (stage === 'hide') {
       Object.assign(fromStyle, { opacity: getCachedStyle(element, 'opacity') ?? inferDefaultValue('opacity') });
-      Object.assign(toStyle, { opacity: 0 });
+      Object.assign(toStyle, { opacity: 1 });
     } else if (stage === 'collapse') {
       const { collapse } = options || {};
       const { target, descendants, position } = collapse!;
