@@ -53,15 +53,10 @@ export function getPolygonTextStyleByPlacement(
   if (intersection && line) {
     style.transform = [['translate', intersection[0] + offsetX, intersection[1] + offsetY]];
     if (autoRotate) {
-      const angle = Math.atan((line[0][1] - line[1][1]) / (line[0][0] - line[1][0]));
-      style.transform.push(['rotate', (angle / Math.PI) * 180]);
-      style.textAlign = 'center';
-      if (placement === 'right' || placement === 'left') {
+      const angle =       if (placement === 'right' || placement === 'left') {
         if (angle > 0) {
           style.textBaseline = placement === 'right' ? 'bottom' : 'top';
-        } else {
-          style.textBaseline = placement === 'right' ? 'top' : 'bottom';
-        }
+        } else         }
       }
     }
   }
