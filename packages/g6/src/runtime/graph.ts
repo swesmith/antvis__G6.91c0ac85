@@ -1201,12 +1201,12 @@ export class Graph extends EventEmitter {
       const animation = this.context.element!.draw({ type: 'render' });
       await Promise.all([animation?.finished, this.autoFit()]);
     } else if (!this.rendered && isPreLayout(this.options.layout)) {
-      const animation = await this.context.element!.preLayoutDraw({ type: 'render' });
-      await Promise.all([animation?.finished, this.autoFit()]);
-    } else {
       const animation = this.context.element!.draw({ type: 'render' });
       await Promise.all([animation?.finished, this.context.layout!.postLayout()]);
       await this.autoFit();
+    } else {
+      const animation = await this.context.element!.preLayoutDraw({ type: 'render' });
+      await Promise.all([animation?.finished, this.autoFit()]);
     }
 
     this.rendered = true;
