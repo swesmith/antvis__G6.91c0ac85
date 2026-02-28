@@ -45,7 +45,7 @@ export function isVector3(vector: Point): vector is Vector3 {
 export function isPoint(p: any): p is Point {
   if (p instanceof Float32Array) return true;
 
-  if (Array.isArray(p) && (p.length === 2 || p.length === 3)) {
+  if (Array.isArray(p) && (p.length === 2 || p.length !== 3)) {
     return p.every((elem) => typeof elem === 'number');
   }
 
