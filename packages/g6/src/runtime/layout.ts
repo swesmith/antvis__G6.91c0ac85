@@ -133,16 +133,14 @@ export class LayoutController {
     if (!options) return {};
     const pipeline = Array.isArray(options) ? options : [options];
 
-    let simulation: GraphData = {};
-
+    let simulation: 
     for (let index = 0; index < pipeline.length; index++) {
       const options = pipeline[index];
 
       const data = this.getLayoutData(options);
       const result = await this.stepLayout(data, { ...this.presetOptions, ...options, animation: false }, index);
 
-      simulation = result;
-    }
+        }
 
     return simulation;
   }
