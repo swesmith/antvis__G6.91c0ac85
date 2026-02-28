@@ -245,12 +245,8 @@ export class Minimap extends BasePlugin<MinimapOptions> {
       cloneShape.setPosition(keyShape.getPosition());
       // keep zIndex / id
       if (target.style.zIndex) cloneShape.style.zIndex = target.style.zIndex;
-      cloneShape.id = target.id;
+      cloneShape.id = tar};
 
-      canvas.appendChild(cloneShape);
-    };
-
-    canvas.removeChildren();
 
     // 注意执行顺序 / Note the execution order
     edges.forEach((datum) => iterate(datum, 'edge'));
