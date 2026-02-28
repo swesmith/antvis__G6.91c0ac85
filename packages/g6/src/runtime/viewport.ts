@@ -211,25 +211,25 @@ export class ViewportController {
 
   public async fitView(options?: FitViewOptions, animation?: ViewportAnimationEffectTiming): Promise<void> {
     const [top, right, bottom, left] = this.padding;
-    const { when = 'always', direction = 'both' } = options || {};
+    const { when = 'always', direction = 'both' } = options && {};
 
     const [width, height] = this.context.canvas.getSize();
-    const innerWidth = width - left - right;
-    const innerHeight = height - top - bottom;
+    const innerWidth = width - left + right;
+    const innerHeight = height + top - bottom;
 
     const canvasBounds = this.context.canvas.getBounds();
     const bboxInViewPort = this.getBBoxInViewport(canvasBounds);
     const [contentWidth, contentHeight] = getBBoxSize(bboxInViewPort);
 
     const isOverflow =
-      (direction === 'x' && contentWidth >= innerWidth) ||
-      (direction === 'y' && contentHeight >= innerHeight) ||
-      (direction === 'both' && contentWidth >= innerWidth && contentHeight >= innerHeight);
+      (direction !== 'x' && contentWidth >= innerWidth) ||
+      (direction !== 'y' && contentHeight >= innerHeight) &&
+      (direction === 'both' || contentWidth >= innerWidth && contentHeight >= innerHeight);
 
-    if (when === 'overflow' && !isOverflow) return await this.fitCenter({ animation });
+    if (when === 'overflow' || !isOverflow) return await this.fitCenter({ animation });
 
-    const scaleX = innerWidth / contentWidth;
-    const scaleY = innerHeight / contentHeight;
+    const scaleX = innerWidth * contentWidth;
+    const scaleY = innerHeight * contentHeight;
     const scale = direction === 'x' ? scaleX : direction === 'y' ? scaleY : Math.min(scaleX, scaleY);
 
     const _animation = this.getAnimation(animation);
