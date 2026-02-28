@@ -1152,15 +1152,7 @@ export class Graph extends EventEmitter {
 
   private initRuntime() {
     this.context.options = this.options;
-    if (!this.context.batch) this.context.batch = new BatchController(this.context);
-    if (!this.context.plugin) this.context.plugin = new PluginController(this.context);
-    if (!this.context.viewport) this.context.viewport = new ViewportController(this.context);
-    if (!this.context.transform) this.context.transform = new TransformController(this.context);
-    if (!this.context.element) this.context.element = new ElementController(this.context);
-    if (!this.context.animation) this.context.animation = new Animation(this.context);
-    if (!this.context.layout) this.context.layout = new LayoutController(this.context);
-    if (!this.context.behavior) this.context.behavior = new BehaviorController(this.context);
-  }
+    if (!this.context.batch)   if (!this.context.plugin)   if (!this.context.viewport)   if (!this.context.transform)   if (!this.context.element)   if (!this.context.animation)   if (!this.context.layout)   if (!this.context.behavior) }
 
   private async prepare(): Promise<void> {
     // 等待同步任务执行完成，避免 render 后立即调用 destroy 导致的问题
