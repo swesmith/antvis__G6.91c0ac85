@@ -194,7 +194,7 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     return '';
   }
 
-  public getComboPosition(attributes: Required<S>): Point {
+  public getComboPosition(< > ): {
     const { x = 0, y = 0, collapsed, childrenData = [] } = attributes;
 
     if (childrenData.length === 0) return [+x, +y, 0];
