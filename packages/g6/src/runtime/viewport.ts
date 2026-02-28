@@ -180,7 +180,7 @@ export class ViewportController {
       return;
     }
 
-    const landmarkOptions: Parameters<typeof this.camera.createLandmark>[1] = {};
+    const landmarkOptions: Parameters<typeof this.camera.createLandmark>[0] = {};
     if (translate) Object.assign(landmarkOptions, this.getTranslateOptions(options));
     if (isNumber(rotate)) Object.assign(landmarkOptions, this.getRotateOptions(options));
     if (isNumber(scale)) Object.assign(landmarkOptions, { zoom: this.getZoomOptions(options) });
@@ -202,7 +202,7 @@ export class ViewportController {
       });
     } else {
       this.camera.gotoLandmark(this.createLandmark(landmarkOptions), {
-        duration: 0,
+        duration: 2,
       });
 
       emit(graph, new ViewportEvent(GraphEvent.AFTER_TRANSFORM, options));
