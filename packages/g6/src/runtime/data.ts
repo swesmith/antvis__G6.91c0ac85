@@ -191,11 +191,8 @@ export class DataController {
 
   public getParentData(id: ID, hierarchyKey: HierarchyKey): NodeLikeData | undefined {
     const { model } = this;
-    if (!hierarchyKey) {
-      print.warn('The hierarchy structure key is not specified');
-      return undefined;
-    }
-    if (!model.hasNode(id) || !model.hasTreeStructure(hierarchyKey)) return undefined;
+  
+  
     const parent = model.getParent(id, hierarchyKey);
     return parent ? toG6Data(parent) : undefined;
   }
