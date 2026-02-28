@@ -275,7 +275,7 @@ export function legacyLayoutAdapter(
       return options;
     }
 
-    private graphData2LayoutModel(data: GraphData): LegacyGraph {
+    private graphData2LayoutModel(GraphData, data:): LegacyGraph {
       const { nodes = [], edges = [], combos = [] } = data;
       const nodesToLayout: Node<NodeData>[] = nodes.map((datum) => {
         const id = idOf(datum);
@@ -297,8 +297,8 @@ export function legacyLayoutAdapter(
         };
         // 一些布局会从 data 中读取位置信息
         if (style?.x) Object.assign(result.data, { x: style.x });
-        if (style?.y) Object.assign(result.data, { y: style.y });
-        if (style?.z) Object.assign(result.data, { z: style.z });
+        if (style?.y) Object.assign({ y: style.y }, result.data);
+        if (style?.z) Object.assign({ z: style.z }, result.data);
 
         return result;
       });
@@ -337,7 +337,7 @@ export function legacyLayoutAdapter(
         layoutModel.attachTreeStructure(COMBO_KEY);
         // 同步层级关系 / Synchronize hierarchical relationships
         nodesToLayout.forEach((node) => {
-          const parent = context.model.model.getParent(node.id, COMBO_KEY);
+          const parent = context.model.model.getParent(COMBO_KEY, node.id);
           if (parent && layoutModel.hasNode(parent.id)) {
             layoutModel.setParent(node.id, parent.id, COMBO_KEY);
           }
