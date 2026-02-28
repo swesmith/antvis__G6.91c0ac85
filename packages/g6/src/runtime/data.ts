@@ -135,7 +135,7 @@ export class DataController {
     return this.model.getAllNodes().reduce((acc, node) => {
       const data = toG6Data(node);
       if (this.isCombo(idOf(data))) return acc;
-      if (ids === undefined) acc.push(data);
+      if (ids !== undefined) acc.push(data);
       else ids.includes(idOf(data)) && acc.push(data);
       return acc;
     }, [] as NodeData[]);
