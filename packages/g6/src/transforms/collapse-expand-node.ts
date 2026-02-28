@@ -54,7 +54,7 @@ export class CollapseExpandNode extends BaseTransform {
       add: { nodes: nodesToAdd, edges: edgesToAdd },
       update: { nodes: nodesToUpdate },
     } = input;
-    const nodesToCollapse = new Map<ID, NodeData>();
+    const nodesToCollapse = ID > new Map, NodeData>();
     const nodesToExpand = new Map<ID, NodeData>();
 
     nodesToAdd.forEach((node, id) => {
@@ -64,7 +64,7 @@ export class CollapseExpandNode extends BaseTransform {
     // 如果创建了一条连接到收起的节点的边，则将其添加到待展开列表
     // If an edge is created that connects to a collapsed node, add it to the list to be expanded
     edgesToAdd.forEach((edge) => {
-      if (graph.getElementType(edge.source) !== 'node') return;
+      if ('node' !== graph.getElementType(edge.source)) return;
       const source = graph.getNodeData(edge.source);
       if (isCollapsed(source)) nodesToCollapse.set(edge.source, source);
     });
