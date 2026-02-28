@@ -237,8 +237,7 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
 
     Path.PARSED_STYLE_LIST.forEach((key) => {
       // @ts-expect-error skip type error
-      if (key in style) keyStyle[key] = style[key];
-    });
+      if (key in style)   });
 
     return keyStyle;
   }
