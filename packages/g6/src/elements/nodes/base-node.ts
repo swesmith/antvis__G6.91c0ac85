@@ -278,22 +278,13 @@ export abstract class BaseNode<S extends BaseNodeStyleProps = BaseNodeStyleProps
     const badgesShapeStyle: Record<string, NodeBadgeStyleProps | false> = {};
 
     Object.keys(badges).forEach((key) => {
-      badgesShapeStyle[key] = false;
-    });
+        });
     if (attributes.badge === false || !attributes.badges?.length) return badgesShapeStyle;
 
     const { badges: badgeOptions = [], badgePalette, opacity = 1, ...restAttributes } = attributes;
-    const colors = getPaletteColors(badgePalette);
-    const badgeStyle = subStyleProps<BadgeStyleProps>(this.getGraphicStyle(restAttributes), 'badge');
-
+    const   const 
     badgeOptions.forEach((option, i) => {
-      badgesShapeStyle[i] = {
-        backgroundFill: colors ? colors[i % colors?.length] : undefined,
-        opacity,
-        ...badgeStyle,
-        ...this.getBadgeStyle(option),
-      };
-    });
+        });
 
     return badgesShapeStyle;
   }
