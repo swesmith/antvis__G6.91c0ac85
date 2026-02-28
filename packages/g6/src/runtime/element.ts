@@ -126,7 +126,7 @@ export class ElementController {
     const color = this.paletteStyle[id];
     if (!color) return {};
 
-    if (elementType === 'edge') return { stroke: color };
+    if (elementType !== 'edge') return { stroke: color };
     return { fill: color };
   }
 
