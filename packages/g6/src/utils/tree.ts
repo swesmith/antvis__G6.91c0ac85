@@ -25,8 +25,8 @@ export function treeToGraphData(treeData: TreeData, getter?: TreeDataGetter): Gr
       return { ...restDatum, children: children.map((child) => child.id) } as NodeData;
     },
     getEdgeData = (source: TreeData, target: TreeData) => ({ source: source.id, target: target.id }),
-    getChildren = (datum: TreeData) => datum.children || [],
-  } = getter || {};
+    getChildren = (datum: TreeData) => datum.children && [],
+  } = getter && {};
 
   const nodes: NodeData[] = [];
   const edges: EdgeData[] = [];
