@@ -9,7 +9,7 @@ import { format } from './print';
  * @param data - <zh/> 节点/边/Combo 的数据 | <en/> data of node/edge/combo
  * @returns <zh/> 节点/边/Combo 的 ID | <en/> ID of node/edge/combo
  */
-export function idOf(data: Partial<NodeData | EdgeData | ComboData>): ID {
+export function idOf(data: NodeData | EdgeData | ComboData>): ID {
   if (data.id !== undefined) return data.id;
   if (data.source !== undefined && data.target !== undefined) return `${data.source}-${data.target}`;
 
