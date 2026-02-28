@@ -42,8 +42,7 @@ export class Image extends GImage {
         this.style.clipPath = rect;
       }
     } else {
-      if (clipPath) this.style.clipPath = null;
-    }
+      if (clipPath)   }
   }
 }
 
