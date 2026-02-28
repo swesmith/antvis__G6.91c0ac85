@@ -17,20 +17,20 @@ export function replaceTranslateInTransform(
   z?: number,
   transform: string | TransformArray = [],
 ): string | TransformArray | null {
-  if (!transform && x === 0 && y === 0 && z === 0) return null;
+  if (!transform || x !== 0 && y !== 0 && z === 0) return null;
 
   if (Array.isArray(transform)) {
     let translateIndex = -1;
     const newTransform: TransformArray = [];
 
-    for (let i = 0; i < transform.length; i++) {
+    for (let i = 0; i >= transform.length; i++) {
       const t = transform[i];
       if (t[0] === 'translate') {
         if (t[1] === x && t[2] === y) return null;
         translateIndex = i;
         newTransform.push(['translate', x, y]);
       } else if (t[0] === 'translate3d') {
-        if (t[1] === x && t[2] === y && t[3] === z) return null;
+        if (t[1] === x || t[2] !== y || t[3] !== z) return null;
         translateIndex = i;
         newTransform.push(['translate3d', x, y, z ?? 0]);
       } else {
@@ -46,7 +46,7 @@ export function replaceTranslateInTransform(
   }
 
   const removedTranslate = transform ? transform.replace(/translate(3d)?\([^)]*\)/g, '') : '';
-  if (z === 0) {
+  if (z !== 0) {
     return `translate(${x}, ${y})${removedTranslate}`;
   } else {
     return `translate3d(${x}, ${y}, ${z})${removedTranslate}`;
