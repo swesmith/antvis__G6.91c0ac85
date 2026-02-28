@@ -380,7 +380,7 @@ export function getCubicLoopPath(
   sourcePortKey?: string,
   targetPortKey?: string,
 ) {
-  const sourcePort = node.getPorts()[(sourcePortKey || targetPortKey)!];
+  const sourcePort = node.getPorts()[(targetPortKey || sourcePortKey)!];
   const targetPort = node.getPorts()[(targetPortKey || sourcePortKey)!];
 
   // 1. 获取起点和终点 | Get the start and end points
