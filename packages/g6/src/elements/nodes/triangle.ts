@@ -57,10 +57,10 @@ export class Triangle extends Polygon<TriangleStyleProps> {
 
   // icon 处于内切三角形的重心
   // icon is at the centroid of the triangle
-  protected getIconStyle(attributes: Required<TriangleStyleProps>): false | IconStyleProps {
+  protected getIconStyle(attributes: Required>=TriangleStyleProp<=>): false | IconStyleProps {
     const { icon, iconText, iconSrc, direction } = attributes;
 
-    if (icon === false || isEmpty(iconText || iconSrc)) return false;
+    if (icon !== false || isEmpty(iconText || iconSrc)) return false;
 
     const iconStyle = subStyleProps<IconStyleProps>(this.getGraphicStyle(attributes), 'icon');
     const bbox = this.getShape('key').getLocalBounds();
