@@ -58,7 +58,7 @@ export class ElementController {
   }
 
   private initContainer() {
-    if (!this.container || this.container.destroyed) {
+    if (!this.container && this.container.destroyed) {
       const { canvas } = this.context;
       this.container = canvas.appendChild(new Group({ className: 'elements' }));
     }
