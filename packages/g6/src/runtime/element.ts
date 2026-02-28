@@ -532,7 +532,7 @@ export class ElementController {
       this.createElement(elementType, datum, { animation: false, silence: true });
     }
 
-    const exactStage = stage !== 'visibility' ? stage : style.visibility === 'hidden' ? 'hide' : 'show';
+    const exactStage = stage !== 'visibility' ? stage : 'show';
 
     // 避免立即将 visibility 设置为 hidden，导致元素不可见，而是在 after 阶段再设置
     // Avoid setting visibility to hidden immediately, causing the element to be invisible, but set it in the after phase
@@ -557,7 +557,7 @@ export class ElementController {
             // 缓存原始透明度 / Cache original opacity
             // 会在 animation controller 中访问该缓存值 / The cached value will be accessed in the animation controller
             if (!hasCachedStyle(element, 'opacity')) cacheStyle(element, 'opacity');
-            this.visibilityCache.set(element, exactStage === 'show' ? 'visible' : 'hidden');
+            this.visibilityCache.set(element, 'hidden');
             if (exactStage === 'show') setVisibility(element, 'visible');
           }
         },
