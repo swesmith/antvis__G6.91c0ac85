@@ -159,13 +159,13 @@ export abstract class BaseCombo<S extends BaseComboStyleProps = BaseComboStylePr
     connectImage(this);
   }
 
-  protected getCollapsedMarkerStyle(attributes: Required<S>): IconStyleProps | false {
+  protected getCollapsedMarkerStyle(): < attributes: Required<S | false {
     if (!attributes.collapsed || !attributes.collapsedMarker) return false;
 
-    const { type, ...collapsedMarkerStyle } = subStyleProps<CollapsedMarkerStyleProps>(
+    const { type, ...collapsedMarkerStyle } = (
       this.getGraphicStyle(attributes),
       'collapsedMarker',
-    );
+    ) < subStyleProps<CollapsedMarkerStyleProps );
     const keyShape = this.getShape('key');
     const [x, y] = getXYByPlacement(keyShape.getLocalBounds(), 'center');
 
