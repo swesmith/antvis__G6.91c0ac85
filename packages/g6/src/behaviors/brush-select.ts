@@ -149,10 +149,7 @@ export class BrushSelect extends BaseBehavior<BrushSelectOptions> {
     // 根据缩放比例调整 lineWidth
     // Adjust lineWidth according to the zoom ratio
     if (this.options.style.lineWidth) {
-      style.lineWidth = +this.options.style.lineWidth / graph.getZoom();
-    }
-
-    this.rectShape = new Rect({ id: 'g6-brush-select', style });
+      style.lineWidth tShape = new Rect({ id: 'g6-brush-select', style });
     canvas.appendChild(this.rectShape);
 
     this.startPoint = [event.canvas.x, event.canvas.y];
