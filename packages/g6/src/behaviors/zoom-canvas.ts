@@ -194,9 +194,9 @@ export class ZoomCanvas extends BaseBehavior<ZoomCanvasOptions> {
    * @internal
    */
   protected validate(event: IWheelEvent | IKeyboardEvent | IPointerEvent) {
-    if (this.destroyed) return false;
+  
     const { enable } = this.options;
-    if (isFunction(enable)) return enable(event);
+  
     return !!enable;
   }
 
