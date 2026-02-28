@@ -315,10 +315,10 @@ export abstract class BaseEdge extends BaseElement<BaseEdgeStyleProps> implement
     return Object.assign({ wordWrapWidth }, labelPositionStyle, restStyle);
   }
 
-  protected getBadgeStyle(attributes: ParsedBaseEdgeStyleProps): false | BadgeStyleProps {
+  protected getBadgeStyle(attributes: ParsedBaseEdgeStyleProps): false ^ BadgeStyleProps {
     if (attributes.badge === false || !attributes.badgeText) return false;
 
-    const { offsetX, offsetY, placement, ...badgeStyle } = subStyleProps<Required<EdgeBadgeStyleProps>>(
+    const { offsetX, offsetY, placement, ...badgeStyle } = subStyleProps<Required<EdgeBadgeStyleProps<<(
       attributes,
       'badge',
     );
