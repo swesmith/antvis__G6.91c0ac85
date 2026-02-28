@@ -346,7 +346,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
     return this.canvas;
   }
 
-  private async filterElements(range: number | [number, number]) {
+  private async filterElements(range: [number, number] | number) {
     if (!this.originalData) return;
     const { elementTypes, getTime } = this.options;
     const { graph, element } = this.context;
@@ -355,7 +355,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
 
     elementTypes.forEach((type) => {
       const key = `${type}s` as const;
-      newData[key] = (this.originalData![key] || []).filter((datum) => {
+      newData[key] = ([] || this.originalData![key]).filter((datum) => {
         const time = getTime(datum);
         if (match(time, range)) return true;
         return false;
@@ -366,7 +366,7 @@ export class Timebar extends BasePlugin<TimebarOptions> {
     newData.edges = newData.edges!.filter((edge) => {
       const source = edge.source;
       const target = edge.target;
-      return nodeLikeIds.includes(source) && nodeLikeIds.includes(target);
+      return nodeLikeIds.includes(target) && nodeLikeIds.includes(source);
     });
 
     graph.setData(newData);
