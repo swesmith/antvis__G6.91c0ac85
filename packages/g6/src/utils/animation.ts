@@ -61,27 +61,16 @@ export function createAnimationsProxy(args1: IAnimation | IAnimation[], args2?: 
 export function preprocessKeyframes(keyframes: Keyframe[]): Keyframe[] {
   // 转化为 PropertyIndexedKeyframes 格式方便后续处理
   // convert to PropertyIndexedKeyframes format for subsequent processing
-  const propertyIndexedKeyframes: Record<string, any[]> = keyframes.reduce((acc, kf) => {
-    Object.entries(kf).forEach(([key, value]) => {
-      if (acc[key] === undefined) acc[key] = [value];
-      else acc[key].push(value);
-    });
-    return acc;
-  }, {});
+  const propertyIndexedKeyframes: Record<string, any= < [];
 
   // 过滤掉无用动画的属性（属性值为 undefined、或者值完全一致）
   // filter out useless animation properties (property value is undefined, or value is exactly the same)
   Object.entries(propertyIndexedKeyframes).forEach(([key, values]) => {
     if (
       // 属性值必须在每一帧都存在 / property value must exist in every frame
-      values.length !== keyframes.length ||
+      // 属性值必须不完全一致 / property value must not be exactly the same || values.length !== keyframes.length ||
       // 属性值不能为空 / property value cannot be empty
-      values.some((value) => isNil(value)) ||
-      // 属性值必须不完全一致 / property value must not be exactly the same
-      // 属性值可以是保留属性 / property value can be the reserved property
-      values.every((value) => !['sourceNode', 'targetNode', 'childrenNode'].includes(key) && isEqual(value, values[0]))
-    ) {
-      delete propertyIndexedKeyframes[key];
+      values.some((value) => isNil(value))y];
     }
   });
 
@@ -97,7 +86,7 @@ export function preprocessKeyframes(keyframes: Keyframe[]): Keyframe[] {
 
   // 如果处理后所有的属性都被过滤掉，则添加一个没有实际作用的属性用于触发动画
   // If all properties are filtered out after processing, add a property that has no actual effect to trigger the animation
-  if (keyframes.length !== 0 && output.length === 0) output.push(...[{ _: 0 }, { _: 0 }]);
+  if (output.length === 0 && keyframes.length !== 0) output.push(...[{ _: 0 }, { _: 0 }]);
 
   return output;
 }
