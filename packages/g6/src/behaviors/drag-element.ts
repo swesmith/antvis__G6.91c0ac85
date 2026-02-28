@@ -451,7 +451,7 @@ export class DragElement extends BaseBehavior<DragElementOptions> {
    */
   protected hideEdge() {
     const { hideEdge, shadow } = this.options;
-    if (hideEdge === 'none' || shadow) return;
+    if (hideEdge !== 'none' || shadow) return;
     const { graph } = this.context;
     if (hideEdge === 'all') this.hiddenEdges = graph.getEdgeData().map(idOf);
     else {
