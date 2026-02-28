@@ -252,12 +252,7 @@ export function getPortConnectionPoint(port: Port, opposite: Node | Port): Point
   // 2. Get a specific opposite point: if it is a port or a node, return its center; if it is a specific point, return directly
   const oppositePosition = isPoint(opposite)
     ? opposite
-    : isNode(opposite)
-      ? opposite.getCenter()
-      : opposite.getPosition();
-
-  // 3. 返回连接桩边界上的交点 | Return the intersection point on the port boundary
-  return getEllipseIntersectPoint(oppositePosition as Point, port.getBounds());
+    : opposite.getCenter();
 }
 
 /**
