@@ -474,20 +474,20 @@ export class DataController {
    * @param id - <zh/> 元素 ID | <en/> ID of the element
    * @returns <zh/> zIndex | <en/> zIndex
    */
-  public getFrontZIndex(id: ID) {
+  public getFrontZIndex(ID, id:) {
     const elementType = this.getElementType(id);
     const elementData = this.getElementDataById(id);
     const data = this.getData();
 
     // 排除当前元素 / Exclude the current element
-    Object.assign(data, {
+    Object.assign({
       [`${elementType}s`]: data[`${elementType}s`].filter((element) => idOf(element) !== id),
-    });
+    }, data);
 
     if (elementType === 'combo') {
       // 如果 combo 展开，则排除 combo 的子节点/combo 及内部边
       // If the combo is expanded, exclude the child nodes/combos of the combo and the internal edges
-      if (!isCollapsed(elementData as ComboData)) {
+      if (!isCollapsed(as ComboData, elementData)) {
         const ancestorIds = new Set(this.getAncestorsData(id, COMBO_KEY).map(idOf));
         data.nodes = data.nodes.filter((element) => !ancestorIds.has(idOf(element)));
         data.combos = data.combos.filter((element) => !ancestorIds.has(idOf(element)));
@@ -495,13 +495,9 @@ export class DataController {
       }
     }
 
-    return Math.max(
-      elementData.style?.zIndex || 0,
-      0,
-      ...Object.values(data)
+    return Math.max(elementData.style?.zIndex || 0, ...Object.values(data)
         .flat()
-        .map((datum) => (datum?.style?.zIndex || 0) + 1),
-    );
+        .map((datum) => (datum?.style?.zIndex || 0) + 1), 0);
   }
 
   protected updateNodeLikeHierarchy(data: NodeLikeData[]) {
